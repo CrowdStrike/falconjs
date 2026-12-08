@@ -26,6 +26,12 @@ export interface AgentSlim {
      */
     firstSeen?: string;
     /**
+     * Whether the agent has the tenant's latest policy.
+     * @type {boolean}
+     * @memberof AgentSlim
+     */
+    hasLatestPolicy?: boolean;
+    /**
      *
      * @type {string}
      * @memberof AgentSlim
@@ -62,6 +68,7 @@ export function AgentSlimFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         firstSeen: json["first_seen"] == null ? undefined : json["first_seen"],
+        hasLatestPolicy: json["has_latest_policy"] == null ? undefined : json["has_latest_policy"],
         hostname: json["hostname"] == null ? undefined : json["hostname"],
         lastSeen: json["last_seen"] == null ? undefined : json["last_seen"],
         odName: json["od_name"] == null ? undefined : json["od_name"],
@@ -74,6 +81,7 @@ export function AgentSlimToJSON(value?: AgentSlim | null): any {
     }
     return {
         first_seen: value["firstSeen"],
+        has_latest_policy: value["hasLatestPolicy"],
         hostname: value["hostname"],
         last_seen: value["lastSeen"],
         od_name: value["odName"],

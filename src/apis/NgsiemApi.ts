@@ -43,6 +43,7 @@ import type {
     ApiCloneParserRequestV1,
     ApiCloneParserResponseV1,
     ApiCreateDashboardFromTemplateResponseV1,
+    ApiCreateEnrollmentTokenRequestV1,
     ApiCreateLookupFileResponseV1,
     ApiCreateParserExtensionRequestV1,
     ApiCreateParserFromTemplateResponseV1,
@@ -54,13 +55,19 @@ import type {
     ApiCreateScheduledReportRequestV1,
     ApiCreateScheduledReportResponseV1,
     ApiDeleteDashboardResponseV1,
+    ApiDeleteEnrollmentTokensResponseV1,
     ApiDeleteLookupFileResponseV1,
     ApiDeleteParserResponseV1,
     ApiDeletePersistedAggregationResponseV1,
     ApiDeleteSavedQueryResponseV1,
     ApiDeleteScheduledReportResponseV1,
+    ApiEnrollmentTokenIDsResponseV1,
+    ApiEnrollmentTokensResponseV1,
     ApiFileLabelResponseV1,
+    ApiFleetConfigurationIDsResponseV1,
+    ApiFleetConfigurationsResponseV1,
     ApiGetDashboardTemplateResponseV1,
+    ApiGetParserDependenciesResponseV1,
     ApiGetParserResponseV1,
     ApiGetParserRollbackOptionsResponseV1,
     ApiGetParserTemplateResponseV1,
@@ -91,6 +98,7 @@ import type {
     ApiUpdateAutoUpdatePolicyResponseV1,
     ApiUpdateDashboardFromTemplateResponseV1,
     ApiUpdateDashboardLabelsRequestV1,
+    ApiUpdateEnrollmentTokenRequestV1,
     ApiUpdateFileLabelsRequestV1,
     ApiUpdateLookupFileEntriesResponseV1,
     ApiUpdateLookupFileResponseV1,
@@ -180,6 +188,8 @@ import {
     ApiCloneParserResponseV1ToJSON,
     ApiCreateDashboardFromTemplateResponseV1FromJSON,
     ApiCreateDashboardFromTemplateResponseV1ToJSON,
+    ApiCreateEnrollmentTokenRequestV1FromJSON,
+    ApiCreateEnrollmentTokenRequestV1ToJSON,
     ApiCreateLookupFileResponseV1FromJSON,
     ApiCreateLookupFileResponseV1ToJSON,
     ApiCreateParserExtensionRequestV1FromJSON,
@@ -202,6 +212,8 @@ import {
     ApiCreateScheduledReportResponseV1ToJSON,
     ApiDeleteDashboardResponseV1FromJSON,
     ApiDeleteDashboardResponseV1ToJSON,
+    ApiDeleteEnrollmentTokensResponseV1FromJSON,
+    ApiDeleteEnrollmentTokensResponseV1ToJSON,
     ApiDeleteLookupFileResponseV1FromJSON,
     ApiDeleteLookupFileResponseV1ToJSON,
     ApiDeleteParserResponseV1FromJSON,
@@ -212,10 +224,20 @@ import {
     ApiDeleteSavedQueryResponseV1ToJSON,
     ApiDeleteScheduledReportResponseV1FromJSON,
     ApiDeleteScheduledReportResponseV1ToJSON,
+    ApiEnrollmentTokenIDsResponseV1FromJSON,
+    ApiEnrollmentTokenIDsResponseV1ToJSON,
+    ApiEnrollmentTokensResponseV1FromJSON,
+    ApiEnrollmentTokensResponseV1ToJSON,
     ApiFileLabelResponseV1FromJSON,
     ApiFileLabelResponseV1ToJSON,
+    ApiFleetConfigurationIDsResponseV1FromJSON,
+    ApiFleetConfigurationIDsResponseV1ToJSON,
+    ApiFleetConfigurationsResponseV1FromJSON,
+    ApiFleetConfigurationsResponseV1ToJSON,
     ApiGetDashboardTemplateResponseV1FromJSON,
     ApiGetDashboardTemplateResponseV1ToJSON,
+    ApiGetParserDependenciesResponseV1FromJSON,
+    ApiGetParserDependenciesResponseV1ToJSON,
     ApiGetParserResponseV1FromJSON,
     ApiGetParserResponseV1ToJSON,
     ApiGetParserRollbackOptionsResponseV1FromJSON,
@@ -276,6 +298,8 @@ import {
     ApiUpdateDashboardFromTemplateResponseV1ToJSON,
     ApiUpdateDashboardLabelsRequestV1FromJSON,
     ApiUpdateDashboardLabelsRequestV1ToJSON,
+    ApiUpdateEnrollmentTokenRequestV1FromJSON,
+    ApiUpdateEnrollmentTokenRequestV1ToJSON,
     ApiUpdateFileLabelsRequestV1FromJSON,
     ApiUpdateFileLabelsRequestV1ToJSON,
     ApiUpdateLookupFileEntriesResponseV1FromJSON,
@@ -435,6 +459,10 @@ export interface NgsiemApiCreateDashboardFromTemplateRequest {
     yamlTemplate?: Blob;
 }
 
+export interface NgsiemApiCreateEnrollmentTokenRequest {
+    body: ApiCreateEnrollmentTokenRequestV1;
+}
+
 export interface NgsiemApiCreateLookupFileRequest {
     searchDomain?: CreateLookupFileSearchDomainEnum;
     filename?: string;
@@ -470,6 +498,10 @@ export interface NgsiemApiCreateScheduledReportRequest {
 export interface NgsiemApiDeleteDashboardRequest {
     ids?: Array<string>;
     searchDomain?: DeleteDashboardSearchDomainEnum;
+}
+
+export interface NgsiemApiDeleteEnrollmentTokensRequest {
+    ids: Array<string>;
 }
 
 export interface NgsiemApiDeleteLookupFileRequest {
@@ -568,6 +600,24 @@ export interface NgsiemApiGetDashboardTemplateRequest {
     searchDomain?: GetDashboardTemplateSearchDomainEnum;
 }
 
+export interface NgsiemApiGetEnrollmentTokenEntitiesRequest {
+    ids: Array<string>;
+}
+
+export interface NgsiemApiGetEnrollmentTokenIDsRequest {
+    limit?: string;
+    offset?: string;
+}
+
+export interface NgsiemApiGetFleetConfigurationEntitiesRequest {
+    ids: Array<string>;
+}
+
+export interface NgsiemApiGetFleetConfigurationIDsRequest {
+    limit?: string;
+    offset?: string;
+}
+
 export interface NgsiemApiGetLookupFileRequest {
     filename?: string;
     searchDomain?: GetLookupFileSearchDomainEnum;
@@ -594,6 +644,11 @@ export interface NgsiemApiGetLookupV1Request {
 export interface NgsiemApiGetParserRequest {
     ids?: string;
     repository?: GetParserRepositoryEnum;
+}
+
+export interface NgsiemApiGetParserDependenciesRequest {
+    ids?: string;
+    name?: string;
 }
 
 export interface NgsiemApiGetParserRollbackOptionsRequest {
@@ -634,6 +689,16 @@ export interface NgsiemApiListDashboardsRequest {
     offset?: string;
     filter?: string;
     searchDomain?: ListDashboardsSearchDomainEnum;
+}
+
+export interface NgsiemApiListEnrollmentTokensRequest {
+    limit?: string;
+    offset?: string;
+}
+
+export interface NgsiemApiListFleetConfigurationsRequest {
+    limit?: string;
+    offset?: string;
 }
 
 export interface NgsiemApiListLookupFilesRequest {
@@ -712,6 +777,11 @@ export interface NgsiemApiUpdateDashboardFromTemplateRequest {
 
 export interface NgsiemApiUpdateDashboardLabelsRequest {
     body: ApiUpdateDashboardLabelsRequestV1;
+}
+
+export interface NgsiemApiUpdateEnrollmentTokensRequest {
+    ids: Array<string>;
+    body: ApiUpdateEnrollmentTokenRequestV1;
 }
 
 export interface NgsiemApiUpdateFileLabelsRequest {
@@ -1232,7 +1302,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["filename"] != null) {
-            queryParameters["filename"] = requestParameters["filename"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["filename"] = requestParameters["filename"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -1875,6 +1945,52 @@ export class NgsiemApi extends runtime.BaseAPI {
     }
 
     /**
+     * Request body fields: • name (string, REQUIRED): Token name, must be unique • config_id (string, OPTIONAL): Configuration ID to assign • expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+     * Create enrollment token
+     */
+    async createEnrollmentTokenRaw(
+        requestParameters: NgsiemApiCreateEnrollmentTokenRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiEnrollmentTokensResponseV1>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling createEnrollmentToken().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/entities/enrollment-tokens/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: ApiCreateEnrollmentTokenRequestV1ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiEnrollmentTokensResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Request body fields: • name (string, REQUIRED): Token name, must be unique • config_id (string, OPTIONAL): Configuration ID to assign • expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+     * Create enrollment token
+     */
+    async createEnrollmentToken(body: ApiCreateEnrollmentTokenRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiEnrollmentTokensResponseV1> {
+        const response = await this.createEnrollmentTokenRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Create Lookup File in NGSIEM
      */
     async createLookupFileRaw(
@@ -2252,7 +2368,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -2288,6 +2404,51 @@ export class NgsiemApi extends runtime.BaseAPI {
     }
 
     /**
+     * Delete one or more enrollment tokens by ID
+     */
+    async deleteEnrollmentTokensRaw(
+        requestParameters: NgsiemApiDeleteEnrollmentTokensRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiDeleteEnrollmentTokensResponseV1>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling deleteEnrollmentTokens().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/entities/enrollment-tokens/v1`,
+                method: "DELETE",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiDeleteEnrollmentTokensResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Delete one or more enrollment tokens by ID
+     */
+    async deleteEnrollmentTokens(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiDeleteEnrollmentTokensResponseV1> {
+        const response = await this.deleteEnrollmentTokensRaw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Delete Lookup File in NGSIEM
      */
     async deleteLookupFileRaw(
@@ -2297,7 +2458,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["filename"] != null) {
-            queryParameters["filename"] = requestParameters["filename"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["filename"] = requestParameters["filename"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -2396,7 +2557,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -2441,7 +2602,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -2486,7 +2647,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -3234,7 +3395,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -3270,6 +3431,186 @@ export class NgsiemApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<ApiGetDashboardTemplateResponseV1> {
         const response = await this.getDashboardTemplateRaw({ ids: ids, searchDomain: searchDomain }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get enrollment token(s) by ID (entities endpoint)
+     */
+    async getEnrollmentTokenEntitiesRaw(
+        requestParameters: NgsiemApiGetEnrollmentTokenEntitiesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiEnrollmentTokensResponseV1>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getEnrollmentTokenEntities().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/entities/enrollment-tokens/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiEnrollmentTokensResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Get enrollment token(s) by ID (entities endpoint)
+     */
+    async getEnrollmentTokenEntities(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiEnrollmentTokensResponseV1> {
+        const response = await this.getEnrollmentTokenEntitiesRaw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get enrollment token IDs only (queries endpoint for pagination)
+     */
+    async getEnrollmentTokenIDsRaw(
+        requestParameters: NgsiemApiGetEnrollmentTokenIDsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiEnrollmentTokenIDsResponseV1>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/queries/enrollment-tokens/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiEnrollmentTokenIDsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Get enrollment token IDs only (queries endpoint for pagination)
+     */
+    async getEnrollmentTokenIDs(limit?: string, offset?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiEnrollmentTokenIDsResponseV1> {
+        const response = await this.getEnrollmentTokenIDsRaw({ limit: limit, offset: offset }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get fleet configuration(s) by ID
+     */
+    async getFleetConfigurationEntitiesRaw(
+        requestParameters: NgsiemApiGetFleetConfigurationEntitiesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiFleetConfigurationsResponseV1>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getFleetConfigurationEntities().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/entities/configurations/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiFleetConfigurationsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Get fleet configuration(s) by ID
+     */
+    async getFleetConfigurationEntities(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiFleetConfigurationsResponseV1> {
+        const response = await this.getFleetConfigurationEntitiesRaw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get fleet configuration IDs only (queries endpoint for pagination)
+     */
+    async getFleetConfigurationIDsRaw(
+        requestParameters: NgsiemApiGetFleetConfigurationIDsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiFleetConfigurationIDsResponseV1>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/queries/configurations/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiFleetConfigurationIDsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Get fleet configuration IDs only (queries endpoint for pagination)
+     */
+    async getFleetConfigurationIDs(limit?: string, offset?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiFleetConfigurationIDsResponseV1> {
+        const response = await this.getFleetConfigurationIDsRaw({ limit: limit, offset: offset }, initOverrides);
         return await response.value();
     }
 
@@ -3506,6 +3847,51 @@ export class NgsiemApi extends runtime.BaseAPI {
     }
 
     /**
+     * Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly one of the query parameters ids and name. An unmatched field means \"not observed in the time window\", not \"the parser does not emit it\". The analysis can take up to 60 seconds.
+     */
+    async getParserDependenciesRaw(
+        requestParameters: NgsiemApiGetParserDependenciesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiGetParserDependenciesResponseV1>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        if (requestParameters["name"] != null) {
+            queryParameters["name"] = requestParameters["name"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-parsers:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-content/combined/parsers-dependencies/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiGetParserDependenciesResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly one of the query parameters ids and name. An unmatched field means \"not observed in the time window\", not \"the parser does not emit it\". The analysis can take up to 60 seconds.
+     */
+    async getParserDependencies(ids?: string, name?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiGetParserDependenciesResponseV1> {
+        const response = await this.getParserDependenciesRaw({ ids: ids, name: name }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Retrieve available rollback versions for a parser. Returns a list of previous versions that the parser can be rolled back to, including version metadata, changelog, and author information.
      */
     async getParserRollbackOptionsRaw(
@@ -3658,7 +4044,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -3707,7 +4093,7 @@ export class NgsiemApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         if (requestParameters["ids"] != null) {
-            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+            queryParameters["ids"] = requestParameters["ids"];
         }
 
         if (requestParameters["searchDomain"] != null) {
@@ -3880,6 +4266,96 @@ export class NgsiemApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<ApiListDashboardsResponseV1> {
         const response = await this.listDashboardsRaw({ limit: limit, offset: offset, filter: filter, searchDomain: searchDomain }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * List enrollment tokens with offset/limit pagination
+     */
+    async listEnrollmentTokensRaw(
+        requestParameters: NgsiemApiListEnrollmentTokensRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiEnrollmentTokensResponseV1>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/combined/enrollment-tokens/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiEnrollmentTokensResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * List enrollment tokens with offset/limit pagination
+     */
+    async listEnrollmentTokens(limit?: string, offset?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiEnrollmentTokensResponseV1> {
+        const response = await this.listEnrollmentTokensRaw({ limit: limit, offset: offset }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * List fleet configurations with offset/limit pagination
+     */
+    async listFleetConfigurationsRaw(
+        requestParameters: NgsiemApiListFleetConfigurationsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiFleetConfigurationsResponseV1>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/combined/configurations/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiFleetConfigurationsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * List fleet configurations with offset/limit pagination
+     */
+    async listFleetConfigurations(limit?: string, offset?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiFleetConfigurationsResponseV1> {
+        const response = await this.listFleetConfigurationsRaw({ limit: limit, offset: offset }, initOverrides);
         return await response.value();
     }
 
@@ -4617,6 +5093,60 @@ export class NgsiemApi extends runtime.BaseAPI {
      */
     async updateDashboardLabels(body: ApiUpdateDashboardLabelsRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiLabelResponseV1> {
         const response = await this.updateDashboardLabelsRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Request body fields:  • config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+     * Update the configuration assignment of one or more enrollment tokens by ID
+     */
+    async updateEnrollmentTokensRaw(
+        requestParameters: NgsiemApiUpdateEnrollmentTokensRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ApiEnrollmentTokensResponseV1>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling updateEnrollmentTokens().');
+        }
+
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling updateEnrollmentTokens().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-fleet-management:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem-fleet-management/entities/enrollment-tokens/v1`,
+                method: "PATCH",
+                headers: headerParameters,
+                query: queryParameters,
+                body: ApiUpdateEnrollmentTokenRequestV1ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ApiEnrollmentTokensResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Request body fields:  • config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+     * Update the configuration assignment of one or more enrollment tokens by ID
+     */
+    async updateEnrollmentTokens(ids: Array<string>, body: ApiUpdateEnrollmentTokenRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiEnrollmentTokensResponseV1> {
+        const response = await this.updateEnrollmentTokensRaw({ ids: ids, body: body }, initOverrides);
         return await response.value();
     }
 

@@ -20,13 +20,13 @@ import { mapValues } from "../runtime";
  */
 export interface TimeFilter {
     /**
-     * End of the window, RFC 3339.
+     * The end of the window, RFC 3339.
      * @type {string}
      * @memberof TimeFilter
      */
     end: string;
     /**
-     * Start of the window, RFC 3339.
+     * The start of the window, RFC 3339.
      * @type {string}
      * @memberof TimeFilter
      */

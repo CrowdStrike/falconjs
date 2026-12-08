@@ -27,6 +27,7 @@ import type {
     DomainOCIValidateRequestV1,
     MsaReplyMetaOnly,
     MsaspecResponseFields,
+    RestOCIDownloadScriptRequestV2,
 } from "../models/index";
 import {
     DomainOCIDownloadScriptRequestV1FromJSON,
@@ -55,6 +56,8 @@ import {
     MsaReplyMetaOnlyToJSON,
     MsaspecResponseFieldsFromJSON,
     MsaspecResponseFieldsToJSON,
+    RestOCIDownloadScriptRequestV2FromJSON,
+    RestOCIDownloadScriptRequestV2ToJSON,
 } from "../models/index";
 
 export interface CloudOciRegistrationApiCloudSecurityRegistrationOciCreateAccountRequest {
@@ -67,6 +70,10 @@ export interface CloudOciRegistrationApiCloudSecurityRegistrationOciDeleteAccoun
 
 export interface CloudOciRegistrationApiCloudSecurityRegistrationOciDownloadScriptRequest {
     body: DomainOCIDownloadScriptRequestV1;
+}
+
+export interface CloudOciRegistrationApiCloudSecurityRegistrationOciDownloadScriptV2Request {
+    body: RestOCIDownloadScriptRequestV2;
 }
 
 export interface CloudOciRegistrationApiCloudSecurityRegistrationOciGetAccountRequest {
@@ -226,6 +233,49 @@ export class CloudOciRegistrationApi extends runtime.BaseAPI {
     ): Promise<DomainOCIProvisionGetAccountScriptResponseV1> {
         const response = await this.cloudSecurityRegistrationOciDownloadScriptRaw({ body: body }, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.
+     */
+    async cloudSecurityRegistrationOciDownloadScriptV2Raw(
+        requestParameters: CloudOciRegistrationApiCloudSecurityRegistrationOciDownloadScriptV2Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling cloudSecurityRegistrationOciDownloadScriptV2().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-oci-registration:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-oci/entities/scripts/v2`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: RestOCIDownloadScriptRequestV2ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.
+     */
+    async cloudSecurityRegistrationOciDownloadScriptV2(body: RestOCIDownloadScriptRequestV2, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.cloudSecurityRegistrationOciDownloadScriptV2Raw({ body: body }, initOverrides);
     }
 
     /**

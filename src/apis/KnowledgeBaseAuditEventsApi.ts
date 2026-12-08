@@ -47,7 +47,6 @@ export interface KnowledgeBaseAuditEventsApiEntitiesKnowledgeBaseAuditEventsV1Re
     knowledgeBaseId: string;
     ids: Array<string>;
     includeDeleted?: boolean;
-    projectId?: string;
 }
 
 export interface KnowledgeBaseAuditEventsApiQueriesKnowledgeBaseAuditEventsV1Request {
@@ -174,10 +173,6 @@ export class KnowledgeBaseAuditEventsApi extends runtime.BaseAPI {
             queryParameters["include_deleted"] = requestParameters["includeDeleted"];
         }
 
-        if (requestParameters["projectId"] != null) {
-            queryParameters["project_id"] = requestParameters["projectId"];
-        }
-
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -205,10 +200,9 @@ export class KnowledgeBaseAuditEventsApi extends runtime.BaseAPI {
         knowledgeBaseId: string,
         ids: Array<string>,
         includeDeleted?: boolean,
-        projectId?: string,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<DomainReplyEntitiesKnowledgeBaseAuditEventsResponse> {
-        const response = await this.entitiesKnowledgeBaseAuditEventsV1Raw({ knowledgeBaseId: knowledgeBaseId, ids: ids, includeDeleted: includeDeleted, projectId: projectId }, initOverrides);
+        const response = await this.entitiesKnowledgeBaseAuditEventsV1Raw({ knowledgeBaseId: knowledgeBaseId, ids: ids, includeDeleted: includeDeleted }, initOverrides);
         return await response.value();
     }
 

@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface SensitiveDataPredefinedPII {
     /**
-     * Name of the predefined PII detector.
+     * The name of the built-in PII detector to apply.
      * @type {string}
      * @memberof SensitiveDataPredefinedPII
      */

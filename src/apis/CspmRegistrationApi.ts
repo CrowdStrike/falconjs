@@ -14,7 +14,7 @@
 
 import * as runtime from "../runtime";
 import type {
-    CdrioamanagerGetCloudEventIDsResponse,
+    CdrioamanagerDeprecatedGetCloudEventIDsResponse,
     MsaBaseEntitiesResponse,
     MsaMetaInfo,
     MsaReplyMetaOnly,
@@ -55,8 +55,8 @@ import type {
     RegistrationScanScheduleUpdateRequestV1,
 } from "../models/index";
 import {
-    CdrioamanagerGetCloudEventIDsResponseFromJSON,
-    CdrioamanagerGetCloudEventIDsResponseToJSON,
+    CdrioamanagerDeprecatedGetCloudEventIDsResponseFromJSON,
+    CdrioamanagerDeprecatedGetCloudEventIDsResponseToJSON,
     MsaBaseEntitiesResponseFromJSON,
     MsaBaseEntitiesResponseToJSON,
     MsaMetaInfoFromJSON,
@@ -1783,7 +1783,7 @@ export class CspmRegistrationApi extends runtime.BaseAPI {
     async getCloudEventIDsRaw(
         requestParameters: CspmRegistrationApiGetCloudEventIDsRequest,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<CdrioamanagerGetCloudEventIDsResponse>> {
+    ): Promise<runtime.ApiResponse<CdrioamanagerDeprecatedGetCloudEventIDsResponse>> {
         if (requestParameters["xCSUSERUUID"] == null) {
             throw new runtime.RequiredError("xCSUSERUUID", 'Required parameter "xCSUSERUUID" was null or undefined when calling getCloudEventIDs().');
         }
@@ -1819,14 +1819,14 @@ export class CspmRegistrationApi extends runtime.BaseAPI {
             initOverrides,
         );
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CdrioamanagerGetCloudEventIDsResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => CdrioamanagerDeprecatedGetCloudEventIDsResponseFromJSON(jsonValue));
     }
 
     /**
      * Deprecated: use cdrapi entities/event-details/v1 \'logscale_related_events_query\' instead. Get list of related cloud event LogScale IDs for a given IOA.
      * @deprecated
      */
-    async getCloudEventIDs(xCSUSERUUID: string, id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CdrioamanagerGetCloudEventIDsResponse> {
+    async getCloudEventIDs(xCSUSERUUID: string, id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CdrioamanagerDeprecatedGetCloudEventIDsResponse> {
         const response = await this.getCloudEventIDsRaw({ xCSUSERUUID: xCSUSERUUID, id: id }, initOverrides);
         return await response.value();
     }

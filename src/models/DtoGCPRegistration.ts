@@ -51,19 +51,13 @@ export interface DtoGCPRegistration {
      * @type {boolean}
      * @memberof DtoGCPRegistration
      */
+    cidHasGoogleWorkspace?: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof DtoGCPRegistration
+     */
     cloudRegistrationEnabled: boolean;
-    /**
-     *
-     * @type {string}
-     * @memberof DtoGCPRegistration
-     */
-    connectedThroughRegistrationId?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof DtoGCPRegistration
-     */
-    connectedThroughRegistrationName?: string;
     /**
      *
      * @type {Date}
@@ -265,9 +259,8 @@ export function DtoGCPRegistrationFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         additionalProperties: json["additional_properties"] == null ? undefined : json["additional_properties"],
+        cidHasGoogleWorkspace: json["cid_has_google_workspace"] == null ? undefined : json["cid_has_google_workspace"],
         cloudRegistrationEnabled: json["cloud_registration_enabled"],
-        connectedThroughRegistrationId: json["connected_through_registration_id"] == null ? undefined : json["connected_through_registration_id"],
-        connectedThroughRegistrationName: json["connected_through_registration_name"] == null ? undefined : json["connected_through_registration_name"],
         created: json["created"] == null ? undefined : new Date(json["created"]),
         cspmEnabled: json["cspm_enabled"],
         deploymentMethod: json["deployment_method"] == null ? undefined : json["deployment_method"],
@@ -307,9 +300,8 @@ export function DtoGCPRegistrationToJSON(value?: DtoGCPRegistration | null): any
     }
     return {
         additional_properties: value["additionalProperties"],
+        cid_has_google_workspace: value["cidHasGoogleWorkspace"],
         cloud_registration_enabled: value["cloudRegistrationEnabled"],
-        connected_through_registration_id: value["connectedThroughRegistrationId"],
-        connected_through_registration_name: value["connectedThroughRegistrationName"],
         created: value["created"] == null ? undefined : value["created"].toISOString(),
         cspm_enabled: value["cspmEnabled"],
         deployment_method: value["deploymentMethod"],

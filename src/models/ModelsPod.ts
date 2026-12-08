@@ -99,6 +99,12 @@ export interface ModelsPod {
     containerCount: number;
     /**
      *
+     * @type {string}
+     * @memberof ModelsPod
+     */
+    containerWorkloadPolicyId: string;
+    /**
+     *
      * @type {Array<{ [key: string]: string; }>}
      * @memberof ModelsPod
      */
@@ -320,6 +326,7 @@ export function instanceOfModelsPod(value: object): value is ModelsPod {
     if (!("clusterId" in value) || value["clusterId"] === undefined) return false;
     if (!("clusterName" in value) || value["clusterName"] === undefined) return false;
     if (!("containerCount" in value) || value["containerCount"] === undefined) return false;
+    if (!("containerWorkloadPolicyId" in value) || value["containerWorkloadPolicyId"] === undefined) return false;
     if (!("containers" in value) || value["containers"] === undefined) return false;
     if (!("createdAt" in value) || value["createdAt"] === undefined) return false;
     if (!("firstSeen" in value) || value["firstSeen"] === undefined) return false;
@@ -378,6 +385,7 @@ export function ModelsPodFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         clusterId: json["cluster_id"],
         clusterName: json["cluster_name"],
         containerCount: json["container_count"],
+        containerWorkloadPolicyId: json["container_workload_policy_id"],
         containers: json["containers"],
         createdAt: json["created_at"],
         deletedAt: json["deleted_at"] == null ? undefined : json["deleted_at"],
@@ -433,6 +441,7 @@ export function ModelsPodToJSON(value?: ModelsPod | null): any {
         cluster_id: value["clusterId"],
         cluster_name: value["clusterName"],
         container_count: value["containerCount"],
+        container_workload_policy_id: value["containerWorkloadPolicyId"],
         containers: value["containers"],
         created_at: value["createdAt"],
         deleted_at: value["deletedAt"],

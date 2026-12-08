@@ -77,6 +77,12 @@ export interface ApiPersistedAggregation {
      */
     queryString: string;
     /**
+     * Whether PA is rollupable for future rollup functionality
+     * @type {boolean}
+     * @memberof ApiPersistedAggregation
+     */
+    rollupable: boolean;
+    /**
      *
      * @type {ApiPersistedAggregationSchedule}
      * @memberof ApiPersistedAggregation
@@ -117,6 +123,7 @@ export function instanceOfApiPersistedAggregation(value: object): value is ApiPe
     if (!("name" in value) || value["name"] === undefined) return false;
     if (!("queryOwnershipType" in value) || value["queryOwnershipType"] === undefined) return false;
     if (!("queryString" in value) || value["queryString"] === undefined) return false;
+    if (!("rollupable" in value) || value["rollupable"] === undefined) return false;
     if (!("schedule" in value) || value["schedule"] === undefined) return false;
     if (!("searchDomain" in value) || value["searchDomain"] === undefined) return false;
     if (!("searchDomainType" in value) || value["searchDomainType"] === undefined) return false;
@@ -142,6 +149,7 @@ export function ApiPersistedAggregationFromJSONTyped(json: any, ignoreDiscrimina
         name: json["name"],
         queryOwnershipType: json["query_ownership_type"],
         queryString: json["query_string"],
+        rollupable: json["rollupable"],
         schedule: ApiPersistedAggregationScheduleFromJSON(json["schedule"]),
         searchDomain: json["search_domain"],
         searchDomainType: json["search_domain_type"],
@@ -164,6 +172,7 @@ export function ApiPersistedAggregationToJSON(value?: ApiPersistedAggregation | 
         name: value["name"],
         query_ownership_type: value["queryOwnershipType"],
         query_string: value["queryString"],
+        rollupable: value["rollupable"],
         schedule: ApiPersistedAggregationScheduleToJSON(value["schedule"]),
         search_domain: value["searchDomain"],
         search_domain_type: value["searchDomainType"],

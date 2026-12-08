@@ -24,6 +24,12 @@ export interface ApiLocalApplicationUpdateRequestV1 {
      * @type {boolean}
      * @memberof ApiLocalApplicationUpdateRequestV1
      */
+    allowChildCidToOverride?: boolean | null;
+    /**
+     *
+     * @type {boolean}
+     * @memberof ApiLocalApplicationUpdateRequestV1
+     */
     applyRulesForChildrenProcesses: boolean;
     /**
      *
@@ -85,6 +91,7 @@ export function ApiLocalApplicationUpdateRequestV1FromJSONTyped(json: any, ignor
         return json;
     }
     return {
+        allowChildCidToOverride: json["allow_child_cid_to_override"] == null ? undefined : json["allow_child_cid_to_override"],
         applyRulesForChildrenProcesses: json["apply_rules_for_children_processes"],
         emitRuleMatchedEventsOnly: json["emit_rule_matched_events_only"],
         enableRenameDetection: json["enable_rename_detection"],
@@ -100,6 +107,7 @@ export function ApiLocalApplicationUpdateRequestV1ToJSON(value?: ApiLocalApplica
         return value;
     }
     return {
+        allow_child_cid_to_override: value["allowChildCidToOverride"],
         apply_rules_for_children_processes: value["applyRulesForChildrenProcesses"],
         emit_rule_matched_events_only: value["emitRuleMatchedEventsOnly"],
         enable_rename_detection: value["enableRenameDetection"],

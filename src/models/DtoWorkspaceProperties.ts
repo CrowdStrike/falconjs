@@ -13,6 +13,10 @@
  */
 
 import { mapValues } from "../runtime";
+import type { DtoConnectedThroughRegistration } from "./DtoConnectedThroughRegistration";
+import { DtoConnectedThroughRegistrationFromJSON, DtoConnectedThroughRegistrationFromJSONTyped, DtoConnectedThroughRegistrationToJSON } from "./DtoConnectedThroughRegistration";
+import type { DtoWorkspaceCondition } from "./DtoWorkspaceCondition";
+import { DtoWorkspaceConditionFromJSON, DtoWorkspaceConditionFromJSONTyped, DtoWorkspaceConditionToJSON } from "./DtoWorkspaceCondition";
 import type { DtoWorkspaceFederatedIdentity } from "./DtoWorkspaceFederatedIdentity";
 import { DtoWorkspaceFederatedIdentityFromJSON, DtoWorkspaceFederatedIdentityFromJSONTyped, DtoWorkspaceFederatedIdentityToJSON } from "./DtoWorkspaceFederatedIdentity";
 import type { DtoWorkspaceInfraManagerProperties } from "./DtoWorkspaceInfraManagerProperties";
@@ -24,6 +28,18 @@ import { DtoWorkspaceInfraManagerPropertiesFromJSON, DtoWorkspaceInfraManagerPro
  * @interface DtoWorkspaceProperties
  */
 export interface DtoWorkspaceProperties {
+    /**
+     *
+     * @type {Array<DtoWorkspaceCondition>}
+     * @memberof DtoWorkspaceProperties
+     */
+    conditions?: Array<DtoWorkspaceCondition>;
+    /**
+     *
+     * @type {DtoConnectedThroughRegistration}
+     * @memberof DtoWorkspaceProperties
+     */
+    connectedThroughRegistration?: DtoConnectedThroughRegistration;
     /**
      *
      * @type {Date}
@@ -62,10 +78,22 @@ export interface DtoWorkspaceProperties {
     infraManagerProperties?: DtoWorkspaceInfraManagerProperties;
     /**
      *
+     * @type {Date}
+     * @memberof DtoWorkspaceProperties
+     */
+    lastScanCompletedAt?: Date;
+    /**
+     *
      * @type {string}
      * @memberof DtoWorkspaceProperties
      */
     organizationId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceProperties
+     */
+    primaryDomain?: string;
     /**
      *
      * @type {string}
@@ -105,13 +133,17 @@ export function DtoWorkspacePropertiesFromJSONTyped(json: any, ignoreDiscriminat
         return json;
     }
     return {
+        conditions: json["conditions"] == null ? undefined : (json["conditions"] as Array<any>).map(DtoWorkspaceConditionFromJSON),
+        connectedThroughRegistration: json["connected_through_registration"] == null ? undefined : DtoConnectedThroughRegistrationFromJSON(json["connected_through_registration"]),
         created: new Date(json["created"]),
         customerId: json["customer_id"] == null ? undefined : json["customer_id"],
         deploymentMethod: json["deployment_method"] == null ? undefined : json["deployment_method"],
         enabled: json["enabled"],
         federatedIdentity: json["federated_identity"] == null ? undefined : DtoWorkspaceFederatedIdentityFromJSON(json["federated_identity"]),
         infraManagerProperties: json["infra_manager_properties"] == null ? undefined : DtoWorkspaceInfraManagerPropertiesFromJSON(json["infra_manager_properties"]),
+        lastScanCompletedAt: json["last_scan_completed_at"] == null ? undefined : new Date(json["last_scan_completed_at"]),
         organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
+        primaryDomain: json["primary_domain"] == null ? undefined : json["primary_domain"],
         registrationId: json["registration_id"] == null ? undefined : json["registration_id"],
         status: json["status"] == null ? undefined : json["status"],
         updated: new Date(json["updated"]),
@@ -123,13 +155,17 @@ export function DtoWorkspacePropertiesToJSON(value?: DtoWorkspaceProperties | nu
         return value;
     }
     return {
+        conditions: value["conditions"] == null ? undefined : (value["conditions"] as Array<any>).map(DtoWorkspaceConditionToJSON),
+        connected_through_registration: DtoConnectedThroughRegistrationToJSON(value["connectedThroughRegistration"]),
         created: value["created"].toISOString(),
         customer_id: value["customerId"],
         deployment_method: value["deploymentMethod"],
         enabled: value["enabled"],
         federated_identity: DtoWorkspaceFederatedIdentityToJSON(value["federatedIdentity"]),
         infra_manager_properties: DtoWorkspaceInfraManagerPropertiesToJSON(value["infraManagerProperties"]),
+        last_scan_completed_at: value["lastScanCompletedAt"] == null ? undefined : value["lastScanCompletedAt"].toISOString(),
         organization_id: value["organizationId"],
+        primary_domain: value["primaryDomain"],
         registration_id: value["registrationId"],
         status: value["status"],
         updated: value["updated"].toISOString(),

@@ -33,13 +33,13 @@ export interface PolicymanagerExternalClassificationProperties {
      * @type {string}
      * @memberof PolicymanagerExternalClassificationProperties
      */
-    contentPatternsOperator?: PolicymanagerExternalClassificationPropertiesContentPatternsOperatorEnum;
+    contentPatternsOperator?: PolicymanagerExternalClassificationPropertiesContentPatternsOperatorEnum | null;
     /**
      * Warning: Disabling evidence duplication will also disable forensic screen capture in all the rules
      * @type {boolean}
      * @memberof PolicymanagerExternalClassificationProperties
      */
-    evidenceDuplicationEnabled?: boolean;
+    evidenceDuplicationEnabled?: boolean | null;
     /**
      *
      * @type {Array<string>}
@@ -57,7 +57,7 @@ export interface PolicymanagerExternalClassificationProperties {
      * @type {string}
      * @memberof PolicymanagerExternalClassificationProperties
      */
-    protectionMode?: PolicymanagerExternalClassificationPropertiesProtectionModeEnum;
+    protectionMode?: PolicymanagerExternalClassificationPropertiesProtectionModeEnum | null;
     /**
      *
      * @type {Array<PolicymanagerExternalRule>}

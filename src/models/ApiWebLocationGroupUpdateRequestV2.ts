@@ -24,19 +24,19 @@ export interface ApiWebLocationGroupUpdateRequestV2 {
      * @type {string}
      * @memberof ApiWebLocationGroupUpdateRequestV2
      */
-    description?: string;
+    description?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiWebLocationGroupUpdateRequestV2
      */
-    name?: string;
+    name?: string | null;
     /**
      *
      * @type {Array<string>}
      * @memberof ApiWebLocationGroupUpdateRequestV2
      */
-    webLocationIds?: Array<string>;
+    webLocationIds?: Array<string> | null;
 }
 
 /**

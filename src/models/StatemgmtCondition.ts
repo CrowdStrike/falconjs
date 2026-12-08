@@ -33,6 +33,12 @@ export interface StatemgmtCondition {
     isVisible: boolean;
     /**
      *
+     * @type {number}
+     * @memberof StatemgmtCondition
+     */
+    issueId?: number;
+    /**
+     *
      * @type {Date}
      * @memberof StatemgmtCondition
      */
@@ -86,6 +92,7 @@ export function StatemgmtConditionFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         feature: json["feature"],
         isVisible: json["is_visible"],
+        issueId: json["issue_id"] == null ? undefined : json["issue_id"],
         lastTransition: new Date(json["last_transition"]),
         message: json["message"] == null ? undefined : json["message"],
         reason: json["reason"] == null ? undefined : json["reason"],
@@ -101,6 +108,7 @@ export function StatemgmtConditionToJSON(value?: StatemgmtCondition | null): any
     return {
         feature: value["feature"],
         is_visible: value["isVisible"],
+        issue_id: value["issueId"],
         last_transition: value["lastTransition"].toISOString(),
         message: value["message"],
         reason: value["reason"],

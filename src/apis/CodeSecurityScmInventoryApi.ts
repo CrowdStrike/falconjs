@@ -32,6 +32,13 @@ export interface CodeSecurityScmInventoryApiListSCMRepositoriesRequest {
     offset?: number;
 }
 
+export interface CodeSecurityScmInventoryApiListSCMRepositoriesLegacyRequest {
+    filter?: string;
+    sort?: string;
+    limit?: number;
+    offset?: number;
+}
+
 export interface CodeSecurityScmInventoryApiListSCMRepositoryBranchesRequest {
     repositoryId: string;
 }
@@ -161,7 +168,7 @@ export class CodeSecurityScmInventoryApi extends runtime.BaseAPI {
 
         const response = await this.request(
             {
-                path: `/scm-integration/entities/repositories/v1`,
+                path: `/scm-integration/combined/repositories/v1`,
                 method: "GET",
                 headers: headerParameters,
                 query: queryParameters,
@@ -177,6 +184,59 @@ export class CodeSecurityScmInventoryApi extends runtime.BaseAPI {
      */
     async listSCMRepositories(filter?: string, sort?: string, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ModelApiResponse> {
         const response = await this.listSCMRepositoriesRaw({ filter: filter, sort: sort, limit: limit, offset: offset }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * List discovered SCM repositories for a customer
+     */
+    async listSCMRepositoriesLegacyRaw(
+        requestParameters: CodeSecurityScmInventoryApiListSCMRepositoriesLegacyRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ModelApiResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["filter"] != null) {
+            queryParameters["filter"] = requestParameters["filter"];
+        }
+
+        if (requestParameters["sort"] != null) {
+            queryParameters["sort"] = requestParameters["sort"];
+        }
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["code-security-scm-inventory:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/scm-integration/entities/repositories/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ModelApiResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * List discovered SCM repositories for a customer
+     */
+    async listSCMRepositoriesLegacy(filter?: string, sort?: string, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ModelApiResponse> {
+        const response = await this.listSCMRepositoriesLegacyRaw({ filter: filter, sort: sort, limit: limit, offset: offset }, initOverrides);
         return await response.value();
     }
 

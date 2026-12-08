@@ -13,8 +13,10 @@
  */
 
 import { mapValues } from "../runtime";
-import type { RestapiHoneypotIntelligence } from "./RestapiHoneypotIntelligence";
-import { RestapiHoneypotIntelligenceFromJSON, RestapiHoneypotIntelligenceFromJSONTyped, RestapiHoneypotIntelligenceToJSON } from "./RestapiHoneypotIntelligence";
+import type { RestapiExternalExposure } from "./RestapiExternalExposure";
+import { RestapiExternalExposureFromJSON, RestapiExternalExposureFromJSONTyped, RestapiExternalExposureToJSON } from "./RestapiExternalExposure";
+import type { RestapiObservedActivity } from "./RestapiObservedActivity";
+import { RestapiObservedActivityFromJSON, RestapiObservedActivityFromJSONTyped, RestapiObservedActivityToJSON } from "./RestapiObservedActivity";
 
 /**
  *
@@ -54,10 +56,10 @@ export interface RestapiIPv6 {
     countryCode?: string;
     /**
      *
-     * @type {RestapiHoneypotIntelligence}
+     * @type {RestapiExternalExposure}
      * @memberof RestapiIPv6
      */
-    honeypotIntelligence?: RestapiHoneypotIntelligence;
+    externalExposure?: RestapiExternalExposure;
     /**
      * This can be one of: `AdversaryControlled`, `CDN`, `PublicDNSResolver`, `CaptivePortal`, `DNSSinkhole`, `DNSRootServer`, `HoneypotHoneypot`, etc.
      * @type {Array<string>}
@@ -76,6 +78,12 @@ export interface RestapiIPv6 {
      * @memberof RestapiIPv6
      */
     iSP?: string;
+    /**
+     *
+     * @type {RestapiObservedActivity}
+     * @memberof RestapiIPv6
+     */
+    observedActivity?: RestapiObservedActivity;
     /**
      * Organization associated with the address, often but not always the ISP
      * @type {string}
@@ -105,10 +113,11 @@ export function RestapiIPv6FromJSONTyped(json: any, ignoreDiscriminator: boolean
         city: json["City"] == null ? undefined : json["City"],
         country: json["Country"] == null ? undefined : json["Country"],
         countryCode: json["CountryCode"] == null ? undefined : json["CountryCode"],
-        honeypotIntelligence: json["HoneypotIntelligence"] == null ? undefined : RestapiHoneypotIntelligenceFromJSON(json["HoneypotIntelligence"]),
+        externalExposure: json["ExternalExposure"] == null ? undefined : RestapiExternalExposureFromJSON(json["ExternalExposure"]),
         iPProperties: json["IPProperties"] == null ? undefined : json["IPProperties"],
         iPv6: json["IPv6"] == null ? undefined : json["IPv6"],
         iSP: json["ISP"] == null ? undefined : json["ISP"],
+        observedActivity: json["ObservedActivity"] == null ? undefined : RestapiObservedActivityFromJSON(json["ObservedActivity"]),
         organization: json["Organization"] == null ? undefined : json["Organization"],
     };
 }
@@ -123,10 +132,11 @@ export function RestapiIPv6ToJSON(value?: RestapiIPv6 | null): any {
         City: value["city"],
         Country: value["country"],
         CountryCode: value["countryCode"],
-        HoneypotIntelligence: RestapiHoneypotIntelligenceToJSON(value["honeypotIntelligence"]),
+        ExternalExposure: RestapiExternalExposureToJSON(value["externalExposure"]),
         IPProperties: value["iPProperties"],
         IPv6: value["iPv6"],
         ISP: value["iSP"],
+        ObservedActivity: RestapiObservedActivityToJSON(value["observedActivity"]),
         Organization: value["organization"],
     };
 }

@@ -20,13 +20,13 @@ import { mapValues } from "../runtime";
  */
 export interface AgentSort {
     /**
-     * Select field for sorting results.
+     * The agent field to sort by.
      * @type {string}
      * @memberof AgentSort
      */
     field?: AgentSortFieldEnum;
     /**
-     * Select sorting order.
+     * The sort direction: ASC for ascending, DESC for descending.
      * @type {string}
      * @memberof AgentSort
      */

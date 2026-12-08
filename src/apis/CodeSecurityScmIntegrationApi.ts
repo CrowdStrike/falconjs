@@ -327,7 +327,7 @@ export class CodeSecurityScmIntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exchange a GitHub App manifest code or complete registration after installation
+     * Start GitHub App creation, exchange a manifest code, or complete registration after installation
      */
     async exchangeGitHubAppCodeRaw(
         requestParameters: CodeSecurityScmIntegrationApiExchangeGitHubAppCodeRequest,
@@ -363,7 +363,7 @@ export class CodeSecurityScmIntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Exchange a GitHub App manifest code or complete registration after installation
+     * Start GitHub App creation, exchange a manifest code, or complete registration after installation
      */
     async exchangeGitHubAppCode(body: ApiExchangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ModelApiResponse> {
         const response = await this.exchangeGitHubAppCodeRaw({ body: body }, initOverrides);

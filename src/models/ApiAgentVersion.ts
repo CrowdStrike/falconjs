@@ -164,6 +164,18 @@ export interface ApiAgentVersion {
     projectId?: string;
     /**
      *
+     * @type {Date}
+     * @memberof ApiAgentVersion
+     */
+    publishedAt: Date;
+    /**
+     *
+     * @type {ApiUser}
+     * @memberof ApiAgentVersion
+     */
+    publishedBy: ApiUser;
+    /**
+     *
      * @type {string}
      * @memberof ApiAgentVersion
      */
@@ -228,6 +240,8 @@ export function instanceOfApiAgentVersion(value: object): value is ApiAgentVersi
     if (!("name" in value) || value["name"] === undefined) return false;
     if (!("outputFormat" in value) || value["outputFormat"] === undefined) return false;
     if (!("parentVersionIds" in value) || value["parentVersionIds"] === undefined) return false;
+    if (!("publishedAt" in value) || value["publishedAt"] === undefined) return false;
+    if (!("publishedBy" in value) || value["publishedBy"] === undefined) return false;
     if (!("skillIds" in value) || value["skillIds"] === undefined) return false;
     if (!("systemPrompt" in value) || value["systemPrompt"] === undefined) return false;
     if (!("targetingConfig" in value) || value["targetingConfig"] === undefined) return false;
@@ -267,6 +281,8 @@ export function ApiAgentVersionFromJSONTyped(json: any, ignoreDiscriminator: boo
         outputFormat: ApiAgentOutputFormatFromJSON(json["output_format"]),
         parentVersionIds: json["parent_version_ids"],
         projectId: json["project_id"] == null ? undefined : json["project_id"],
+        publishedAt: new Date(json["published_at"]),
+        publishedBy: ApiUserFromJSON(json["published_by"]),
         semanticVersion: json["semantic_version"] == null ? undefined : json["semantic_version"],
         skillIds: json["skill_ids"],
         systemPrompt: json["system_prompt"],
@@ -303,6 +319,8 @@ export function ApiAgentVersionToJSON(value?: ApiAgentVersion | null): any {
         output_format: ApiAgentOutputFormatToJSON(value["outputFormat"]),
         parent_version_ids: value["parentVersionIds"],
         project_id: value["projectId"],
+        published_at: value["publishedAt"].toISOString(),
+        published_by: ApiUserToJSON(value["publishedBy"]),
         semantic_version: value["semanticVersion"],
         skill_ids: value["skillIds"],
         system_prompt: value["systemPrompt"],

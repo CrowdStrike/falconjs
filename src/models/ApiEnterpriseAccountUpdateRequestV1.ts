@@ -24,19 +24,19 @@ export interface ApiEnterpriseAccountUpdateRequestV1 {
      * @type {Array<string>}
      * @memberof ApiEnterpriseAccountUpdateRequestV1
      */
-    domains?: Array<string>;
+    domains?: Array<string> | null;
     /**
      *
      * @type {string}
      * @memberof ApiEnterpriseAccountUpdateRequestV1
      */
-    id?: string;
+    id?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiEnterpriseAccountUpdateRequestV1
      */
-    name?: string;
+    name?: string | null;
 }
 
 /**

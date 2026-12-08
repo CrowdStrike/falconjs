@@ -35,6 +35,12 @@ export interface V2Trigger {
      * @type {string}
      * @memberof V2Trigger
      */
+    id?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof V2Trigger
+     */
     name?: string;
     /**
      *
@@ -92,6 +98,7 @@ export function V2TriggerFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         event: json["event"] == null ? undefined : json["event"],
+        id: json["id"] == null ? undefined : json["id"],
         name: json["name"] == null ? undefined : json["name"],
         next: json["next"],
         parameters: json["parameters"] == null ? undefined : json["parameters"],
@@ -108,6 +115,7 @@ export function V2TriggerToJSON(value?: V2Trigger | null): any {
     }
     return {
         event: value["event"],
+        id: value["id"],
         name: value["name"],
         next: value["next"],
         parameters: value["parameters"],

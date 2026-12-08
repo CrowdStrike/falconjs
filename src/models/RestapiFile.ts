@@ -29,6 +29,30 @@ export interface RestapiFile {
      */
     appClassification?: Array<string>;
     /**
+     * CRC32 checksum of the file
+     * @type {number}
+     * @memberof RestapiFile
+     */
+    cRC32?: number;
+    /**
+     * PE compilers detected on the sample, one of: `Delphi`, `DotNET`, `VB`, `VBPcode`, `VC`, `MinGW`
+     * @type {Array<string>}
+     * @memberof RestapiFile
+     */
+    compiler?: Array<string>;
+    /**
+     * Shannon entropy of the file contents; high values suggest packing or encryption
+     * @type {number}
+     * @memberof RestapiFile
+     */
+    entropy?: number;
+    /**
+     * File names the sample was observed under, taken from the file paths linked to it
+     * @type {Array<string>}
+     * @memberof RestapiFile
+     */
+    fileNames?: Array<string>;
+    /**
      * This can be one of: `C2Config`, `Phishing`, `ProxyScript`, `RansomNote`, `Certificate`, `JA3`, `PEResource`, `PEOverlay`, `PESection`
      * @type {Array<string>}
      * @memberof RestapiFile
@@ -53,17 +77,53 @@ export interface RestapiFile {
      */
     filename?: Array<string>;
     /**
+     * Hash of the PE import table, used to find samples sharing the same imports
+     * @type {string}
+     * @memberof RestapiFile
+     */
+    imphash?: string;
+    /**
+     * PE installers detected on the sample (e.g. `NSIS`, `InnoSetup`, `InstallShield`)
+     * @type {Array<string>}
+     * @memberof RestapiFile
+     */
+    installer?: Array<string>;
+    /**
      * MD5 hash of the file
      * @type {string}
      * @memberof RestapiFile
      */
     mD5?: string;
     /**
+     * Detected content type of the file, per the WHATWG mimesniff specification
+     * @type {string}
+     * @memberof RestapiFile
+     */
+    mIMEType?: string;
+    /**
      * libmagic (file command) output on the sample
      * @type {string}
      * @memberof RestapiFile
      */
     magicFileType?: string;
+    /**
+     * PEiD signature matches on the sample (e.g. `UPX v1.24`)
+     * @type {Array<string>}
+     * @memberof RestapiFile
+     */
+    pEiD?: Array<string>;
+    /**
+     * PE packers detected on the sample (e.g. `UPX`, `ASPack`, `Themida`)
+     * @type {Array<string>}
+     * @memberof RestapiFile
+     */
+    packer?: Array<string>;
+    /**
+     * Structural hash of the PE file
+     * @type {string}
+     * @memberof RestapiFile
+     */
+    pehash?: string;
     /**
      * SHA1 hash of the file
      * @type {string}
@@ -76,6 +136,12 @@ export interface RestapiFile {
      * @memberof RestapiFile
      */
     sHA256?: string;
+    /**
+     * Fuzzy hash of the file, used to find near-identical samples
+     * @type {string}
+     * @memberof RestapiFile
+     */
+    ssdeep?: string;
     /**
      * Known-good software matches for the clean file
      * @type {Array<RestapiVendor>}
@@ -101,14 +167,25 @@ export function RestapiFileFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         appClassification: json["AppClassification"] == null ? undefined : json["AppClassification"],
+        cRC32: json["CRC32"] == null ? undefined : json["CRC32"],
+        compiler: json["Compiler"] == null ? undefined : json["Compiler"],
+        entropy: json["Entropy"] == null ? undefined : json["Entropy"],
+        fileNames: json["FileNames"] == null ? undefined : json["FileNames"],
         fileProperties: json["FileProperties"] == null ? undefined : json["FileProperties"],
         fileSize: json["FileSize"] == null ? undefined : json["FileSize"],
         fileType: json["FileType"] == null ? undefined : json["FileType"],
         filename: json["Filename"] == null ? undefined : json["Filename"],
+        imphash: json["Imphash"] == null ? undefined : json["Imphash"],
+        installer: json["Installer"] == null ? undefined : json["Installer"],
         mD5: json["MD5"] == null ? undefined : json["MD5"],
+        mIMEType: json["MIMEType"] == null ? undefined : json["MIMEType"],
         magicFileType: json["MagicFileType"] == null ? undefined : json["MagicFileType"],
+        pEiD: json["PEiD"] == null ? undefined : json["PEiD"],
+        packer: json["Packer"] == null ? undefined : json["Packer"],
+        pehash: json["Pehash"] == null ? undefined : json["Pehash"],
         sHA1: json["SHA1"] == null ? undefined : json["SHA1"],
         sHA256: json["SHA256"] == null ? undefined : json["SHA256"],
+        ssdeep: json["Ssdeep"] == null ? undefined : json["Ssdeep"],
         vendor: json["Vendor"] == null ? undefined : (json["Vendor"] as Array<any>).map(RestapiVendorFromJSON),
     };
 }
@@ -119,14 +196,25 @@ export function RestapiFileToJSON(value?: RestapiFile | null): any {
     }
     return {
         AppClassification: value["appClassification"],
+        CRC32: value["cRC32"],
+        Compiler: value["compiler"],
+        Entropy: value["entropy"],
+        FileNames: value["fileNames"],
         FileProperties: value["fileProperties"],
         FileSize: value["fileSize"],
         FileType: value["fileType"],
         Filename: value["filename"],
+        Imphash: value["imphash"],
+        Installer: value["installer"],
         MD5: value["mD5"],
+        MIMEType: value["mIMEType"],
         MagicFileType: value["magicFileType"],
+        PEiD: value["pEiD"],
+        Packer: value["packer"],
+        Pehash: value["pehash"],
         SHA1: value["sHA1"],
         SHA256: value["sHA256"],
+        Ssdeep: value["ssdeep"],
         Vendor: value["vendor"] == null ? undefined : (value["vendor"] as Array<any>).map(RestapiVendorToJSON),
     };
 }

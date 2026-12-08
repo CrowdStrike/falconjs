@@ -36,13 +36,31 @@ export interface SdkAnalysisResultsHostRecordVM {
      * @type {string}
      * @memberof SdkAnalysisResultsHostRecordVM
      */
+    assetId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsHostRecordVM
+     */
     cloudInstanceId: string;
     /**
      *
      * @type {string}
      * @memberof SdkAnalysisResultsHostRecordVM
      */
+    csrn?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsHostRecordVM
+     */
     deviceIp: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsHostRecordVM
+     */
+    hostId: string;
     /**
      *
      * @type {string}
@@ -61,6 +79,12 @@ export interface SdkAnalysisResultsHostRecordVM {
      * @memberof SdkAnalysisResultsHostRecordVM
      */
     observedIp: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsHostRecordVM
+     */
+    qualifiedCsrn?: string;
 }
 
 /**
@@ -71,6 +95,7 @@ export function instanceOfSdkAnalysisResultsHostRecordVM(value: object): value i
     if (!("aid" in value) || value["aid"] === undefined) return false;
     if (!("cloudInstanceId" in value) || value["cloudInstanceId"] === undefined) return false;
     if (!("deviceIp" in value) || value["deviceIp"] === undefined) return false;
+    if (!("hostId" in value) || value["hostId"] === undefined) return false;
     if (!("hostname" in value) || value["hostname"] === undefined) return false;
     if (!("localIp" in value) || value["localIp"] === undefined) return false;
     if (!("observedIp" in value) || value["observedIp"] === undefined) return false;
@@ -88,11 +113,15 @@ export function SdkAnalysisResultsHostRecordVMFromJSONTyped(json: any, ignoreDis
     return {
         agentIp: json["agent_ip"],
         aid: json["aid"],
+        assetId: json["asset_id"] == null ? undefined : json["asset_id"],
         cloudInstanceId: json["cloud_instance_id"],
+        csrn: json["csrn"] == null ? undefined : json["csrn"],
         deviceIp: json["device_ip"],
+        hostId: json["host_id"],
         hostname: json["hostname"],
         localIp: json["local_ip"],
         observedIp: json["observed_ip"],
+        qualifiedCsrn: json["qualified_csrn"] == null ? undefined : json["qualified_csrn"],
     };
 }
 
@@ -103,10 +132,14 @@ export function SdkAnalysisResultsHostRecordVMToJSON(value?: SdkAnalysisResultsH
     return {
         agent_ip: value["agentIp"],
         aid: value["aid"],
+        asset_id: value["assetId"],
         cloud_instance_id: value["cloudInstanceId"],
+        csrn: value["csrn"],
         device_ip: value["deviceIp"],
+        host_id: value["hostId"],
         hostname: value["hostname"],
         local_ip: value["localIp"],
         observed_ip: value["observedIp"],
+        qualified_csrn: value["qualifiedCsrn"],
     };
 }

@@ -17,6 +17,8 @@ import type { SdkAnalysisResultsHostsVM } from "./SdkAnalysisResultsHostsVM";
 import { SdkAnalysisResultsHostsVMFromJSON, SdkAnalysisResultsHostsVMFromJSONTyped, SdkAnalysisResultsHostsVMToJSON } from "./SdkAnalysisResultsHostsVM";
 import type { SdkAnalysisResultsFilesVM } from "./SdkAnalysisResultsFilesVM";
 import { SdkAnalysisResultsFilesVMFromJSON, SdkAnalysisResultsFilesVMFromJSONTyped, SdkAnalysisResultsFilesVMToJSON } from "./SdkAnalysisResultsFilesVM";
+import type { SdkAnalysisResultsHashesVM } from "./SdkAnalysisResultsHashesVM";
+import { SdkAnalysisResultsHashesVMFromJSON, SdkAnalysisResultsHashesVMFromJSONTyped, SdkAnalysisResultsHashesVMToJSON } from "./SdkAnalysisResultsHashesVM";
 import type { SdkAnalysisResultsCloudAssetsVM } from "./SdkAnalysisResultsCloudAssetsVM";
 import { SdkAnalysisResultsCloudAssetsVMFromJSON, SdkAnalysisResultsCloudAssetsVMFromJSONTyped, SdkAnalysisResultsCloudAssetsVMToJSON } from "./SdkAnalysisResultsCloudAssetsVM";
 import type { SdkAnalysisResultsEventsVM } from "./SdkAnalysisResultsEventsVM";
@@ -66,6 +68,12 @@ export interface SdkAnalysisResultsVM {
     files: SdkAnalysisResultsFilesVM;
     /**
      *
+     * @type {SdkAnalysisResultsHashesVM}
+     * @memberof SdkAnalysisResultsVM
+     */
+    hashes: SdkAnalysisResultsHashesVM;
+    /**
+     *
      * @type {SdkAnalysisResultsHostsVM}
      * @memberof SdkAnalysisResultsVM
      */
@@ -93,6 +101,7 @@ export function instanceOfSdkAnalysisResultsVM(value: object): value is SdkAnaly
     if (!("dataDomains" in value) || value["dataDomains"] === undefined) return false;
     if (!("events" in value) || value["events"] === undefined) return false;
     if (!("files" in value) || value["files"] === undefined) return false;
+    if (!("hashes" in value) || value["hashes"] === undefined) return false;
     if (!("hosts" in value) || value["hosts"] === undefined) return false;
     if (!("leads" in value) || value["leads"] === undefined) return false;
     if (!("users" in value) || value["users"] === undefined) return false;
@@ -113,6 +122,7 @@ export function SdkAnalysisResultsVMFromJSONTyped(json: any, ignoreDiscriminator
         dataDomains: json["data_domains"],
         events: SdkAnalysisResultsEventsVMFromJSON(json["events"]),
         files: SdkAnalysisResultsFilesVMFromJSON(json["files"]),
+        hashes: SdkAnalysisResultsHashesVMFromJSON(json["hashes"]),
         hosts: SdkAnalysisResultsHostsVMFromJSON(json["hosts"]),
         leads: SdkAnalysisResultsLeadsVMFromJSON(json["leads"]),
         users: SdkAnalysisResultsUsersVMFromJSON(json["users"]),
@@ -129,6 +139,7 @@ export function SdkAnalysisResultsVMToJSON(value?: SdkAnalysisResultsVM | null):
         data_domains: value["dataDomains"],
         events: SdkAnalysisResultsEventsVMToJSON(value["events"]),
         files: SdkAnalysisResultsFilesVMToJSON(value["files"]),
+        hashes: SdkAnalysisResultsHashesVMToJSON(value["hashes"]),
         hosts: SdkAnalysisResultsHostsVMToJSON(value["hosts"]),
         leads: SdkAnalysisResultsLeadsVMToJSON(value["leads"]),
         users: SdkAnalysisResultsUsersVMToJSON(value["users"]),

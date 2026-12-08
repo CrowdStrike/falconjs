@@ -128,6 +128,18 @@ export interface ApiIdentifiableAgentVersionDefinition {
     parentVersionIds: Array<string>;
     /**
      *
+     * @type {Date}
+     * @memberof ApiIdentifiableAgentVersionDefinition
+     */
+    publishedAt: Date;
+    /**
+     *
+     * @type {ApiUser}
+     * @memberof ApiIdentifiableAgentVersionDefinition
+     */
+    publishedBy: ApiUser;
+    /**
+     *
      * @type {string}
      * @memberof ApiIdentifiableAgentVersionDefinition
      */
@@ -188,6 +200,8 @@ export function instanceOfApiIdentifiableAgentVersionDefinition(value: object): 
     if (!("name" in value) || value["name"] === undefined) return false;
     if (!("outputFormat" in value) || value["outputFormat"] === undefined) return false;
     if (!("parentVersionIds" in value) || value["parentVersionIds"] === undefined) return false;
+    if (!("publishedAt" in value) || value["publishedAt"] === undefined) return false;
+    if (!("publishedBy" in value) || value["publishedBy"] === undefined) return false;
     if (!("skillIds" in value) || value["skillIds"] === undefined) return false;
     if (!("systemPrompt" in value) || value["systemPrompt"] === undefined) return false;
     if (!("targetingConfig" in value) || value["targetingConfig"] === undefined) return false;
@@ -221,6 +235,8 @@ export function ApiIdentifiableAgentVersionDefinitionFromJSONTyped(json: any, ig
         name: json["name"],
         outputFormat: ApiAgentOutputFormatFromJSON(json["output_format"]),
         parentVersionIds: json["parent_version_ids"],
+        publishedAt: new Date(json["published_at"]),
+        publishedBy: ApiUserFromJSON(json["published_by"]),
         semanticVersion: json["semantic_version"] == null ? undefined : json["semantic_version"],
         skillIds: json["skill_ids"],
         systemPrompt: json["system_prompt"],
@@ -251,6 +267,8 @@ export function ApiIdentifiableAgentVersionDefinitionToJSON(value?: ApiIdentifia
         name: value["name"],
         output_format: ApiAgentOutputFormatToJSON(value["outputFormat"]),
         parent_version_ids: value["parentVersionIds"],
+        published_at: value["publishedAt"].toISOString(),
+        published_by: ApiUserToJSON(value["publishedBy"]),
         semantic_version: value["semanticVersion"],
         skill_ids: value["skillIds"],
         system_prompt: value["systemPrompt"],

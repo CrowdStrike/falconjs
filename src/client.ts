@@ -79,13 +79,16 @@ import {
     FalconContainerImageApi,
     FalconIdApi,
     FalconxSandboxApi,
+    FdrFeedCredentialsExternalApi,
     FederatedConnectionsApi,
     FieldSchemaApi,
     FilevantageApi,
     FirewallManagementApi,
     FirewallPoliciesApi,
+    ForensicsApi,
     FoundryLogscaleApi,
     FoundryLookupFilesApi,
+    HostDeploymentErrorsApi,
     HostDeploymentPatchesApi,
     HostDeploymentsApi,
     HostGroupApi,
@@ -127,6 +130,7 @@ import {
     NgsiemApi,
     Oauth2Api,
     OdsApi,
+    PIOAApi,
     PatchMgmtApi,
     PreventionPoliciesApi,
     ProfileGroupsApi,
@@ -276,13 +280,16 @@ export class FalconClient {
     falconContainerImage: FalconContainerImageApi;
     falconId: FalconIdApi;
     falconxSandbox: FalconxSandboxApi;
+    fdrFeedCredentialsExternal: FdrFeedCredentialsExternalApi;
     federatedConnections: FederatedConnectionsApi;
     fieldSchema: FieldSchemaApi;
     filevantage: FilevantageApi;
     firewallManagement: FirewallManagementApi;
     firewallPolicies: FirewallPoliciesApi;
+    forensics: ForensicsApi;
     foundryLogscale: FoundryLogscaleApi;
     foundryLookupFiles: FoundryLookupFilesApi;
+    hostDeploymentErrors: HostDeploymentErrorsApi;
     hostDeploymentPatches: HostDeploymentPatchesApi;
     hostDeployments: HostDeploymentsApi;
     hostGroup: HostGroupApi;
@@ -324,6 +331,7 @@ export class FalconClient {
     ngsiem: NgsiemApi;
     oauth2: Oauth2Api;
     ods: OdsApi;
+    pIOA: PIOAApi;
     patchMgmt: PatchMgmtApi;
     preventionPolicies: PreventionPoliciesApi;
     profileGroups: ProfileGroupsApi;
@@ -462,13 +470,16 @@ export class FalconClient {
         this.falconContainerImage = new FalconContainerImageApi(this.config);
         this.falconId = new FalconIdApi(this.config);
         this.falconxSandbox = new FalconxSandboxApi(this.config);
+        this.fdrFeedCredentialsExternal = new FdrFeedCredentialsExternalApi(this.config);
         this.federatedConnections = new FederatedConnectionsApi(this.config);
         this.fieldSchema = new FieldSchemaApi(this.config);
         this.filevantage = new FilevantageApi(this.config);
         this.firewallManagement = new FirewallManagementApi(this.config);
         this.firewallPolicies = new FirewallPoliciesApi(this.config);
+        this.forensics = new ForensicsApi(this.config);
         this.foundryLogscale = new FoundryLogscaleApi(this.config);
         this.foundryLookupFiles = new FoundryLookupFilesApi(this.config);
+        this.hostDeploymentErrors = new HostDeploymentErrorsApi(this.config);
         this.hostDeploymentPatches = new HostDeploymentPatchesApi(this.config);
         this.hostDeployments = new HostDeploymentsApi(this.config);
         this.hostGroup = new HostGroupApi(this.config);
@@ -510,6 +521,7 @@ export class FalconClient {
         this.ngsiem = new NgsiemApi(this.config);
         this.oauth2 = new Oauth2Api(this.config);
         this.ods = new OdsApi(this.config);
+        this.pIOA = new PIOAApi(this.config);
         this.patchMgmt = new PatchMgmtApi(this.config);
         this.preventionPolicies = new PreventionPoliciesApi(this.config);
         this.profileGroups = new ProfileGroupsApi(this.config);

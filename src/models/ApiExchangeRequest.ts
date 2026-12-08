@@ -24,6 +24,12 @@ export interface ApiExchangeRequest {
      * @type {string}
      * @memberof ApiExchangeRequest
      */
+    action: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ApiExchangeRequest
+     */
     code: string;
     /**
      *
@@ -49,6 +55,7 @@ export interface ApiExchangeRequest {
  * Check if a given object implements the ApiExchangeRequest interface.
  */
 export function instanceOfApiExchangeRequest(value: object): value is ApiExchangeRequest {
+    if (!("action" in value) || value["action"] === undefined) return false;
     if (!("code" in value) || value["code"] === undefined) return false;
     if (!("installationId" in value) || value["installationId"] === undefined) return false;
     if (!("org" in value) || value["org"] === undefined) return false;
@@ -65,6 +72,7 @@ export function ApiExchangeRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         return json;
     }
     return {
+        action: json["action"],
         code: json["code"],
         installationId: json["installation_id"],
         org: json["org"],
@@ -77,6 +85,7 @@ export function ApiExchangeRequestToJSON(value?: ApiExchangeRequest | null): any
         return value;
     }
     return {
+        action: value["action"],
         code: value["code"],
         installation_id: value["installationId"],
         org: value["org"],

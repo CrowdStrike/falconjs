@@ -207,6 +207,12 @@ export interface DeviceapiDeviceSwagger {
      * @type {string}
      * @memberof DeviceapiDeviceSwagger
      */
+    fqdn?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DeviceapiDeviceSwagger
+     */
     groupHash?: string;
     /**
      *
@@ -641,6 +647,7 @@ export function DeviceapiDeviceSwaggerFromJSONTyped(json: any, ignoreDiscriminat
         filesystemContainmentStatus: json["filesystem_containment_status"] == null ? undefined : json["filesystem_containment_status"],
         firstLoginTimestamp: json["first_login_timestamp"] == null ? undefined : json["first_login_timestamp"],
         firstSeen: json["first_seen"] == null ? undefined : json["first_seen"],
+        fqdn: json["fqdn"] == null ? undefined : json["fqdn"],
         groupHash: json["group_hash"] == null ? undefined : json["group_hash"],
         groups: json["groups"] == null ? undefined : json["groups"],
         hostHiddenStatus: json["host_hidden_status"] == null ? undefined : json["host_hidden_status"],
@@ -743,6 +750,7 @@ export function DeviceapiDeviceSwaggerToJSON(value?: DeviceapiDeviceSwagger | nu
         filesystem_containment_status: value["filesystemContainmentStatus"],
         first_login_timestamp: value["firstLoginTimestamp"],
         first_seen: value["firstSeen"],
+        fqdn: value["fqdn"],
         group_hash: value["groupHash"],
         groups: value["groups"],
         host_hidden_status: value["hostHiddenStatus"],

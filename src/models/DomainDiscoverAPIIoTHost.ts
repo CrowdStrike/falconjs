@@ -1024,6 +1024,18 @@ export interface DomainDiscoverAPIIoTHost {
      * @memberof DomainDiscoverAPIIoTHost
      */
     xiotLastDiscovererHostname?: string;
+    /**
+     * The list of open TCP ports on the device
+     * @type {Array<string>}
+     * @memberof DomainDiscoverAPIIoTHost
+     */
+    xiotOpenTcpPorts?: Array<string>;
+    /**
+     * Whether the asset is remotely accessible
+     * @type {string}
+     * @memberof DomainDiscoverAPIIoTHost
+     */
+    xiotRemotelyAccessible?: string;
 }
 
 /**
@@ -1208,6 +1220,8 @@ export function DomainDiscoverAPIIoTHostFromJSONTyped(json: any, ignoreDiscrimin
         xiotDiscovererHostnames: json["xiot_discoverer_hostnames"] == null ? undefined : json["xiot_discoverer_hostnames"],
         xiotDiscovererTags: json["xiot_discoverer_tags"] == null ? undefined : json["xiot_discoverer_tags"],
         xiotLastDiscovererHostname: json["xiot_last_discoverer_hostname"] == null ? undefined : json["xiot_last_discoverer_hostname"],
+        xiotOpenTcpPorts: json["xiot_open_tcp_ports"] == null ? undefined : json["xiot_open_tcp_ports"],
+        xiotRemotelyAccessible: json["xiot_remotely_accessible"] == null ? undefined : json["xiot_remotely_accessible"],
     };
 }
 
@@ -1380,5 +1394,7 @@ export function DomainDiscoverAPIIoTHostToJSON(value?: DomainDiscoverAPIIoTHost 
         xiot_discoverer_hostnames: value["xiotDiscovererHostnames"],
         xiot_discoverer_tags: value["xiotDiscovererTags"],
         xiot_last_discoverer_hostname: value["xiotLastDiscovererHostname"],
+        xiot_open_tcp_ports: value["xiotOpenTcpPorts"],
+        xiot_remotely_accessible: value["xiotRemotelyAccessible"],
     };
 }

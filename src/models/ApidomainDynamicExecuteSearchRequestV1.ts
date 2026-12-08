@@ -13,6 +13,9 @@
  */
 
 import { mapValues } from "../runtime";
+import type { ApidomainNextRunIntervalV1 } from "./ApidomainNextRunIntervalV1";
+import { ApidomainNextRunIntervalV1FromJSON, ApidomainNextRunIntervalV1FromJSONTyped, ApidomainNextRunIntervalV1ToJSON } from "./ApidomainNextRunIntervalV1";
+
 /**
  *
  * @export
@@ -31,6 +34,12 @@ export interface ApidomainDynamicExecuteSearchRequestV1 {
      * @memberof ApidomainDynamicExecuteSearchRequestV1
      */
     extraLogFields?: { [key: string]: string };
+    /**
+     *
+     * @type {ApidomainNextRunIntervalV1}
+     * @memberof ApidomainDynamicExecuteSearchRequestV1
+     */
+    nextRunInterval?: ApidomainNextRunIntervalV1;
     /**
      *
      * @type {string}
@@ -78,6 +87,7 @@ export function ApidomainDynamicExecuteSearchRequestV1FromJSONTyped(json: any, i
     return {
         end: json["end"] == null ? undefined : json["end"],
         extraLogFields: json["extra_log_fields"] == null ? undefined : json["extra_log_fields"],
+        nextRunInterval: json["next_run_interval"] == null ? undefined : ApidomainNextRunIntervalV1FromJSON(json["next_run_interval"]),
         repoOrView: json["repo_or_view"],
         searchQuery: json["search_query"],
         searchQueryArgs: json["search_query_args"],
@@ -92,6 +102,7 @@ export function ApidomainDynamicExecuteSearchRequestV1ToJSON(value?: ApidomainDy
     return {
         end: value["end"],
         extra_log_fields: value["extraLogFields"],
+        next_run_interval: ApidomainNextRunIntervalV1ToJSON(value["nextRunInterval"]),
         repo_or_view: value["repoOrView"],
         search_query: value["searchQuery"],
         search_query_args: value["searchQueryArgs"],

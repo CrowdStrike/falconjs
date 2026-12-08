@@ -20,18 +20,23 @@ import { mapValues } from "../runtime";
  */
 export interface NvaapiTargetExternalIP {
     /**
-     * External IP specifications associated with this scan
+     * Fully qualified domain names to scan. Resolved by the cloud scanner immediately before scanning. Optional if ip_specs is provided; at least one of the two is required.
      * @type {Array<string>}
      * @memberof NvaapiTargetExternalIP
      */
-    ipSpecs: Array<string>;
+    fqdns?: Array<string>;
+    /**
+     * External IP specifications associated with this scan. Optional if fqdns is provided; at least one of the two is required.
+     * @type {Array<string>}
+     * @memberof NvaapiTargetExternalIP
+     */
+    ipSpecs?: Array<string>;
 }
 
 /**
  * Check if a given object implements the NvaapiTargetExternalIP interface.
  */
 export function instanceOfNvaapiTargetExternalIP(value: object): value is NvaapiTargetExternalIP {
-    if (!("ipSpecs" in value) || value["ipSpecs"] === undefined) return false;
     return true;
 }
 
@@ -44,7 +49,8 @@ export function NvaapiTargetExternalIPFromJSONTyped(json: any, ignoreDiscriminat
         return json;
     }
     return {
-        ipSpecs: json["ip_specs"],
+        fqdns: json["fqdns"] == null ? undefined : json["fqdns"],
+        ipSpecs: json["ip_specs"] == null ? undefined : json["ip_specs"],
     };
 }
 
@@ -53,6 +59,7 @@ export function NvaapiTargetExternalIPToJSON(value?: NvaapiTargetExternalIP | nu
         return value;
     }
     return {
+        fqdns: value["fqdns"],
         ip_specs: value["ipSpecs"],
     };
 }

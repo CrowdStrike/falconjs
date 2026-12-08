@@ -20,13 +20,13 @@ import { mapValues } from "../runtime";
  */
 export interface UrlDomainListRequest {
     /**
-     * The ID of the integration.
+     * The ID of the URL/domain integration to change.
      * @type {string}
      * @memberof UrlDomainListRequest
      */
     integrationId: string;
     /**
-     * List of URLs and domains.
+     * The URLs and domains to add or remove. Required, must be non-empty.
      * @type {Array<string>}
      * @memberof UrlDomainListRequest
      */
