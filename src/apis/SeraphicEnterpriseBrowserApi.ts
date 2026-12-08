@@ -20,28 +20,34 @@ import type {
     AgentQuery,
     AgentTasksRequest,
     ApplyAgentTasks202Response,
+    AuditLogQuery,
+    BrowserExtensionQuery,
     ClassifyDomains200Response,
     CombinedQueryAgents200Response,
+    CombinedQueryAuditLogEntries200Response,
+    CombinedQueryBrowserExtensions200Response,
     CreateSensitiveDataProfile201Response,
     DeleteDestinationGroup200Response,
     DeleteSensitiveDataProfile200Response,
+    DeleteSensitiveDataProfiles200Response,
     DestinationGroup,
     DestinationGroupQuery,
     DomainClassificationRequest,
     Envelope,
-    GetAuditLogsMixin0200Response,
+    GetAuditLogEntries200Response,
     GetDestinationGroups200Response,
     GetExtensionAnalysis200Response,
     GetRules200Response,
     GetSensitiveDataProfiles200Response,
     GetTenantSettings200Response,
     GetUrlDomainLists200Response,
-    QueryRulesMixin0200Response,
+    QueryRulesByCategory200Response,
     RulePatch,
     RuleQuery,
     SensitiveDataProfile,
     SensitiveDataProfileQuery,
-    UpdateRuleMixin0200Response,
+    UpdateBrowserRule200Response,
+    UpdateSensitiveDataProfile200Response,
     UrlDomainListRequest,
 } from "../models/index";
 import {
@@ -57,16 +63,26 @@ import {
     AgentTasksRequestToJSON,
     ApplyAgentTasks202ResponseFromJSON,
     ApplyAgentTasks202ResponseToJSON,
+    AuditLogQueryFromJSON,
+    AuditLogQueryToJSON,
+    BrowserExtensionQueryFromJSON,
+    BrowserExtensionQueryToJSON,
     ClassifyDomains200ResponseFromJSON,
     ClassifyDomains200ResponseToJSON,
     CombinedQueryAgents200ResponseFromJSON,
     CombinedQueryAgents200ResponseToJSON,
+    CombinedQueryAuditLogEntries200ResponseFromJSON,
+    CombinedQueryAuditLogEntries200ResponseToJSON,
+    CombinedQueryBrowserExtensions200ResponseFromJSON,
+    CombinedQueryBrowserExtensions200ResponseToJSON,
     CreateSensitiveDataProfile201ResponseFromJSON,
     CreateSensitiveDataProfile201ResponseToJSON,
     DeleteDestinationGroup200ResponseFromJSON,
     DeleteDestinationGroup200ResponseToJSON,
     DeleteSensitiveDataProfile200ResponseFromJSON,
     DeleteSensitiveDataProfile200ResponseToJSON,
+    DeleteSensitiveDataProfiles200ResponseFromJSON,
+    DeleteSensitiveDataProfiles200ResponseToJSON,
     DestinationGroupFromJSON,
     DestinationGroupToJSON,
     DestinationGroupQueryFromJSON,
@@ -75,8 +91,8 @@ import {
     DomainClassificationRequestToJSON,
     EnvelopeFromJSON,
     EnvelopeToJSON,
-    GetAuditLogsMixin0200ResponseFromJSON,
-    GetAuditLogsMixin0200ResponseToJSON,
+    GetAuditLogEntries200ResponseFromJSON,
+    GetAuditLogEntries200ResponseToJSON,
     GetDestinationGroups200ResponseFromJSON,
     GetDestinationGroups200ResponseToJSON,
     GetExtensionAnalysis200ResponseFromJSON,
@@ -89,8 +105,8 @@ import {
     GetTenantSettings200ResponseToJSON,
     GetUrlDomainLists200ResponseFromJSON,
     GetUrlDomainLists200ResponseToJSON,
-    QueryRulesMixin0200ResponseFromJSON,
-    QueryRulesMixin0200ResponseToJSON,
+    QueryRulesByCategory200ResponseFromJSON,
+    QueryRulesByCategory200ResponseToJSON,
     RulePatchFromJSON,
     RulePatchToJSON,
     RuleQueryFromJSON,
@@ -99,8 +115,10 @@ import {
     SensitiveDataProfileToJSON,
     SensitiveDataProfileQueryFromJSON,
     SensitiveDataProfileQueryToJSON,
-    UpdateRuleMixin0200ResponseFromJSON,
-    UpdateRuleMixin0200ResponseToJSON,
+    UpdateBrowserRule200ResponseFromJSON,
+    UpdateBrowserRule200ResponseToJSON,
+    UpdateSensitiveDataProfile200ResponseFromJSON,
+    UpdateSensitiveDataProfile200ResponseToJSON,
     UrlDomainListRequestFromJSON,
     UrlDomainListRequestToJSON,
 } from "../models/index";
@@ -126,6 +144,14 @@ export interface SeraphicEnterpriseBrowserApiCombinedQueryAgentsRequest {
     body: AgentQuery;
 }
 
+export interface SeraphicEnterpriseBrowserApiCombinedQueryAuditLogEntriesRequest {
+    body: AuditLogQuery;
+}
+
+export interface SeraphicEnterpriseBrowserApiCombinedQueryBrowserExtensionsRequest {
+    body: BrowserExtensionQuery;
+}
+
 export interface SeraphicEnterpriseBrowserApiCreateDestinationGroupRequest {
     body: DestinationGroup;
 }
@@ -146,6 +172,10 @@ export interface SeraphicEnterpriseBrowserApiDeleteSensitiveDataProfileRequest {
     id: string;
 }
 
+export interface SeraphicEnterpriseBrowserApiDeleteSensitiveDataProfilesRequest {
+    ids: Array<string>;
+}
+
 export interface SeraphicEnterpriseBrowserApiDeleteUrlDomainListRequest {
     id: string;
     body: UrlDomainListRequest;
@@ -155,7 +185,11 @@ export interface SeraphicEnterpriseBrowserApiGetAgentsRequest {
     ids: Array<string>;
 }
 
-export interface SeraphicEnterpriseBrowserApiGetAuditLogsMixin0Request {
+export interface SeraphicEnterpriseBrowserApiGetAuditLogEntriesRequest {
+    ids: Array<string>;
+}
+
+export interface SeraphicEnterpriseBrowserApiGetBrowserExtensionsRequest {
     ids: Array<string>;
 }
 
@@ -186,12 +220,20 @@ export interface SeraphicEnterpriseBrowserApiQueryAgentsRequest {
     body: AgentQuery;
 }
 
+export interface SeraphicEnterpriseBrowserApiQueryAuditLogEntriesRequest {
+    body: AuditLogQuery;
+}
+
+export interface SeraphicEnterpriseBrowserApiQueryBrowserExtensionsRequest {
+    body: BrowserExtensionQuery;
+}
+
 export interface SeraphicEnterpriseBrowserApiQueryDestinationGroupsRequest {
     body: DestinationGroupQuery;
 }
 
-export interface SeraphicEnterpriseBrowserApiQueryRulesMixin0Request {
-    category: QueryRulesMixin0CategoryEnum;
+export interface SeraphicEnterpriseBrowserApiQueryRulesByCategoryRequest {
+    category: QueryRulesByCategoryCategoryEnum;
     body: RuleQuery;
 }
 
@@ -199,14 +241,14 @@ export interface SeraphicEnterpriseBrowserApiQuerySensitiveDataProfilesRequest {
     body: SensitiveDataProfileQuery;
 }
 
+export interface SeraphicEnterpriseBrowserApiUpdateBrowserRuleRequest {
+    id: string;
+    body: RulePatch;
+}
+
 export interface SeraphicEnterpriseBrowserApiUpdateDestinationGroupRequest {
     id: string;
     body: DestinationGroup;
-}
-
-export interface SeraphicEnterpriseBrowserApiUpdateRuleMixin0Request {
-    id: string;
-    body: RulePatch;
 }
 
 export interface SeraphicEnterpriseBrowserApiUpdateSensitiveDataProfileRequest {
@@ -382,7 +424,7 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
 
         const response = await this.request(
             {
-                path: `/seraphic-enterprise-browser/combined/domain-classifications/v1`,
+                path: `/seraphic-enterprise-browser/entities/domain-classifications/v1`,
                 method: "POST",
                 headers: headerParameters,
                 query: queryParameters,
@@ -443,6 +485,94 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
      */
     async combinedQueryAgents(body: AgentQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CombinedQueryAgents200Response> {
         const response = await this.combinedQueryAgentsRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Query audit logs and return their details in a single call.
+     */
+    async combinedQueryAuditLogEntriesRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiCombinedQueryAuditLogEntriesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<CombinedQueryAuditLogEntries200Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling combinedQueryAuditLogEntries().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/combined/audit-logs/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: AuditLogQueryToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CombinedQueryAuditLogEntries200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Query audit logs and return their details in a single call.
+     */
+    async combinedQueryAuditLogEntries(body: AuditLogQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CombinedQueryAuditLogEntries200Response> {
+        const response = await this.combinedQueryAuditLogEntriesRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Query browser extensions and return their details in a single call.
+     */
+    async combinedQueryBrowserExtensionsRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiCombinedQueryBrowserExtensionsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<CombinedQueryBrowserExtensions200Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling combinedQueryBrowserExtensions().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/combined/browser-extensions/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: BrowserExtensionQueryToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CombinedQueryBrowserExtensions200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Query browser extensions and return their details in a single call.
+     */
+    async combinedQueryBrowserExtensions(body: BrowserExtensionQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CombinedQueryBrowserExtensions200Response> {
+        const response = await this.combinedQueryBrowserExtensionsRaw({ body: body }, initOverrides);
         return await response.value();
     }
 
@@ -669,6 +799,51 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
     }
 
     /**
+     * Delete sensitive data profiles by ID.
+     */
+    async deleteSensitiveDataProfilesRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiDeleteSensitiveDataProfilesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DeleteSensitiveDataProfiles200Response>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling deleteSensitiveDataProfiles().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/entities/sensitive-data-profiles/v2`,
+                method: "DELETE",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeleteSensitiveDataProfiles200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Delete sensitive data profiles by ID.
+     */
+    async deleteSensitiveDataProfiles(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteSensitiveDataProfiles200Response> {
+        const response = await this.deleteSensitiveDataProfilesRaw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Delete URLs and domains from an integration list.
      */
     async deleteUrlDomainListRaw(
@@ -768,12 +943,12 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
     /**
      * Retrieve audit log entries by ID.
      */
-    async getAuditLogsMixin0Raw(
-        requestParameters: SeraphicEnterpriseBrowserApiGetAuditLogsMixin0Request,
+    async getAuditLogEntriesRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiGetAuditLogEntriesRequest,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<GetAuditLogsMixin0200Response>> {
+    ): Promise<runtime.ApiResponse<GetAuditLogEntries200Response>> {
         if (requestParameters["ids"] == null) {
-            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getAuditLogsMixin0().');
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getAuditLogEntries().');
         }
 
         const queryParameters: any = {};
@@ -799,14 +974,59 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
             initOverrides,
         );
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => GetAuditLogsMixin0200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetAuditLogEntries200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Retrieve audit log entries by ID.
      */
-    async getAuditLogsMixin0(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetAuditLogsMixin0200Response> {
-        const response = await this.getAuditLogsMixin0Raw({ ids: ids }, initOverrides);
+    async getAuditLogEntries(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetAuditLogEntries200Response> {
+        const response = await this.getAuditLogEntriesRaw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retrieve browser extensions by ID. An ID that does not resolve is reported in errors[] with code 404.
+     */
+    async getBrowserExtensionsRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiGetBrowserExtensionsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<CombinedQueryBrowserExtensions200Response>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getBrowserExtensions().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/entities/browser-extensions/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CombinedQueryBrowserExtensions200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieve browser extensions by ID. An ID that does not resolve is reported in errors[] with code 404.
+     */
+    async getBrowserExtensions(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CombinedQueryBrowserExtensions200Response> {
+        const response = await this.getBrowserExtensionsRaw({ ids: ids }, initOverrides);
         return await response.value();
     }
 
@@ -1127,6 +1347,94 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
     }
 
     /**
+     * Query audit log IDs by filter, sort and pagination.
+     */
+    async queryAuditLogEntriesRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiQueryAuditLogEntriesRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DeleteSensitiveDataProfile200Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling queryAuditLogEntries().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/queries/audit-logs/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: AuditLogQueryToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeleteSensitiveDataProfile200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Query audit log IDs by filter, sort and pagination.
+     */
+    async queryAuditLogEntries(body: AuditLogQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteSensitiveDataProfile200Response> {
+        const response = await this.queryAuditLogEntriesRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Query browser extension IDs by filter, sort and pagination.
+     */
+    async queryBrowserExtensionsRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiQueryBrowserExtensionsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DeleteSensitiveDataProfile200Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling queryBrowserExtensions().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/queries/browser-extensions/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: BrowserExtensionQueryToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DeleteSensitiveDataProfile200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Query browser extension IDs by filter, sort and pagination.
+     */
+    async queryBrowserExtensions(body: BrowserExtensionQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteSensitiveDataProfile200Response> {
+        const response = await this.queryBrowserExtensionsRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Query destination groups by filter, sort and pagination.
      */
     async queryDestinationGroupsRaw(
@@ -1173,16 +1481,16 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
     /**
      * Query rules within a category by filter, sort and pagination.
      */
-    async queryRulesMixin0Raw(
-        requestParameters: SeraphicEnterpriseBrowserApiQueryRulesMixin0Request,
+    async queryRulesByCategoryRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiQueryRulesByCategoryRequest,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<QueryRulesMixin0200Response>> {
+    ): Promise<runtime.ApiResponse<QueryRulesByCategory200Response>> {
         if (requestParameters["category"] == null) {
-            throw new runtime.RequiredError("category", 'Required parameter "category" was null or undefined when calling queryRulesMixin0().');
+            throw new runtime.RequiredError("category", 'Required parameter "category" was null or undefined when calling queryRulesByCategory().');
         }
 
         if (requestParameters["body"] == null) {
-            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling queryRulesMixin0().');
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling queryRulesByCategory().');
         }
 
         const queryParameters: any = {};
@@ -1211,14 +1519,14 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
             initOverrides,
         );
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => QueryRulesMixin0200ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => QueryRulesByCategory200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Query rules within a category by filter, sort and pagination.
      */
-    async queryRulesMixin0(category: QueryRulesMixin0CategoryEnum, body: RuleQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QueryRulesMixin0200Response> {
-        const response = await this.queryRulesMixin0Raw({ category: category, body: body }, initOverrides);
+    async queryRulesByCategory(category: QueryRulesByCategoryCategoryEnum, body: RuleQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QueryRulesByCategory200Response> {
+        const response = await this.queryRulesByCategoryRaw({ category: category, body: body }, initOverrides);
         return await response.value();
     }
 
@@ -1263,6 +1571,58 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
      */
     async querySensitiveDataProfiles(body: SensitiveDataProfileQuery, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteSensitiveDataProfile200Response> {
         const response = await this.querySensitiveDataProfilesRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Partial-update a rule (extensions, targets, destination groups, status).
+     */
+    async updateBrowserRuleRaw(
+        requestParameters: SeraphicEnterpriseBrowserApiUpdateBrowserRuleRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<UpdateBrowserRule200Response>> {
+        if (requestParameters["id"] == null) {
+            throw new runtime.RequiredError("id", 'Required parameter "id" was null or undefined when calling updateBrowserRule().');
+        }
+
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling updateBrowserRule().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["id"] != null) {
+            queryParameters["id"] = requestParameters["id"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/seraphic-enterprise-browser/entities/rules/v1`,
+                method: "PATCH",
+                headers: headerParameters,
+                query: queryParameters,
+                body: RulePatchToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateBrowserRule200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Partial-update a rule (extensions, targets, destination groups, status).
+     */
+    async updateBrowserRule(id: string, body: RulePatch, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateBrowserRule200Response> {
+        const response = await this.updateBrowserRuleRaw({ id: id, body: body }, initOverrides);
         return await response.value();
     }
 
@@ -1319,64 +1679,12 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
     }
 
     /**
-     * Partial-update a rule (extensions, targets, destination groups, status).
-     */
-    async updateRuleMixin0Raw(
-        requestParameters: SeraphicEnterpriseBrowserApiUpdateRuleMixin0Request,
-        initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<UpdateRuleMixin0200Response>> {
-        if (requestParameters["id"] == null) {
-            throw new runtime.RequiredError("id", 'Required parameter "id" was null or undefined when calling updateRuleMixin0().');
-        }
-
-        if (requestParameters["body"] == null) {
-            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling updateRuleMixin0().');
-        }
-
-        const queryParameters: any = {};
-
-        if (requestParameters["id"] != null) {
-            queryParameters["id"] = requestParameters["id"];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters["Content-Type"] = "application/json";
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["secure-access:write"]);
-        }
-
-        const response = await this.request(
-            {
-                path: `/seraphic-enterprise-browser/entities/rules/v1`,
-                method: "PATCH",
-                headers: headerParameters,
-                query: queryParameters,
-                body: RulePatchToJSON(requestParameters["body"]),
-            },
-            initOverrides,
-        );
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateRuleMixin0200ResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * Partial-update a rule (extensions, targets, destination groups, status).
-     */
-    async updateRuleMixin0(id: string, body: RulePatch, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateRuleMixin0200Response> {
-        const response = await this.updateRuleMixin0Raw({ id: id, body: body }, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Partial-update a sensitive data profile.
      */
     async updateSensitiveDataProfileRaw(
         requestParameters: SeraphicEnterpriseBrowserApiUpdateSensitiveDataProfileRequest,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<CreateSensitiveDataProfile201Response>> {
+    ): Promise<runtime.ApiResponse<UpdateSensitiveDataProfile200Response>> {
         if (requestParameters["id"] == null) {
             throw new runtime.RequiredError("id", 'Required parameter "id" was null or undefined when calling updateSensitiveDataProfile().');
         }
@@ -1411,13 +1719,13 @@ export class SeraphicEnterpriseBrowserApi extends runtime.BaseAPI {
             initOverrides,
         );
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => CreateSensitiveDataProfile201ResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateSensitiveDataProfile200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Partial-update a sensitive data profile.
      */
-    async updateSensitiveDataProfile(id: string, body: SensitiveDataProfile, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateSensitiveDataProfile201Response> {
+    async updateSensitiveDataProfile(id: string, body: SensitiveDataProfile, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateSensitiveDataProfile200Response> {
         const response = await this.updateSensitiveDataProfileRaw({ id: id, body: body }, initOverrides);
         return await response.value();
     }
@@ -1437,7 +1745,7 @@ export type GetExtensionAnalysisStoreEnum = (typeof GetExtensionAnalysisStoreEnu
 /**
  * @export
  */
-export const QueryRulesMixin0CategoryEnum = {
+export const QueryRulesByCategoryCategoryEnum = {
     General: "general",
     Protection: "protection",
     SessionsAndCredentials: "sessions_and_credentials",
@@ -1450,4 +1758,4 @@ export const QueryRulesMixin0CategoryEnum = {
     Extensions: "extensions",
     Applications: "applications",
 } as const;
-export type QueryRulesMixin0CategoryEnum = (typeof QueryRulesMixin0CategoryEnum)[keyof typeof QueryRulesMixin0CategoryEnum];
+export type QueryRulesByCategoryCategoryEnum = (typeof QueryRulesByCategoryCategoryEnum)[keyof typeof QueryRulesByCategoryCategoryEnum];

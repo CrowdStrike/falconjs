@@ -24,61 +24,61 @@ export interface ApiUpdateWebLocationRequestV2 {
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    applicationId?: string;
+    applicationId?: string | null;
     /**
      *
      * @type {boolean}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    deleted: boolean;
+    deleted: boolean | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    enterpriseAccountId?: string;
+    enterpriseAccountId?: string | null;
     /**
      * Deprecated, use the query parameter id instead
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    id: string;
+    id: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    locationType: string;
+    locationType: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    name?: string;
+    name?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    providerLocationId?: string;
+    providerLocationId?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    providerLocationName?: string;
+    providerLocationName?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    type: string;
+    type: string | null;
     /**
      *
      * @type {Array<string>}
      * @memberof ApiUpdateWebLocationRequestV2
      */
-    webLocationGroupIds?: Array<string>;
+    webLocationGroupIds?: Array<string> | null;
 }
 
 /**

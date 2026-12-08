@@ -26,6 +26,9 @@ import type {
     DefinitionsDefinitionEntitiesResponse,
     DefinitionsDefinitionExternalResponse,
     DefinitionsDefinitionImportResponse,
+    DefinitionsMFADefinitionEntitiesResponse,
+    DomainLimitStatusResponse,
+    DomainWorkflowListResponse,
     ModelsDefinitionUpdateRequestV2,
     ModelsMockExecutionCreateRequestV1,
     ModelsSingleNodeExecutionCreateRequestV1,
@@ -60,6 +63,12 @@ import {
     DefinitionsDefinitionExternalResponseToJSON,
     DefinitionsDefinitionImportResponseFromJSON,
     DefinitionsDefinitionImportResponseToJSON,
+    DefinitionsMFADefinitionEntitiesResponseFromJSON,
+    DefinitionsMFADefinitionEntitiesResponseToJSON,
+    DomainLimitStatusResponseFromJSON,
+    DomainLimitStatusResponseToJSON,
+    DomainWorkflowListResponseFromJSON,
+    DomainWorkflowListResponseToJSON,
     ModelsDefinitionUpdateRequestV2FromJSON,
     ModelsDefinitionUpdateRequestV2ToJSON,
     ModelsMockExecutionCreateRequestV1FromJSON,
@@ -152,6 +161,7 @@ export interface WorkflowsApiWorkflowDefinitionsExportRequest {
     id: string;
     sanitize?: boolean;
     includeMocks?: boolean;
+    includeSharingOptions?: boolean;
     version?: number;
 }
 
@@ -186,6 +196,19 @@ export interface WorkflowsApiWorkflowExecutionsCombinedRequest {
 
 export interface WorkflowsApiWorkflowGetHumanInputV1Request {
     ids: Array<string>;
+}
+
+export interface WorkflowsApiWorkflowLimitsCheckRequest {
+    triggerId: string;
+    cid?: string;
+    definitionId?: string;
+}
+
+export interface WorkflowsApiWorkflowLimitsListRequest {
+    triggerId: string;
+    cid?: string;
+    condition?: string;
+    definitionId?: string;
 }
 
 export interface WorkflowsApiWorkflowMockExecuteRequest {
@@ -884,6 +907,10 @@ export class WorkflowsApi extends runtime.BaseAPI {
             queryParameters["include_mocks"] = requestParameters["includeMocks"];
         }
 
+        if (requestParameters["includeSharingOptions"] != null) {
+            queryParameters["include_sharing_options"] = requestParameters["includeSharingOptions"];
+        }
+
         if (requestParameters["version"] != null) {
             queryParameters["version"] = requestParameters["version"];
         }
@@ -911,8 +938,18 @@ export class WorkflowsApi extends runtime.BaseAPI {
     /**
      * Exports a workflow definition for the given definition ID
      */
-    async workflowDefinitionsExport(id: string, sanitize?: boolean, includeMocks?: boolean, version?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<number>> {
-        const response = await this.workflowDefinitionsExportRaw({ id: id, sanitize: sanitize, includeMocks: includeMocks, version: version }, initOverrides);
+    async workflowDefinitionsExport(
+        id: string,
+        sanitize?: boolean,
+        includeMocks?: boolean,
+        includeSharingOptions?: boolean,
+        version?: number,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<Array<number>> {
+        const response = await this.workflowDefinitionsExportRaw(
+            { id: id, sanitize: sanitize, includeMocks: includeMocks, includeSharingOptions: includeSharingOptions, version: version },
+            initOverrides,
+        );
         return await response.value();
     }
 
@@ -1220,6 +1257,122 @@ export class WorkflowsApi extends runtime.BaseAPI {
      */
     async workflowGetHumanInputV1(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserinputReadResponse> {
         const response = await this.workflowGetHumanInputV1Raw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller\'s CID or one of its flight control child CIDs
+     */
+    async workflowLimitsCheckRaw(
+        requestParameters: WorkflowsApiWorkflowLimitsCheckRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DomainLimitStatusResponse>> {
+        if (requestParameters["triggerId"] == null) {
+            throw new runtime.RequiredError("triggerId", 'Required parameter "triggerId" was null or undefined when calling workflowLimitsCheck().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["triggerId"] != null) {
+            queryParameters["trigger_id"] = requestParameters["triggerId"];
+        }
+
+        if (requestParameters["cid"] != null) {
+            queryParameters["cid"] = requestParameters["cid"];
+        }
+
+        if (requestParameters["definitionId"] != null) {
+            queryParameters["definition_id"] = requestParameters["definitionId"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["workflow:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/workflows/entities/workflow-limits/check/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DomainLimitStatusResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller\'s CID or one of its flight control child CIDs
+     */
+    async workflowLimitsCheck(triggerId: string, cid?: string, definitionId?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DomainLimitStatusResponse> {
+        const response = await this.workflowLimitsCheckRaw({ triggerId: triggerId, cid: cid, definitionId: definitionId }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * List the workflows that count toward a trigger\'s workflow limit for the caller\'s CID or one of its flight control child CIDs
+     */
+    async workflowLimitsListRaw(
+        requestParameters: WorkflowsApiWorkflowLimitsListRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DomainWorkflowListResponse>> {
+        if (requestParameters["triggerId"] == null) {
+            throw new runtime.RequiredError("triggerId", 'Required parameter "triggerId" was null or undefined when calling workflowLimitsList().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["triggerId"] != null) {
+            queryParameters["trigger_id"] = requestParameters["triggerId"];
+        }
+
+        if (requestParameters["cid"] != null) {
+            queryParameters["cid"] = requestParameters["cid"];
+        }
+
+        if (requestParameters["condition"] != null) {
+            queryParameters["condition"] = requestParameters["condition"];
+        }
+
+        if (requestParameters["definitionId"] != null) {
+            queryParameters["definition_id"] = requestParameters["definitionId"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["workflow:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/workflows/entities/workflow-limits/workflows/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DomainWorkflowListResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * List the workflows that count toward a trigger\'s workflow limit for the caller\'s CID or one of its flight control child CIDs
+     */
+    async workflowLimitsList(
+        triggerId: string,
+        cid?: string,
+        condition?: string,
+        definitionId?: string,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<DomainWorkflowListResponse> {
+        const response = await this.workflowLimitsListRaw({ triggerId: triggerId, cid: cid, condition: condition, definitionId: definitionId }, initOverrides);
         return await response.value();
     }
 

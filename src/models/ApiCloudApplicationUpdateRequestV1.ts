@@ -27,19 +27,19 @@ export interface ApiCloudApplicationUpdateRequestV1 {
      * @type {string}
      * @memberof ApiCloudApplicationUpdateRequestV1
      */
-    description?: string;
+    description?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiCloudApplicationUpdateRequestV1
      */
-    name?: string;
+    name?: string | null;
     /**
      *
      * @type {Array<ApiWebAppURL>}
      * @memberof ApiCloudApplicationUpdateRequestV1
      */
-    urls?: Array<ApiWebAppURL>;
+    urls?: Array<ApiWebAppURL> | null;
 }
 
 /**

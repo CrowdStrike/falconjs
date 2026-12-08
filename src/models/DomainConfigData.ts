@@ -85,7 +85,7 @@ export interface DomainConfigData {
      * @type {DomainOnPrem}
      * @memberof DomainConfigData
      */
-    onPrem?: DomainOnPrem;
+    onPrem: DomainOnPrem;
     /**
      *
      * @type {DomainParams}
@@ -147,6 +147,7 @@ export interface DomainConfigData {
  */
 export function instanceOfDomainConfigData(value: object): value is DomainConfigData {
     if (!("enableSystemWorkflow" in value) || value["enableSystemWorkflow"] === undefined) return false;
+    if (!("onPrem" in value) || value["onPrem"] === undefined) return false;
     return true;
 }
 
@@ -168,7 +169,7 @@ export function DomainConfigDataFromJSONTyped(json: any, ignoreDiscriminator: bo
         immutableParams: json["immutable_params"] == null ? undefined : DomainParamsFromJSON(json["immutable_params"]),
         json: json["json"] == null ? undefined : json["json"],
         name: json["name"] == null ? undefined : json["name"],
-        onPrem: json["on_prem"] == null ? undefined : DomainOnPremFromJSON(json["on_prem"]),
+        onPrem: DomainOnPremFromJSON(json["on_prem"]),
         params: json["params"] == null ? undefined : DomainParamsFromJSON(json["params"]),
         permissions: json["permissions"] == null ? undefined : json["permissions"],
         resourceId: json["resource_id"] == null ? undefined : json["resource_id"],

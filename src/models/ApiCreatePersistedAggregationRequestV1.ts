@@ -65,6 +65,12 @@ export interface ApiCreatePersistedAggregationRequestV1 {
      */
     queryString: string;
     /**
+     * Whether PA should be rollupable for future rollup functionality (defaults to false if not specified)
+     * @type {boolean}
+     * @memberof ApiCreatePersistedAggregationRequestV1
+     */
+    rollupable?: boolean;
+    /**
      *
      * @type {ApiPersistedAggregationSchedule}
      * @memberof ApiCreatePersistedAggregationRequestV1
@@ -120,6 +126,7 @@ export function ApiCreatePersistedAggregationRequestV1FromJSONTyped(json: any, i
         name: json["name"],
         queryOwnershipType: json["query_ownership_type"] == null ? undefined : json["query_ownership_type"],
         queryString: json["query_string"],
+        rollupable: json["rollupable"] == null ? undefined : json["rollupable"],
         schedule: ApiPersistedAggregationScheduleFromJSON(json["schedule"]),
         searchDomain: json["search_domain"],
         staticFields: json["static_fields"] == null ? undefined : json["static_fields"],
@@ -139,6 +146,7 @@ export function ApiCreatePersistedAggregationRequestV1ToJSON(value?: ApiCreatePe
         name: value["name"],
         query_ownership_type: value["queryOwnershipType"],
         query_string: value["queryString"],
+        rollupable: value["rollupable"],
         schedule: ApiPersistedAggregationScheduleToJSON(value["schedule"]),
         search_domain: value["searchDomain"],
         static_fields: value["staticFields"],

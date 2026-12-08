@@ -31,12 +31,6 @@ export interface MsahandlerPagination {
      * @memberof MsahandlerPagination
      */
     offset: number;
-    /**
-     *
-     * @type {number}
-     * @memberof MsahandlerPagination
-     */
-    total: number;
 }
 
 /**
@@ -45,7 +39,6 @@ export interface MsahandlerPagination {
 export function instanceOfMsahandlerPagination(value: object): value is MsahandlerPagination {
     if (!("limit" in value) || value["limit"] === undefined) return false;
     if (!("offset" in value) || value["offset"] === undefined) return false;
-    if (!("total" in value) || value["total"] === undefined) return false;
     return true;
 }
 
@@ -60,7 +53,6 @@ export function MsahandlerPaginationFromJSONTyped(json: any, ignoreDiscriminator
     return {
         limit: json["limit"],
         offset: json["offset"],
-        total: json["total"],
     };
 }
 
@@ -71,6 +63,5 @@ export function MsahandlerPaginationToJSON(value?: MsahandlerPagination | null):
     return {
         limit: value["limit"],
         offset: value["offset"],
-        total: value["total"],
     };
 }

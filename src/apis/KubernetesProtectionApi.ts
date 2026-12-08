@@ -48,6 +48,7 @@ import type {
     ModelsContainerImageResponse,
     ModelsContainerRuntimePivotResponse,
     ModelsDeploymentEntityResponse,
+    ModelsNamespaceEntityResponse,
     ModelsNodeEntityResponse,
     ModelsPodEntityResponse,
     MsaAggregatesResponse,
@@ -125,6 +126,8 @@ import {
     ModelsContainerRuntimePivotResponseToJSON,
     ModelsDeploymentEntityResponseFromJSON,
     ModelsDeploymentEntityResponseToJSON,
+    ModelsNamespaceEntityResponseFromJSON,
+    ModelsNamespaceEntityResponseToJSON,
     ModelsNodeEntityResponseFromJSON,
     ModelsNodeEntityResponseToJSON,
     ModelsPodEntityResponseFromJSON,
@@ -411,6 +414,13 @@ export interface KubernetesProtectionApiReadClusterCombinedV2Request {
     filter?: string;
     sort?: string;
     includeCounts?: boolean;
+    limit?: number;
+    offset?: number;
+}
+
+export interface KubernetesProtectionApiReadNamespaceCombinedRequest {
+    filter?: string;
+    sort?: string;
     limit?: number;
     offset?: number;
 }
@@ -3114,6 +3124,59 @@ export class KubernetesProtectionApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<V2ClusterEntityResponseV2> {
         const response = await this.readClusterCombinedV2Raw({ filter: filter, sort: sort, includeCounts: includeCounts, limit: limit, offset: offset }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retrieve kubernetes namespaces identified by the provided filter criteria
+     */
+    async readNamespaceCombinedRaw(
+        requestParameters: KubernetesProtectionApiReadNamespaceCombinedRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ModelsNamespaceEntityResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["filter"] != null) {
+            queryParameters["filter"] = requestParameters["filter"];
+        }
+
+        if (requestParameters["sort"] != null) {
+            queryParameters["sort"] = requestParameters["sort"];
+        }
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["falcon-container-image:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/container-security/combined/namespaces/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ModelsNamespaceEntityResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieve kubernetes namespaces identified by the provided filter criteria
+     */
+    async readNamespaceCombined(filter?: string, sort?: string, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ModelsNamespaceEntityResponse> {
+        const response = await this.readNamespaceCombinedRaw({ filter: filter, sort: sort, limit: limit, offset: offset }, initOverrides);
         return await response.value();
     }
 

@@ -78,6 +78,8 @@ export interface ExposureManagementApiBlobPreviewExternalAssetsRequest {
 }
 
 export interface ExposureManagementApiCombinedEcosystemSubsidiariesRequest {
+    cid?: string;
+    id?: string;
     offset?: number;
     limit?: number;
     filter?: string;
@@ -298,6 +300,14 @@ export class ExposureManagementApi extends runtime.BaseAPI {
     ): Promise<runtime.ApiResponse<DomainFemEcosystemSubsidiariesEntitiesResponse>> {
         const queryParameters: any = {};
 
+        if (requestParameters["cid"] != null) {
+            queryParameters["cid"] = requestParameters["cid"];
+        }
+
+        if (requestParameters["id"] != null) {
+            queryParameters["id"] = requestParameters["id"];
+        }
+
         if (requestParameters["offset"] != null) {
             queryParameters["offset"] = requestParameters["offset"];
         }
@@ -342,6 +352,8 @@ export class ExposureManagementApi extends runtime.BaseAPI {
      * Retrieves a list of ecosystem subsidiaries with their detailed information.
      */
     async combinedEcosystemSubsidiaries(
+        cid?: string,
+        id?: string,
         offset?: number,
         limit?: number,
         filter?: string,
@@ -349,7 +361,7 @@ export class ExposureManagementApi extends runtime.BaseAPI {
         versionId?: string,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<DomainFemEcosystemSubsidiariesEntitiesResponse> {
-        const response = await this.combinedEcosystemSubsidiariesRaw({ offset: offset, limit: limit, filter: filter, sort: sort, versionId: versionId }, initOverrides);
+        const response = await this.combinedEcosystemSubsidiariesRaw({ cid: cid, id: id, offset: offset, limit: limit, filter: filter, sort: sort, versionId: versionId }, initOverrides);
         return await response.value();
     }
 

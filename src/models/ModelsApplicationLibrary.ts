@@ -57,6 +57,12 @@ export interface ModelsApplicationLibrary {
      * @type {string}
      * @memberof ModelsApplicationLibrary
      */
+    packageURL?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ModelsApplicationLibrary
+     */
     path?: string;
     /**
      *
@@ -100,6 +106,7 @@ export function ModelsApplicationLibraryFromJSONTyped(json: any, ignoreDiscrimin
         layerIndex: json["LayerIndex"],
         license: json["License"] == null ? undefined : json["License"],
         name: json["Name"] == null ? undefined : json["Name"],
+        packageURL: json["PackageURL"] == null ? undefined : json["PackageURL"],
         path: json["Path"] == null ? undefined : json["Path"],
         paths: json["Paths"] == null ? undefined : (json["Paths"] as Array<any>).map(ModelsPathInfoFromJSON),
         version: json["Version"] == null ? undefined : json["Version"],
@@ -117,6 +124,7 @@ export function ModelsApplicationLibraryToJSON(value?: ModelsApplicationLibrary 
         LayerIndex: value["layerIndex"],
         License: value["license"],
         Name: value["name"],
+        PackageURL: value["packageURL"],
         Path: value["path"],
         Paths: value["paths"] == null ? undefined : (value["paths"] as Array<any>).map(ModelsPathInfoToJSON),
         Version: value["version"],

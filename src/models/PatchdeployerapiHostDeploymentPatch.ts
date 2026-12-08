@@ -54,6 +54,12 @@ export interface PatchdeployerapiHostDeploymentPatch {
      * @type {string}
      * @memberof PatchdeployerapiHostDeploymentPatch
      */
+    selectedPatchId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PatchdeployerapiHostDeploymentPatch
+     */
     severity: string;
     /**
      *
@@ -107,6 +113,7 @@ export function PatchdeployerapiHostDeploymentPatchFromJSONTyped(json: any, igno
         id: json["id"],
         name: json["name"],
         patchId: json["patch_id"],
+        selectedPatchId: json["selected_patch_id"] == null ? undefined : json["selected_patch_id"],
         severity: json["severity"],
         status: json["status"],
         version: json["version"],
@@ -123,6 +130,7 @@ export function PatchdeployerapiHostDeploymentPatchToJSON(value?: Patchdeployera
         id: value["id"],
         name: value["name"],
         patch_id: value["patchId"],
+        selected_patch_id: value["selectedPatchId"],
         severity: value["severity"],
         status: value["status"],
         version: value["version"],

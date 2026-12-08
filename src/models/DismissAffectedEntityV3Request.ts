@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface DismissAffectedEntityV3Request {
     /**
-     * Snooze the dismiss for this many days (1-365). Omit to dismiss indefinitely
+     * Snooze the dismiss for this many days, 1-365 (0 is rejected). Omit to dismiss indefinitely
      * @type {number}
      * @memberof DismissAffectedEntityV3Request
      */
@@ -32,7 +32,7 @@ export interface DismissAffectedEntityV3Request {
      */
     entities?: string;
     /**
-     * Dismiss reason
+     * Dismiss reason, up to 200 characters
      * @type {string}
      * @memberof DismissAffectedEntityV3Request
      */

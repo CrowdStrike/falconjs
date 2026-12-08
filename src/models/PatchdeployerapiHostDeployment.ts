@@ -59,6 +59,18 @@ export interface PatchdeployerapiHostDeployment {
      */
     deviceType: string;
     /**
+     * Error categories associated with this host deployment
+     * @type {Array<string>}
+     * @memberof PatchdeployerapiHostDeployment
+     */
+    errorCategories?: Array<string>;
+    /**
+     * Deployment stages in which errors occurred
+     * @type {Array<string>}
+     * @memberof PatchdeployerapiHostDeployment
+     */
+    errorStages?: Array<string>;
+    /**
      *
      * @type {Array<string>}
      * @memberof PatchdeployerapiHostDeployment
@@ -123,7 +135,7 @@ export interface PatchdeployerapiHostDeployment {
      * @type {string}
      * @memberof PatchdeployerapiHostDeployment
      */
-    status: string;
+    status: PatchdeployerapiHostDeploymentStatusEnum;
     /**
      *
      * @type {Array<string>}
@@ -137,6 +149,23 @@ export interface PatchdeployerapiHostDeployment {
      */
     totalPatches?: number;
 }
+
+/**
+ * @export
+ */
+export const PatchdeployerapiHostDeploymentStatusEnum = {
+    Initiated: "Initiated",
+    Running: "Running",
+    Completed: "Completed",
+    RebootPending: "RebootPending",
+    Offline: "Offline",
+    Active: "Active",
+    Succeeded: "Succeeded",
+    Incomplete: "Incomplete",
+    Failed: "Failed",
+    Canceled: "Canceled",
+} as const;
+export type PatchdeployerapiHostDeploymentStatusEnum = (typeof PatchdeployerapiHostDeploymentStatusEnum)[keyof typeof PatchdeployerapiHostDeploymentStatusEnum];
 
 /**
  * Check if a given object implements the PatchdeployerapiHostDeployment interface.
@@ -173,6 +202,8 @@ export function PatchdeployerapiHostDeploymentFromJSONTyped(json: any, ignoreDis
         deploymentExecutionId: json["deployment_execution_id"],
         description: json["description"] == null ? undefined : json["description"],
         deviceType: json["device_type"],
+        errorCategories: json["error_categories"] == null ? undefined : json["error_categories"],
+        errorStages: json["error_stages"] == null ? undefined : json["error_stages"],
         hostGroups: json["host_groups"],
         hostname: json["hostname"],
         id: json["id"],
@@ -200,6 +231,8 @@ export function PatchdeployerapiHostDeploymentToJSON(value?: PatchdeployerapiHos
         deployment_execution_id: value["deploymentExecutionId"],
         description: value["description"],
         device_type: value["deviceType"],
+        error_categories: value["errorCategories"],
+        error_stages: value["errorStages"],
         host_groups: value["hostGroups"],
         hostname: value["hostname"],
         id: value["id"],

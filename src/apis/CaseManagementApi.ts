@@ -168,6 +168,7 @@ export interface CaseManagementApiEntitiesTemplateSnapshotsGetV1Request {
     ids?: Set<string>;
     templateIds?: Set<string>;
     versions?: Array<number>;
+    cid?: string;
 }
 
 export interface CaseManagementApiEntitiesTemplatesDeleteV1Request {
@@ -1128,6 +1129,10 @@ export class CaseManagementApi extends runtime.BaseAPI {
             queryParameters["versions"] = requestParameters["versions"];
         }
 
+        if (requestParameters["cid"] != null) {
+            queryParameters["cid"] = requestParameters["cid"];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -1155,9 +1160,10 @@ export class CaseManagementApi extends runtime.BaseAPI {
         ids?: Set<string>,
         templateIds?: Set<string>,
         versions?: Array<number>,
+        cid?: string,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<ApiTemplateSnapshotV1Response> {
-        const response = await this.entitiesTemplateSnapshotsGetV1Raw({ ids: ids, templateIds: templateIds, versions: versions }, initOverrides);
+        const response = await this.entitiesTemplateSnapshotsGetV1Raw({ ids: ids, templateIds: templateIds, versions: versions, cid: cid }, initOverrides);
         return await response.value();
     }
 

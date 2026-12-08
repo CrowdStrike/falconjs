@@ -21,8 +21,6 @@ import type { TypesCloudGroupsAssetFilter } from "./TypesCloudGroupsAssetFilter"
 import { TypesCloudGroupsAssetFilterFromJSON, TypesCloudGroupsAssetFilterFromJSONTyped, TypesCloudGroupsAssetFilterToJSON } from "./TypesCloudGroupsAssetFilter";
 import type { TypesAWSAssetFilter } from "./TypesAWSAssetFilter";
 import { TypesAWSAssetFilterFromJSON, TypesAWSAssetFilterFromJSONTyped, TypesAWSAssetFilterToJSON } from "./TypesAWSAssetFilter";
-import type { ScanProductsScanProduct } from "./ScanProductsScanProduct";
-import { ScanProductsScanProductFromJSON, ScanProductsScanProductFromJSONTyped, ScanProductsScanProductToJSON } from "./ScanProductsScanProduct";
 import type { TypesProviderType } from "./TypesProviderType";
 import { TypesProviderTypeFromJSON, TypesProviderTypeFromJSONTyped, TypesProviderTypeToJSON } from "./TypesProviderType";
 
@@ -62,12 +60,6 @@ export interface TypesAssetFilter {
      * @memberof TypesAssetFilter
      */
     providerType?: TypesProviderType;
-    /**
-     *
-     * @type {ScanProductsScanProduct}
-     * @memberof TypesAssetFilter
-     */
-    scanProduct?: ScanProductsScanProduct;
 }
 
 /**
@@ -91,7 +83,6 @@ export function TypesAssetFilterFromJSONTyped(json: any, ignoreDiscriminator: bo
         cloudGroups: json["cloud_groups"] == null ? undefined : TypesCloudGroupsAssetFilterFromJSON(json["cloud_groups"]),
         gcp: json["gcp"] == null ? undefined : TypesGCPAssetFilterFromJSON(json["gcp"]),
         providerType: json["provider_type"] == null ? undefined : TypesProviderTypeFromJSON(json["provider_type"]),
-        scanProduct: json["scan_product"] == null ? undefined : ScanProductsScanProductFromJSON(json["scan_product"]),
     };
 }
 
@@ -105,6 +96,5 @@ export function TypesAssetFilterToJSON(value?: TypesAssetFilter | null): any {
         cloud_groups: TypesCloudGroupsAssetFilterToJSON(value["cloudGroups"]),
         gcp: TypesGCPAssetFilterToJSON(value["gcp"]),
         provider_type: TypesProviderTypeToJSON(value["providerType"]),
-        scan_product: ScanProductsScanProductToJSON(value["scanProduct"]),
     };
 }

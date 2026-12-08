@@ -66,6 +66,12 @@ export interface ModelsPackageInfoType {
      * @type {string}
      * @memberof ModelsPackageInfoType
      */
+    packageURL?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ModelsPackageInfoType
+     */
     product?: string;
     /**
      *
@@ -111,6 +117,7 @@ export function ModelsPackageInfoTypeFromJSONTyped(json: any, ignoreDiscriminato
         packageHash: json["PackageHash"] == null ? undefined : json["PackageHash"],
         packageProvider: json["PackageProvider"] == null ? undefined : json["PackageProvider"],
         packageSource: json["PackageSource"] == null ? undefined : json["PackageSource"],
+        packageURL: json["PackageURL"] == null ? undefined : json["PackageURL"],
         product: json["Product"] == null ? undefined : json["Product"],
         softwareArchitecture: json["SoftwareArchitecture"] == null ? undefined : json["SoftwareArchitecture"],
         status: json["Status"] == null ? undefined : json["Status"],
@@ -130,6 +137,7 @@ export function ModelsPackageInfoTypeToJSON(value?: ModelsPackageInfoType | null
         PackageHash: value["packageHash"],
         PackageProvider: value["packageProvider"],
         PackageSource: value["packageSource"],
+        PackageURL: value["packageURL"],
         Product: value["product"],
         SoftwareArchitecture: value["softwareArchitecture"],
         Status: value["status"],

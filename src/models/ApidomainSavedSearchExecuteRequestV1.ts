@@ -21,6 +21,8 @@ import type { ClientExtraLimit } from "./ClientExtraLimit";
 import { ClientExtraLimitFromJSON, ClientExtraLimitFromJSONTyped, ClientExtraLimitToJSON } from "./ClientExtraLimit";
 import type { ClientExtraRename } from "./ClientExtraRename";
 import { ClientExtraRenameFromJSON, ClientExtraRenameFromJSONTyped, ClientExtraRenameToJSON } from "./ClientExtraRename";
+import type { ClientNextRunInterval } from "./ClientNextRunInterval";
+import { ClientNextRunIntervalFromJSON, ClientNextRunIntervalFromJSONTyped, ClientNextRunIntervalToJSON } from "./ClientNextRunInterval";
 
 /**
  *
@@ -58,6 +60,12 @@ export interface ApidomainSavedSearchExecuteRequestV1 {
      * @memberof ApidomainSavedSearchExecuteRequestV1
      */
     name?: string;
+    /**
+     *
+     * @type {ClientNextRunInterval}
+     * @memberof ApidomainSavedSearchExecuteRequestV1
+     */
+    nextRunInterval?: ClientNextRunInterval;
     /**
      *
      * @type {string}
@@ -117,6 +125,7 @@ export function ApidomainSavedSearchExecuteRequestV1FromJSONTyped(json: any, ign
         id: json["id"] == null ? undefined : json["id"],
         mode: json["mode"] == null ? undefined : json["mode"],
         name: json["name"] == null ? undefined : json["name"],
+        nextRunInterval: json["next_run_interval"] == null ? undefined : ClientNextRunIntervalFromJSON(json["next_run_interval"]),
         start: json["start"] == null ? undefined : json["start"],
         version: json["version"] == null ? undefined : json["version"],
         withIn: json["with_in"] == null ? undefined : ClientExtraInFromJSON(json["with_in"]),
@@ -136,6 +145,7 @@ export function ApidomainSavedSearchExecuteRequestV1ToJSON(value?: ApidomainSave
         id: value["id"],
         mode: value["mode"],
         name: value["name"],
+        next_run_interval: ClientNextRunIntervalToJSON(value["nextRunInterval"]),
         start: value["start"],
         version: value["version"],
         with_in: ClientExtraInToJSON(value["withIn"]),

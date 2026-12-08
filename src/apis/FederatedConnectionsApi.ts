@@ -17,8 +17,12 @@ import type {
     ClientFederatedConnectionConfigPatchRequestV1,
     ClientFederatedConnectionConfigRequestV1,
     ClientFederatedConnectionConfigResponseV1,
+    ClientFederatedConnectionsResponseV1,
+    ClientGenericAffectedEntitiesResponse,
     MsaReplyMetaOnly,
+    MsaspecQueryResponse,
     MsaspecResponseFields,
+    UiConnectionForm,
 } from "../models/index";
 import {
     ClientFederatedConnectionConfigPatchRequestV1FromJSON,
@@ -27,14 +31,34 @@ import {
     ClientFederatedConnectionConfigRequestV1ToJSON,
     ClientFederatedConnectionConfigResponseV1FromJSON,
     ClientFederatedConnectionConfigResponseV1ToJSON,
+    ClientFederatedConnectionsResponseV1FromJSON,
+    ClientFederatedConnectionsResponseV1ToJSON,
+    ClientGenericAffectedEntitiesResponseFromJSON,
+    ClientGenericAffectedEntitiesResponseToJSON,
     MsaReplyMetaOnlyFromJSON,
     MsaReplyMetaOnlyToJSON,
+    MsaspecQueryResponseFromJSON,
+    MsaspecQueryResponseToJSON,
     MsaspecResponseFieldsFromJSON,
     MsaspecResponseFieldsToJSON,
+    UiConnectionFormFromJSON,
+    UiConnectionFormToJSON,
 } from "../models/index";
+
+export interface FederatedConnectionsApiCreateFederatedConnectionRequest {
+    body: UiConnectionForm;
+}
+
+export interface FederatedConnectionsApiDeleteFederatedConnectionByIDRequest {
+    id: string;
+}
 
 export interface FederatedConnectionsApiDeleteFederatedConnectionsConfigRequest {
     connectionId: string;
+}
+
+export interface FederatedConnectionsApiGetFederatedConnectionsByIDsRequest {
+    ids: Array<string>;
 }
 
 export interface FederatedConnectionsApiPatchFederatedConnectionsConfigRequest {
@@ -46,10 +70,115 @@ export interface FederatedConnectionsApiPostFederatedConnectionsConfigRequest {
     body: ClientFederatedConnectionConfigRequestV1;
 }
 
+export interface FederatedConnectionsApiQueryFederatedConnectionIDsRequest {
+    offset?: number;
+    limit?: number;
+    sort?: string;
+    filter?: string;
+}
+
+export interface FederatedConnectionsApiUpdateFederatedConnectionRequest {
+    id: string;
+    body: UiConnectionForm;
+}
+
 /**
  *
  */
 export class FederatedConnectionsApi extends runtime.BaseAPI {
+    /**
+     * Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. `app_id` and `name` are required. The response contains the new connection.
+     * Create a federated connection
+     */
+    async createFederatedConnectionRaw(
+        requestParameters: FederatedConnectionsApiCreateFederatedConnectionRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ClientFederatedConnectionsResponseV1>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling createFederatedConnection().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-federated-connection:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem/entities/federated-connections-schemas/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: UiConnectionFormToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClientFederatedConnectionsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. `app_id` and `name` are required. The response contains the new connection.
+     * Create a federated connection
+     */
+    async createFederatedConnection(body: UiConnectionForm, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientFederatedConnectionsResponseV1> {
+        const response = await this.createFederatedConnectionRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+     * Delete a federated connection
+     */
+    async deleteFederatedConnectionByIDRaw(
+        requestParameters: FederatedConnectionsApiDeleteFederatedConnectionByIDRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ClientFederatedConnectionsResponseV1>> {
+        if (requestParameters["id"] == null) {
+            throw new runtime.RequiredError("id", 'Required parameter "id" was null or undefined when calling deleteFederatedConnectionByID().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["id"] != null) {
+            queryParameters["id"] = requestParameters["id"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-federated-connection:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem/entities/federated-connections/v1`,
+                method: "DELETE",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClientFederatedConnectionsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+     * Delete a federated connection
+     */
+    async deleteFederatedConnectionByID(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientFederatedConnectionsResponseV1> {
+        const response = await this.deleteFederatedConnectionByIDRaw({ id: id }, initOverrides);
+        return await response.value();
+    }
+
     /**
      * Delete configuration for a federated connection
      */
@@ -92,6 +221,53 @@ export class FederatedConnectionsApi extends runtime.BaseAPI {
      */
     async deleteFederatedConnectionsConfig(connectionId: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteFederatedConnectionsConfigRaw({ connectionId: connectionId }, initOverrides);
+    }
+
+    /**
+     * Returns the details of up to 100 federated connections. If any ID doesn\'t match a connection, the response status is 404, the missing IDs are listed in `errors`, and the connections that were found are still returned in `resources`.
+     * Get details of federated connections by ID
+     */
+    async getFederatedConnectionsByIDsRaw(
+        requestParameters: FederatedConnectionsApiGetFederatedConnectionsByIDsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ClientFederatedConnectionsResponseV1>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling getFederatedConnectionsByIDs().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-federated-connection:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem/entities/federated-connections/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClientFederatedConnectionsResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Returns the details of up to 100 federated connections. If any ID doesn\'t match a connection, the response status is 404, the missing IDs are listed in `errors`, and the connections that were found are still returned in `resources`.
+     * Get details of federated connections by ID
+     */
+    async getFederatedConnectionsByIDs(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientFederatedConnectionsResponseV1> {
+        const response = await this.getFederatedConnectionsByIDsRaw({ ids: ids }, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -194,6 +370,115 @@ export class FederatedConnectionsApi extends runtime.BaseAPI {
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<ClientFederatedConnectionConfigResponseV1> {
         const response = await this.postFederatedConnectionsConfigRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.  Supported filter fields: `name`, `status` (`active`, `idle` or `error`) and `vendor_name`. A `name` filter matches connections whose name contains the value, ignoring case. Example: `status:\'active\'+name:\'prod\'`  `offset` can be up to 10000.
+     * Search for federated connections and return their IDs
+     */
+    async queryFederatedConnectionIDsRaw(
+        requestParameters: FederatedConnectionsApiQueryFederatedConnectionIDsRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<MsaspecQueryResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["sort"] != null) {
+            queryParameters["sort"] = requestParameters["sort"];
+        }
+
+        if (requestParameters["filter"] != null) {
+            queryParameters["filter"] = requestParameters["filter"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-federated-connection:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem/queries/federated-connections/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MsaspecQueryResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.  Supported filter fields: `name`, `status` (`active`, `idle` or `error`) and `vendor_name`. A `name` filter matches connections whose name contains the value, ignoring case. Example: `status:\'active\'+name:\'prod\'`  `offset` can be up to 10000.
+     * Search for federated connections and return their IDs
+     */
+    async queryFederatedConnectionIDs(offset?: number, limit?: number, sort?: string, filter?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MsaspecQueryResponse> {
+        const response = await this.queryFederatedConnectionIDsRaw({ offset: offset, limit: limit, sort: sort, filter: filter }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Updates the `description` or `plugin_config_id` of a federated connection. Omitted or empty fields are left unchanged. A connection\'s name can\'t be changed, and `app_id` is ignored. The response contains the ID of the updated connection.
+     * Update a federated connection
+     */
+    async updateFederatedConnectionRaw(
+        requestParameters: FederatedConnectionsApiUpdateFederatedConnectionRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<ClientGenericAffectedEntitiesResponse>> {
+        if (requestParameters["id"] == null) {
+            throw new runtime.RequiredError("id", 'Required parameter "id" was null or undefined when calling updateFederatedConnection().');
+        }
+
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling updateFederatedConnection().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["id"] != null) {
+            queryParameters["id"] = requestParameters["id"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["ngsiem-federated-connection:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/ngsiem/entities/federated-connections-schemas/v1`,
+                method: "PATCH",
+                headers: headerParameters,
+                query: queryParameters,
+                body: UiConnectionFormToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClientGenericAffectedEntitiesResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Updates the `description` or `plugin_config_id` of a federated connection. Omitted or empty fields are left unchanged. A connection\'s name can\'t be changed, and `app_id` is ignored. The response contains the ID of the updated connection.
+     * Update a federated connection
+     */
+    async updateFederatedConnection(id: string, body: UiConnectionForm, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientGenericAffectedEntitiesResponse> {
+        const response = await this.updateFederatedConnectionRaw({ id: id, body: body }, initOverrides);
         return await response.value();
     }
 }

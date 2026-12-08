@@ -25,6 +25,12 @@ export interface SdkReadOnlyVM {
      * @memberof SdkReadOnlyVM
      */
     isReadOnly: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkReadOnlyVM
+     */
+    reason?: string;
 }
 
 /**
@@ -45,6 +51,7 @@ export function SdkReadOnlyVMFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         isReadOnly: json["is_read_only"],
+        reason: json["reason"] == null ? undefined : json["reason"],
     };
 }
 
@@ -54,5 +61,6 @@ export function SdkReadOnlyVMToJSON(value?: SdkReadOnlyVM | null): any {
     }
     return {
         is_read_only: value["isReadOnly"],
+        reason: value["reason"],
     };
 }

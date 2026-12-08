@@ -20,13 +20,13 @@ import { mapValues } from "../runtime";
  */
 export interface DestinationGroup {
     /**
-     * A list of classifications.
+     * Content classification names in the group.
      * @type {Array<string>}
      * @memberof DestinationGroup
      */
     classification?: Array<string>;
     /**
-     * A list of countries.
+     * Countries in the group.
      * @type {Array<string>}
      * @memberof DestinationGroup
      */
@@ -38,19 +38,19 @@ export interface DestinationGroup {
      */
     description?: string;
     /**
-     * A list of domains.
+     * Domain names in the group.
      * @type {Array<string>}
      * @memberof DestinationGroup
      */
     domains?: Array<string>;
     /**
-     * A list of IP ranges.
+     * IP ranges in the group, each with range_from and range_to.
      * @type {Array<object>}
      * @memberof DestinationGroup
      */
     ipsRange?: Array<object>;
     /**
-     * A boolean indicating whether to match the specified IP addresses.
+     * Whether the group matches on singleIps and ipsRange.
      * @type {boolean}
      * @memberof DestinationGroup
      */
@@ -62,13 +62,13 @@ export interface DestinationGroup {
      */
     name: string;
     /**
-     * A list of individual IP addresses.
+     * Individual IP addresses in the group.
      * @type {Array<string>}
      * @memberof DestinationGroup
      */
     singleIps?: Array<string>;
     /**
-     * A list of top-level domains.
+     * Top-level domains in the group.
      * @type {Array<string>}
      * @memberof DestinationGroup
      */

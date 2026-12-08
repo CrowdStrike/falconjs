@@ -13,6 +13,8 @@
  */
 
 import { mapValues } from "../runtime";
+import type { ClientInvokerBindingMeta } from "./ClientInvokerBindingMeta";
+import { ClientInvokerBindingMetaFromJSON, ClientInvokerBindingMetaFromJSONTyped, ClientInvokerBindingMetaToJSON } from "./ClientInvokerBindingMeta";
 import type { DefinitionsFlightControlRequest } from "./DefinitionsFlightControlRequest";
 import { DefinitionsFlightControlRequestFromJSON, DefinitionsFlightControlRequestFromJSONTyped, DefinitionsFlightControlRequestToJSON } from "./DefinitionsFlightControlRequest";
 import type { V2Definition } from "./V2Definition";
@@ -43,6 +45,12 @@ export interface ModelsDefinitionUpdateRequestV2 {
      */
     enabled: boolean;
     /**
+     * Indicates whether an on-demand workflow is exposed as an activity, so that other workflows can use it as an action. Omitting this field leaves it unset, which exposes an on-demand workflow; send false to keep it unexposed. Ignored for workflows whose trigger is not on-demand, and sending true for one is rejected. On update, omitting it resets the value, so resend false to keep a workflow unexposed.
+     * @type {boolean}
+     * @memberof ModelsDefinitionUpdateRequestV2
+     */
+    exposedAsActivity?: boolean;
+    /**
      *
      * @type {DefinitionsFlightControlRequest}
      * @memberof ModelsDefinitionUpdateRequestV2
@@ -54,6 +62,18 @@ export interface ModelsDefinitionUpdateRequestV2 {
      * @memberof ModelsDefinitionUpdateRequestV2
      */
     id: string;
+    /**
+     *
+     * @type {{ [key: string]: ClientInvokerBindingMeta; }}
+     * @memberof ModelsDefinitionUpdateRequestV2
+     */
+    invokerBindings?: { [key: string]: ClientInvokerBindingMeta };
+    /**
+     * optional ProjectId of the workflow, as in the v1 API. A workflow with a ProjectId (created in Kestrel) is validated against v2 input schemas.
+     * @type {string}
+     * @memberof ModelsDefinitionUpdateRequestV2
+     */
+    projectId?: string;
 }
 
 /**
@@ -78,8 +98,11 @@ export function ModelsDefinitionUpdateRequestV2FromJSONTyped(json: any, ignoreDi
         definition: V2DefinitionFromJSON(json["Definition"]),
         changeLog: json["change_log"] == null ? undefined : json["change_log"],
         enabled: json["enabled"],
+        exposedAsActivity: json["exposed_as_activity"] == null ? undefined : json["exposed_as_activity"],
         flightControl: json["flight_control"] == null ? undefined : DefinitionsFlightControlRequestFromJSON(json["flight_control"]),
         id: json["id"],
+        invokerBindings: json["invoker_bindings"] == null ? undefined : mapValues(json["invoker_bindings"], ClientInvokerBindingMetaFromJSON),
+        projectId: json["project_id"] == null ? undefined : json["project_id"],
     };
 }
 
@@ -91,7 +114,10 @@ export function ModelsDefinitionUpdateRequestV2ToJSON(value?: ModelsDefinitionUp
         Definition: V2DefinitionToJSON(value["definition"]),
         change_log: value["changeLog"],
         enabled: value["enabled"],
+        exposed_as_activity: value["exposedAsActivity"],
         flight_control: DefinitionsFlightControlRequestToJSON(value["flightControl"]),
         id: value["id"],
+        invoker_bindings: value["invokerBindings"] == null ? undefined : mapValues(value["invokerBindings"], ClientInvokerBindingMetaToJSON),
+        project_id: value["projectId"],
     };
 }

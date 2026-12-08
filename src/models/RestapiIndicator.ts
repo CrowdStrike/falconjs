@@ -75,7 +75,7 @@ export interface RestapiIndicator {
      */
     certificates?: Array<RestapiX509Certificate>;
     /**
-     * Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: for files from the file reputation tags and `MaliciousConfidence`, for IP addresses from the honeypot observations under `IPv4Details.HoneypotIntelligence` and `MaliciousConfidence`, and for every other type from `MaliciousConfidence` alone. Absent when no source contributed to the indicator.
+     * Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `LikelyMalicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: an indicator CAO publishes (`PublishedIndicator`) is `Malicious`; otherwise files are assessed from their file reputation tags and known-good software matches, IP addresses from the honeypot observations under `ObservedActivity`, and domains from their DomainTools risk score. The most severe assessment wins, and `Unknown` means no observation classifies the indicator. Returned on lookup to premium callers only, and absent when no source contributed to the indicator.
      * @type {string}
      * @memberof RestapiIndicator
      */
@@ -183,11 +183,11 @@ export interface RestapiIndicator {
      */
     publishDate?: string;
     /**
-     * Whether CAO publishes this indicator
+     * Whether CAO publishes this indicator. Returned on lookup to premium callers only
      * @type {boolean}
      * @memberof RestapiIndicator
      */
-    publishedIndicator: boolean;
+    publishedIndicator?: boolean;
     /**
      *
      * @type {Array<RestapiReport>}
@@ -254,7 +254,6 @@ export interface RestapiIndicator {
  * Check if a given object implements the RestapiIndicator interface.
  */
 export function instanceOfRestapiIndicator(value: object): value is RestapiIndicator {
-    if (!("publishedIndicator" in value) || value["publishedIndicator"] === undefined) return false;
     return true;
 }
 
@@ -288,7 +287,7 @@ export function RestapiIndicatorFromJSONTyped(json: any, ignoreDiscriminator: bo
         maliciousConfidence: json["MaliciousConfidence"] == null ? undefined : json["MaliciousConfidence"],
         maliciousConfidenceValidatedTime: json["MaliciousConfidenceValidatedTime"] == null ? undefined : json["MaliciousConfidenceValidatedTime"],
         publishDate: json["PublishDate"] == null ? undefined : json["PublishDate"],
-        publishedIndicator: json["PublishedIndicator"],
+        publishedIndicator: json["PublishedIndicator"] == null ? undefined : json["PublishedIndicator"],
         reports: json["Reports"] == null ? undefined : (json["Reports"] as Array<any>).map(RestapiReportFromJSON),
         rootDomainDetails: json["RootDomainDetails"] == null ? undefined : RestapiDomainFromJSON(json["RootDomainDetails"]),
         sectors: json["Sectors"] == null ? undefined : (json["Sectors"] as Array<any>).map(RestapiSectorFromJSON),

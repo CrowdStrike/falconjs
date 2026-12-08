@@ -20,6 +20,12 @@ import { mapValues } from "../runtime";
  */
 export interface ApiLocalApplication {
     /**
+     * Whether child CIDs are allowed to override this local application. Default is true
+     * @type {boolean}
+     * @memberof ApiLocalApplication
+     */
+    allowChildCidToOverride: boolean;
+    /**
      * Whether rules for this application also apply to its child processes
      * @type {boolean}
      * @memberof ApiLocalApplication
@@ -109,6 +115,7 @@ export interface ApiLocalApplication {
  * Check if a given object implements the ApiLocalApplication interface.
  */
 export function instanceOfApiLocalApplication(value: object): value is ApiLocalApplication {
+    if (!("allowChildCidToOverride" in value) || value["allowChildCidToOverride"] === undefined) return false;
     if (!("applyRulesForChildrenProcesses" in value) || value["applyRulesForChildrenProcesses"] === undefined) return false;
     if (!("cid" in value) || value["cid"] === undefined) return false;
     if (!("createdAt" in value) || value["createdAt"] === undefined) return false;
@@ -135,6 +142,7 @@ export function ApiLocalApplicationFromJSONTyped(json: any, ignoreDiscriminator:
         return json;
     }
     return {
+        allowChildCidToOverride: json["allow_child_cid_to_override"],
         applyRulesForChildrenProcesses: json["apply_rules_for_children_processes"],
         cid: json["cid"],
         createdAt: new Date(json["created_at"]),
@@ -157,6 +165,7 @@ export function ApiLocalApplicationToJSON(value?: ApiLocalApplication | null): a
         return value;
     }
     return {
+        allow_child_cid_to_override: value["allowChildCidToOverride"],
         apply_rules_for_children_processes: value["applyRulesForChildrenProcesses"],
         cid: value["cid"],
         created_at: value["createdAt"].toISOString(),

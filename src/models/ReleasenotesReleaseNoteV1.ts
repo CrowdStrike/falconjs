@@ -48,6 +48,12 @@ export interface ReleasenotesReleaseNoteV1 {
     notes: Array<ReleasenotesNoteDetail>;
     /**
      *
+     * @type {Array<string>}
+     * @memberof ReleasenotesReleaseNoteV1
+     */
+    publishErrors?: Array<string>;
+    /**
+     *
      * @type {Date}
      * @memberof ReleasenotesReleaseNoteV1
      */
@@ -84,6 +90,7 @@ export function ReleasenotesReleaseNoteV1FromJSONTyped(json: any, ignoreDiscrimi
         earlyAccess: json["early_access"] == null ? undefined : json["early_access"],
         generalAvailability: json["general_availability"] == null ? undefined : json["general_availability"],
         notes: (json["notes"] as Array<any>).map(ReleasenotesNoteDetailFromJSON),
+        publishErrors: json["publish_errors"] == null ? undefined : json["publish_errors"],
         timestamp: new Date(json["timestamp"]),
         version: json["version"],
     };
@@ -98,6 +105,7 @@ export function ReleasenotesReleaseNoteV1ToJSON(value?: ReleasenotesReleaseNoteV
         early_access: value["earlyAccess"],
         general_availability: value["generalAvailability"],
         notes: (value["notes"] as Array<any>).map(ReleasenotesNoteDetailToJSON),
+        publish_errors: value["publishErrors"],
         timestamp: value["timestamp"].toISOString(),
         version: value["version"],
     };

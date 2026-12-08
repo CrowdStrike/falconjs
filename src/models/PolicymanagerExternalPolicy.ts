@@ -45,7 +45,7 @@ export interface PolicymanagerExternalPolicy {
      * @type {string}
      * @memberof PolicymanagerExternalPolicy
      */
-    description: string;
+    description: string | null;
     /**
      *
      * @type {Array<string>}
@@ -69,19 +69,19 @@ export interface PolicymanagerExternalPolicy {
      * @type {boolean}
      * @memberof PolicymanagerExternalPolicy
      */
-    isEnabled: boolean;
+    isEnabled: boolean | null;
     /**
      *
      * @type {string}
      * @memberof PolicymanagerExternalPolicy
      */
-    modifiedAt: string;
+    modifiedAt: string | null;
     /**
      *
      * @type {string}
      * @memberof PolicymanagerExternalPolicy
      */
-    modifiedBy: string;
+    modifiedBy: string | null;
     /**
      *
      * @type {string}
@@ -111,7 +111,7 @@ export interface PolicymanagerExternalPolicy {
      * @type {number}
      * @memberof PolicymanagerExternalPolicy
      */
-    precedence: number;
+    precedence: number | null;
 }
 
 /**

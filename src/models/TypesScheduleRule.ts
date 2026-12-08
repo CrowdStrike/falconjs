@@ -48,6 +48,12 @@ export interface TypesScheduleRule {
     allRegions?: boolean;
     /**
      *
+     * @type {string}
+     * @memberof TypesScheduleRule
+     */
+    assetFilterFql?: string;
+    /**
+     *
      * @type {CadenceCadence}
      * @memberof TypesScheduleRule
      */
@@ -60,6 +66,12 @@ export interface TypesScheduleRule {
     cloudGroupIds?: Array<string>;
     /**
      *
+     * @type {string}
+     * @memberof TypesScheduleRule
+     */
+    currentScanId?: string;
+    /**
+     *
      * @type {boolean}
      * @memberof TypesScheduleRule
      */
@@ -70,6 +82,12 @@ export interface TypesScheduleRule {
      * @memberof TypesScheduleRule
      */
     lastRun?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof TypesScheduleRule
+     */
+    lastScanId?: string;
     /**
      *
      * @type {string}
@@ -133,10 +151,13 @@ export function TypesScheduleRuleFromJSONTyped(json: any, ignoreDiscriminator: b
         accountIds: json["account_ids"] == null ? undefined : json["account_ids"],
         allAccounts: json["all_accounts"] == null ? undefined : json["all_accounts"],
         allRegions: json["all_regions"] == null ? undefined : json["all_regions"],
+        assetFilterFql: json["asset_filter_fql"] == null ? undefined : json["asset_filter_fql"],
         cadence: json["cadence"] == null ? undefined : CadenceCadenceFromJSON(json["cadence"]),
         cloudGroupIds: json["cloud_group_ids"] == null ? undefined : json["cloud_group_ids"],
+        currentScanId: json["current_scan_id"] == null ? undefined : json["current_scan_id"],
         enabled: json["enabled"] == null ? undefined : json["enabled"],
         lastRun: json["last_run"] == null ? undefined : json["last_run"],
+        lastScanId: json["last_scan_id"] == null ? undefined : json["last_scan_id"],
         name: json["name"] == null ? undefined : json["name"],
         providerType: json["provider_type"] == null ? undefined : TypesProviderTypeFromJSON(json["provider_type"]),
         scanConfig: json["scan_config"] == null ? undefined : TypesDSPMScanningConfigFromJSON(json["scan_config"]),
@@ -155,10 +176,13 @@ export function TypesScheduleRuleToJSON(value?: TypesScheduleRule | null): any {
         account_ids: value["accountIds"],
         all_accounts: value["allAccounts"],
         all_regions: value["allRegions"],
+        asset_filter_fql: value["assetFilterFql"],
         cadence: CadenceCadenceToJSON(value["cadence"]),
         cloud_group_ids: value["cloudGroupIds"],
+        current_scan_id: value["currentScanId"],
         enabled: value["enabled"],
         last_run: value["lastRun"],
+        last_scan_id: value["lastScanId"],
         name: value["name"],
         provider_type: TypesProviderTypeToJSON(value["providerType"]),
         scan_config: TypesDSPMScanningConfigToJSON(value["scanConfig"]),

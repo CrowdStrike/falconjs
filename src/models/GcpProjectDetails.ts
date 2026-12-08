@@ -42,6 +42,12 @@ export interface GcpProjectDetails {
      * @type {string}
      * @memberof GcpProjectDetails
      */
+    entityId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof GcpProjectDetails
+     */
     googleWorkspaceStatus?: string;
     /**
      *
@@ -184,6 +190,7 @@ export function GcpProjectDetailsFromJSONTyped(json: any, ignoreDiscriminator: b
         created: json["created"] == null ? undefined : new Date(json["created"]),
         deploymentMethod: json["deployment_method"] == null ? undefined : json["deployment_method"],
         dspmStatus: json["dspm_status"] == null ? undefined : json["dspm_status"],
+        entityId: json["entity_id"] == null ? undefined : json["entity_id"],
         googleWorkspaceStatus: json["google_workspace_status"] == null ? undefined : json["google_workspace_status"],
         ioaFailedPermissions: json["ioa_failed_permissions"] == null ? undefined : json["ioa_failed_permissions"],
         ioaPassedPermissions: json["ioa_passed_permissions"] == null ? undefined : json["ioa_passed_permissions"],
@@ -216,6 +223,7 @@ export function GcpProjectDetailsToJSON(value?: GcpProjectDetails | null): any {
         created: value["created"] == null ? undefined : value["created"].toISOString(),
         deployment_method: value["deploymentMethod"],
         dspm_status: value["dspmStatus"],
+        entity_id: value["entityId"],
         google_workspace_status: value["googleWorkspaceStatus"],
         ioa_failed_permissions: value["ioaFailedPermissions"],
         ioa_passed_permissions: value["ioaPassedPermissions"],
