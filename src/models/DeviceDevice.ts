@@ -213,6 +213,12 @@ export interface DeviceDevice {
      * @type {string}
      * @memberof DeviceDevice
      */
+    fqdn?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DeviceDevice
+     */
     groupHash?: string;
     /**
      *
@@ -672,6 +678,7 @@ export function DeviceDeviceFromJSONTyped(json: any, ignoreDiscriminator: boolea
         firstLoginTimestamp: json["first_login_timestamp"] == null ? undefined : json["first_login_timestamp"],
         firstLoginUser: json["first_login_user"] == null ? undefined : json["first_login_user"],
         firstSeen: json["first_seen"] == null ? undefined : json["first_seen"],
+        fqdn: json["fqdn"] == null ? undefined : json["fqdn"],
         groupHash: json["group_hash"] == null ? undefined : json["group_hash"],
         groups: json["groups"] == null ? undefined : json["groups"],
         hostDeletedStatus: json["host_deleted_status"] == null ? undefined : json["host_deleted_status"],
@@ -779,6 +786,7 @@ export function DeviceDeviceToJSON(value?: DeviceDevice | null): any {
         first_login_timestamp: value["firstLoginTimestamp"],
         first_login_user: value["firstLoginUser"],
         first_seen: value["firstSeen"],
+        fqdn: value["fqdn"],
         group_hash: value["groupHash"],
         groups: value["groups"],
         host_deleted_status: value["hostDeletedStatus"],

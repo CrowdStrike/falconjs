@@ -86,6 +86,12 @@ export interface DomainUpdateRuleRequestV1 {
      */
     priority: string;
     /**
+     * The status for a given rule. Allowed values: [active, inactive]
+     * @type {string}
+     * @memberof DomainUpdateRuleRequestV1
+     */
+    status?: string;
+    /**
      * Whether to monitor for substring matches. Only available for the `Typosquatting` topic.
      * @type {boolean}
      * @memberof DomainUpdateRuleRequestV1
@@ -136,6 +142,7 @@ export function DomainUpdateRuleRequestV1FromJSONTyped(json: any, ignoreDiscrimi
         permissions: json["permissions"],
         pirIds: json["pir_ids"],
         priority: json["priority"],
+        status: json["status"] == null ? undefined : json["status"],
         substringMatchingEnabled: json["substring_matching_enabled"],
         tsqMatchEditDistance: json["tsq_match_edit_distance"] == null ? undefined : json["tsq_match_edit_distance"],
     };
@@ -157,6 +164,7 @@ export function DomainUpdateRuleRequestV1ToJSON(value?: DomainUpdateRuleRequestV
         permissions: value["permissions"],
         pir_ids: value["pirIds"],
         priority: value["priority"],
+        status: value["status"],
         substring_matching_enabled: value["substringMatchingEnabled"],
         tsq_match_edit_distance: value["tsqMatchEditDistance"],
     };

@@ -67,6 +67,12 @@ export interface DomainKestrelDataExportParams {
      * @type {string}
      * @memberof DomainKestrelDataExportParams
      */
+    viewBranchName: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DomainKestrelDataExportParams
+     */
     viewId: string;
 }
 
@@ -76,6 +82,7 @@ export interface DomainKestrelDataExportParams {
 export function instanceOfDomainKestrelDataExportParams(value: object): value is DomainKestrelDataExportParams {
     if (!("exportMappingV2" in value) || value["exportMappingV2"] === undefined) return false;
     if (!("gqeQuery" in value) || value["gqeQuery"] === undefined) return false;
+    if (!("viewBranchName" in value) || value["viewBranchName"] === undefined) return false;
     if (!("viewId" in value) || value["viewId"] === undefined) return false;
     return true;
 }
@@ -94,6 +101,7 @@ export function DomainKestrelDataExportParamsFromJSONTyped(json: any, ignoreDisc
         gqeQuery: json["gqe_query"],
         limit: json["limit"] == null ? undefined : json["limit"],
         storeHeaders: json["store_headers"] == null ? undefined : json["store_headers"],
+        viewBranchName: json["view_branch_name"],
         viewId: json["view_id"],
     };
 }
@@ -108,6 +116,7 @@ export function DomainKestrelDataExportParamsToJSON(value?: DomainKestrelDataExp
         gqe_query: value["gqeQuery"],
         limit: value["limit"],
         store_headers: value["storeHeaders"],
+        view_branch_name: value["viewBranchName"],
         view_id: value["viewId"],
     };
 }

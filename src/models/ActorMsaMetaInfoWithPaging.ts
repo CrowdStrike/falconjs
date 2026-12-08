@@ -36,12 +36,6 @@ export interface ActorMsaMetaInfoWithPaging {
      * @memberof ActorMsaMetaInfoWithPaging
      */
     paging?: MsaPaging;
-    /**
-     *
-     * @type {string}
-     * @memberof ActorMsaMetaInfoWithPaging
-     */
-    traceId?: string;
 }
 
 /**
@@ -63,7 +57,6 @@ export function ActorMsaMetaInfoWithPagingFromJSONTyped(json: any, ignoreDiscrim
     return {
         msaMetaInfo: MsaMetaInfoFromJSON(json["MsaMetaInfo"]),
         paging: json["paging"] == null ? undefined : MsaPagingFromJSON(json["paging"]),
-        traceId: json["trace_id"] == null ? undefined : json["trace_id"],
     };
 }
 
@@ -74,6 +67,5 @@ export function ActorMsaMetaInfoWithPagingToJSON(value?: ActorMsaMetaInfoWithPag
     return {
         MsaMetaInfo: MsaMetaInfoToJSON(value["msaMetaInfo"]),
         paging: MsaPagingToJSON(value["paging"]),
-        trace_id: value["traceId"],
     };
 }

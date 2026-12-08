@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface AgentIDsRequest {
     /**
-     * A list of agent IDs.
+     * The IDs of the agents to activate or deactivate. Required, must be non-empty.
      * @type {Array<string>}
      * @memberof AgentIDsRequest
      */

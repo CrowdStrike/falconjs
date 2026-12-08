@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface DomainClassificationRequest {
     /**
-     * List of domains to classify.
+     * The domains to classify. Required, must be non-empty.
      * @type {Array<string>}
      * @memberof DomainClassificationRequest
      */

@@ -31,25 +31,25 @@ export interface AgentQuery {
      */
     filter?: AgentsFilter;
     /**
-     * The maximum number of items to return in the response.
+     * The maximum number of items to return in one page. Default 20.
      * @type {number}
      * @memberof AgentQuery
      */
     limit?: number;
     /**
-     * Search query. Can include wildcards.
+     * A free-text search query. Can include wildcards.
      * @type {string}
      * @memberof AgentQuery
      */
     search?: string;
     /**
-     * The number of items to skip before returning results.
+     * The number of items to skip before returning results. Default 0.
      * @type {number}
      * @memberof AgentQuery
      */
     skip?: number;
     /**
-     * Sort by field or order.
+     * Sort by field and order.
      * @type {Array<AgentSort>}
      * @memberof AgentQuery
      */

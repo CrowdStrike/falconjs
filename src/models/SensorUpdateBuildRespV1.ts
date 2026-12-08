@@ -26,6 +26,12 @@ export interface SensorUpdateBuildRespV1 {
      */
     build: string;
     /**
+     * Indicates whether or not this build has been designated as a future LTV build
+     * @type {boolean}
+     * @memberof SensorUpdateBuildRespV1
+     */
+    isFutureLtv: boolean;
+    /**
      * Indicates whether or not the build configured on the policy is categorized as a LTS build (Long Term Support)
      * @type {boolean}
      * @memberof SensorUpdateBuildRespV1
@@ -66,6 +72,7 @@ export type SensorUpdateBuildRespV1StageEnum = (typeof SensorUpdateBuildRespV1St
  */
 export function instanceOfSensorUpdateBuildRespV1(value: object): value is SensorUpdateBuildRespV1 {
     if (!("build" in value) || value["build"] === undefined) return false;
+    if (!("isFutureLtv" in value) || value["isFutureLtv"] === undefined) return false;
     if (!("isLtsBuild" in value) || value["isLtsBuild"] === undefined) return false;
     if (!("platform" in value) || value["platform"] === undefined) return false;
     if (!("sensorVersion" in value) || value["sensorVersion"] === undefined) return false;
@@ -83,6 +90,7 @@ export function SensorUpdateBuildRespV1FromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         build: json["build"],
+        isFutureLtv: json["is_future_ltv"],
         isLtsBuild: json["is_lts_build"],
         platform: json["platform"],
         sensorVersion: json["sensor_version"],
@@ -96,6 +104,7 @@ export function SensorUpdateBuildRespV1ToJSON(value?: SensorUpdateBuildRespV1 | 
     }
     return {
         build: value["build"],
+        is_future_ltv: value["isFutureLtv"],
         is_lts_build: value["isLtsBuild"],
         platform: value["platform"],
         sensor_version: value["sensorVersion"],

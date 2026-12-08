@@ -13,6 +13,9 @@
  */
 
 import { mapValues } from "../runtime";
+import type { RisksNodeSignal } from "./RisksNodeSignal";
+import { RisksNodeSignalFromJSON, RisksNodeSignalFromJSONTyped, RisksNodeSignalToJSON } from "./RisksNodeSignal";
+
 /**
  *
  * @export
@@ -25,6 +28,12 @@ export interface RisksVertex {
      * @memberof RisksVertex
      */
     properties: object;
+    /**
+     *
+     * @type {Array<RisksNodeSignal>}
+     * @memberof RisksVertex
+     */
+    signals?: Array<RisksNodeSignal>;
     /**
      *
      * @type {string}
@@ -59,6 +68,7 @@ export function RisksVertexFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         properties: json["properties"],
+        signals: json["signals"] == null ? undefined : (json["signals"] as Array<any>).map(RisksNodeSignalFromJSON),
         type: json["type"],
         vertexId: json["vertex_id"],
     };
@@ -70,6 +80,7 @@ export function RisksVertexToJSON(value?: RisksVertex | null): any {
     }
     return {
         properties: value["properties"],
+        signals: value["signals"] == null ? undefined : (value["signals"] as Array<any>).map(RisksNodeSignalToJSON),
         type: value["type"],
         vertex_id: value["vertexId"],
     };

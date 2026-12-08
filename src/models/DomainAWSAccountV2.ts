@@ -81,6 +81,12 @@ export interface DomainAWSAccountV2 {
      */
     activeRegions?: Array<string>;
     /**
+     *
+     * @type {boolean}
+     * @memberof DomainAWSAccountV2
+     */
+    agentlessUseResourceAffixes?: boolean;
+    /**
      * AWS CloudTrail bucket name to store logs.
      * @type {string}
      * @memberof DomainAWSAccountV2
@@ -426,6 +432,7 @@ export function DomainAWSAccountV2FromJSONTyped(json: any, ignoreDiscriminator: 
         accountName: json["account_name"] == null ? undefined : json["account_name"],
         accountType: json["account_type"] == null ? undefined : json["account_type"],
         activeRegions: json["active_regions"] == null ? undefined : json["active_regions"],
+        agentlessUseResourceAffixes: json["agentless_use_resource_affixes"] == null ? undefined : json["agentless_use_resource_affixes"],
         awsCloudtrailBucketName: json["aws_cloudtrail_bucket_name"] == null ? undefined : json["aws_cloudtrail_bucket_name"],
         awsCloudtrailRegion: json["aws_cloudtrail_region"] == null ? undefined : json["aws_cloudtrail_region"],
         awsEventbusArn: json["aws_eventbus_arn"] == null ? undefined : json["aws_eventbus_arn"],
@@ -494,6 +501,7 @@ export function DomainAWSAccountV2ToJSON(value?: DomainAWSAccountV2 | null): any
         account_name: value["accountName"],
         account_type: value["accountType"],
         active_regions: value["activeRegions"],
+        agentless_use_resource_affixes: value["agentlessUseResourceAffixes"],
         aws_cloudtrail_bucket_name: value["awsCloudtrailBucketName"],
         aws_cloudtrail_region: value["awsCloudtrailRegion"],
         aws_eventbus_arn: value["awsEventbusArn"],

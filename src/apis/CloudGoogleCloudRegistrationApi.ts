@@ -21,6 +21,9 @@ import type {
     DtoGCPRegistrationResponseExtV1,
     DtoGCPRegistrationUpdateRequestExtV1,
     DtoGCPTerraformScriptRequestV1,
+    DtoGWSDeploymentCommandResponseV1,
+    DtoGWSInfraManagerScriptRequestV1,
+    DtoGWSTerraformScriptRequestV1,
     DtoHealthCheckTriggerResponseExtV1,
     DtoWorkspaceAvailabilityResponseExtV1,
     DtoWorkspaceResponseExtV1,
@@ -42,6 +45,12 @@ import {
     DtoGCPRegistrationUpdateRequestExtV1ToJSON,
     DtoGCPTerraformScriptRequestV1FromJSON,
     DtoGCPTerraformScriptRequestV1ToJSON,
+    DtoGWSDeploymentCommandResponseV1FromJSON,
+    DtoGWSDeploymentCommandResponseV1ToJSON,
+    DtoGWSInfraManagerScriptRequestV1FromJSON,
+    DtoGWSInfraManagerScriptRequestV1ToJSON,
+    DtoGWSTerraformScriptRequestV1FromJSON,
+    DtoGWSTerraformScriptRequestV1ToJSON,
     DtoHealthCheckTriggerResponseExtV1FromJSON,
     DtoHealthCheckTriggerResponseExtV1ToJSON,
     DtoWorkspaceAvailabilityResponseExtV1FromJSON,
@@ -85,12 +94,25 @@ export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpGetRegistrat
     ids: string;
 }
 
+export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpGetUserScriptsDownloadRequest {
+    parentType?: string;
+    ids?: Array<string>;
+}
+
 export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostInfraManagerScriptRequest {
     body: DtoGCPInfraManagerScriptRequestV1;
 }
 
 export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostTerraformScriptRequest {
     body: DtoGCPTerraformScriptRequestV1;
+}
+
+export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostWorkspaceInfraManagerScriptRequest {
+    body: DtoGWSInfraManagerScriptRequestV1;
+}
+
+export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostWorkspaceTerraformScriptRequest {
+    body: DtoGWSTerraformScriptRequestV1;
 }
 
 export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpPutRegistrationRequest {
@@ -111,7 +133,7 @@ export interface CloudGoogleCloudRegistrationApiCloudRegistrationGcpUpdateRegist
  */
 export class CloudGoogleCloudRegistrationApi extends runtime.BaseAPI {
     /**
-     * A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+     * A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
      * Report whether a Google Workspace customer ID or organization ID is already registered
      */
     async cloudRegistrationGcpCheckWorkspaceAvailabilityRaw(
@@ -153,7 +175,7 @@ export class CloudGoogleCloudRegistrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+     * A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
      * Report whether a Google Workspace customer ID or organization ID is already registered
      */
     async cloudRegistrationGcpCheckWorkspaceAvailability(
@@ -420,6 +442,51 @@ export class CloudGoogleCloudRegistrationApi extends runtime.BaseAPI {
     }
 
     /**
+     * Return a script for customer to run in their cloud environment to grant access to their GCP environment as a downloadable attachment
+     */
+    async cloudRegistrationGcpGetUserScriptsDownloadRaw(
+        requestParameters: CloudGoogleCloudRegistrationApiCloudRegistrationGcpGetUserScriptsDownloadRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<Blob>> {
+        const queryParameters: any = {};
+
+        if (requestParameters["parentType"] != null) {
+            queryParameters["parent_type"] = requestParameters["parentType"];
+        }
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-google-cloud-registration:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-google-cloud/entities/user-scripts-download/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.BlobApiResponse(response);
+    }
+
+    /**
+     * Return a script for customer to run in their cloud environment to grant access to their GCP environment as a downloadable attachment
+     */
+    async cloudRegistrationGcpGetUserScriptsDownload(parentType?: string, ids?: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
+        const response = await this.cloudRegistrationGcpGetUserScriptsDownloadRaw({ parentType: parentType, ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Only supports infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
      * Generate Google Cloud Infrastructure Manager deployment commands
      */
@@ -472,7 +539,7 @@ export class CloudGoogleCloudRegistrationApi extends runtime.BaseAPI {
     async cloudRegistrationGcpPostTerraformScriptRaw(
         requestParameters: CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostTerraformScriptRequest,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<void>> {
+    ): Promise<runtime.ApiResponse<Blob>> {
         if (requestParameters["body"] == null) {
             throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling cloudRegistrationGcpPostTerraformScript().');
         }
@@ -499,15 +566,111 @@ export class CloudGoogleCloudRegistrationApi extends runtime.BaseAPI {
             initOverrides,
         );
 
-        return new runtime.VoidApiResponse(response);
+        return new runtime.BlobApiResponse(response);
     }
 
     /**
      * Only supports terraform-native deployment method. Returns zip files containing Terraform scripts.
      * Generate Google Cloud Terraform deployment scripts (zip files)
      */
-    async cloudRegistrationGcpPostTerraformScript(body: DtoGCPTerraformScriptRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.cloudRegistrationGcpPostTerraformScriptRaw({ body: body }, initOverrides);
+    async cloudRegistrationGcpPostTerraformScript(body: DtoGCPTerraformScriptRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
+        const response = await this.cloudRegistrationGcpPostTerraformScriptRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+     * Generate Google Workspace Infrastructure Manager deployment commands
+     */
+    async cloudRegistrationGcpPostWorkspaceInfraManagerScriptRaw(
+        requestParameters: CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostWorkspaceInfraManagerScriptRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<DtoGWSDeploymentCommandResponseV1>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling cloudRegistrationGcpPostWorkspaceInfraManagerScript().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-google-cloud-registration:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-google-workspace/entities/scripts-infra-manager/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: DtoGWSInfraManagerScriptRequestV1ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => DtoGWSDeploymentCommandResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+     * Generate Google Workspace Infrastructure Manager deployment commands
+     */
+    async cloudRegistrationGcpPostWorkspaceInfraManagerScript(
+        body: DtoGWSInfraManagerScriptRequestV1,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<DtoGWSDeploymentCommandResponseV1> {
+        const response = await this.cloudRegistrationGcpPostWorkspaceInfraManagerScriptRaw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+     * Generate Google Workspace Terraform deployment scripts (zip file)
+     */
+    async cloudRegistrationGcpPostWorkspaceTerraformScriptRaw(
+        requestParameters: CloudGoogleCloudRegistrationApiCloudRegistrationGcpPostWorkspaceTerraformScriptRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<Blob>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling cloudRegistrationGcpPostWorkspaceTerraformScript().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-google-cloud-registration:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-google-workspace/entities/scripts-terraform/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: DtoGWSTerraformScriptRequestV1ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.BlobApiResponse(response);
+    }
+
+    /**
+     * Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+     * Generate Google Workspace Terraform deployment scripts (zip file)
+     */
+    async cloudRegistrationGcpPostWorkspaceTerraformScript(body: DtoGWSTerraformScriptRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
+        const response = await this.cloudRegistrationGcpPostWorkspaceTerraformScriptRaw({ body: body }, initOverrides);
+        return await response.value();
     }
 
     /**

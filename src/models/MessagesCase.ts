@@ -78,6 +78,12 @@ export interface MessagesCase {
     detections: Array<MessagesDetection>;
     /**
      *
+     * @type {string}
+     * @memberof MessagesCase
+     */
+    dueDate?: string;
+    /**
+     *
      * @type {Array<string>}
      * @memberof MessagesCase
      */
@@ -206,6 +212,7 @@ export function MessagesCaseFromJSONTyped(json: any, ignoreDiscriminator: boolea
         cid: json["cid"],
         createdTime: json["created_time"],
         detections: (json["detections"] as Array<any>).map(MessagesDetectionFromJSON),
+        dueDate: json["due_date"] == null ? undefined : json["due_date"],
         hosts: json["hosts"],
         id: json["id"],
         incidents: (json["incidents"] as Array<any>).map(MessagesIncidentFromJSON),
@@ -236,6 +243,7 @@ export function MessagesCaseToJSON(value?: MessagesCase | null): any {
         cid: value["cid"],
         created_time: value["createdTime"],
         detections: (value["detections"] as Array<any>).map(MessagesDetectionToJSON),
+        due_date: value["dueDate"],
         hosts: value["hosts"],
         id: value["id"],
         incidents: (value["incidents"] as Array<any>).map(MessagesIncidentToJSON),

@@ -15,8 +15,6 @@
 import { mapValues } from "../runtime";
 import type { Meta } from "./Meta";
 import { MetaFromJSON, MetaFromJSONTyped, MetaToJSON } from "./Meta";
-import type { SensitiveDataProfileRecord } from "./SensitiveDataProfileRecord";
-import { SensitiveDataProfileRecordFromJSON, SensitiveDataProfileRecordFromJSONTyped, SensitiveDataProfileRecordToJSON } from "./SensitiveDataProfileRecord";
 import type { APIError } from "./APIError";
 import { APIErrorFromJSON, APIErrorFromJSONTyped, APIErrorToJSON } from "./APIError";
 
@@ -40,10 +38,10 @@ export interface CreateSensitiveDataProfile201Response {
     meta: Meta;
     /**
      *
-     * @type {Array<SensitiveDataProfileRecord>}
+     * @type {Array<string>}
      * @memberof CreateSensitiveDataProfile201Response
      */
-    resources: Array<SensitiveDataProfileRecord>;
+    resources: Array<string>;
 }
 
 /**
@@ -67,7 +65,7 @@ export function CreateSensitiveDataProfile201ResponseFromJSONTyped(json: any, ig
     return {
         errors: (json["errors"] as Array<any>).map(APIErrorFromJSON),
         meta: MetaFromJSON(json["meta"]),
-        resources: (json["resources"] as Array<any>).map(SensitiveDataProfileRecordFromJSON),
+        resources: json["resources"],
     };
 }
 
@@ -78,6 +76,6 @@ export function CreateSensitiveDataProfile201ResponseToJSON(value?: CreateSensit
     return {
         errors: (value["errors"] as Array<any>).map(APIErrorToJSON),
         meta: MetaToJSON(value["meta"]),
-        resources: (value["resources"] as Array<any>).map(SensitiveDataProfileRecordToJSON),
+        resources: value["resources"],
     };
 }

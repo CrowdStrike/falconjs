@@ -20,12 +20,14 @@ import type {
     AzureAzureRegistrationResponseExtV1,
     AzureAzureRegistrationUpdateRequestExtV1,
     AzureDeleteRegistrationResponseExtV1,
+    AzureDownloadCertificateResponseV1,
     AzureHealthCheckTriggerResponseExtV1,
     AzureIssueResponseExtV1,
     AzureIssueSuppressionValuesByFieldResponse,
     AzureIssueValuesByFieldResponse,
     AzureLegacySubscriptionDeleteRequestExtV1,
     AzureLegacySubscriptionDeleteResponseExtV1,
+    AzureRefreshCertificateRequestV1,
     AzureRegistrationValidateResponseV1,
     AzureScriptVersionResponseExtV1,
     AzureSuppressionCreateRequest,
@@ -48,6 +50,8 @@ import {
     AzureAzureRegistrationUpdateRequestExtV1ToJSON,
     AzureDeleteRegistrationResponseExtV1FromJSON,
     AzureDeleteRegistrationResponseExtV1ToJSON,
+    AzureDownloadCertificateResponseV1FromJSON,
+    AzureDownloadCertificateResponseV1ToJSON,
     AzureHealthCheckTriggerResponseExtV1FromJSON,
     AzureHealthCheckTriggerResponseExtV1ToJSON,
     AzureIssueResponseExtV1FromJSON,
@@ -60,6 +64,8 @@ import {
     AzureLegacySubscriptionDeleteRequestExtV1ToJSON,
     AzureLegacySubscriptionDeleteResponseExtV1FromJSON,
     AzureLegacySubscriptionDeleteResponseExtV1ToJSON,
+    AzureRefreshCertificateRequestV1FromJSON,
+    AzureRefreshCertificateRequestV1ToJSON,
     AzureRegistrationValidateResponseV1FromJSON,
     AzureRegistrationValidateResponseV1ToJSON,
     AzureScriptVersionResponseExtV1FromJSON,
@@ -96,6 +102,10 @@ export interface CloudAzureRegistrationApiCloudRegistrationAzureDeleteRegistrati
 
 export interface CloudAzureRegistrationApiCloudRegistrationAzureDeleteSuppressionsRequest {
     body: AzureSuppressionDeleteRequest;
+}
+
+export interface CloudAzureRegistrationApiCloudRegistrationAzureDownloadCertificateRequest {
+    tenantId: Array<string>;
 }
 
 export interface CloudAzureRegistrationApiCloudRegistrationAzureDownloadScriptRequest {
@@ -144,6 +154,10 @@ export interface CloudAzureRegistrationApiCloudRegistrationAzureGetSuppressionsR
     sort?: string;
     limit?: number;
     offset?: number;
+}
+
+export interface CloudAzureRegistrationApiCloudRegistrationAzureRefreshCertificateRequest {
+    body: AzureRefreshCertificateRequestV1;
 }
 
 export interface CloudAzureRegistrationApiCloudRegistrationAzureTriggerHealthCheckRequest {
@@ -391,6 +405,51 @@ export class CloudAzureRegistrationApi extends runtime.BaseAPI {
      */
     async cloudRegistrationAzureDeleteSuppressions(body: AzureSuppressionDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.cloudRegistrationAzureDeleteSuppressionsRaw({ body: body }, initOverrides);
+    }
+
+    /**
+     * Download the public certificate for an Azure service principal.
+     */
+    async cloudRegistrationAzureDownloadCertificateRaw(
+        requestParameters: CloudAzureRegistrationApiCloudRegistrationAzureDownloadCertificateRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<AzureDownloadCertificateResponseV1>> {
+        if (requestParameters["tenantId"] == null) {
+            throw new runtime.RequiredError("tenantId", 'Required parameter "tenantId" was null or undefined when calling cloudRegistrationAzureDownloadCertificate().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["tenantId"] != null) {
+            queryParameters["tenant_id"] = requestParameters["tenantId"]!.join(runtime.COLLECTION_FORMATS["csv"]);
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-azure-registration:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-azure/entities/download-certificate/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AzureDownloadCertificateResponseV1FromJSON(jsonValue));
+    }
+
+    /**
+     * Download the public certificate for an Azure service principal.
+     */
+    async cloudRegistrationAzureDownloadCertificate(tenantId: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AzureDownloadCertificateResponseV1> {
+        const response = await this.cloudRegistrationAzureDownloadCertificateRaw({ tenantId: tenantId }, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -853,6 +912,49 @@ export class CloudAzureRegistrationApi extends runtime.BaseAPI {
     }
 
     /**
+     * Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+     */
+    async cloudRegistrationAzureRefreshCertificateRaw(
+        requestParameters: CloudAzureRegistrationApiCloudRegistrationAzureRefreshCertificateRequest,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<void>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling cloudRegistrationAzureRefreshCertificate().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cloud-azure-registration:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cloud-security-registration-azure/entities/refresh-certificate/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: AzureRefreshCertificateRequestV1ToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+     */
+    async cloudRegistrationAzureRefreshCertificate(body: AzureRefreshCertificateRequestV1, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.cloudRegistrationAzureRefreshCertificateRaw({ body: body }, initOverrides);
+    }
+
+    /**
      * Trigger health check scan for Azure registrations
      */
     async cloudRegistrationAzureTriggerHealthCheckRaw(
@@ -985,7 +1087,7 @@ export class CloudAzureRegistrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep)
+     * Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and authentication are checked.
      */
     async cloudRegistrationAzureValidateRegistrationRaw(
         requestParameters: CloudAzureRegistrationApiCloudRegistrationAzureValidateRegistrationRequest,
@@ -1026,7 +1128,7 @@ export class CloudAzureRegistrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep)
+     * Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and authentication are checked.
      */
     async cloudRegistrationAzureValidateRegistration(tenantId: string, stackName?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AzureRegistrationValidateResponseV1> {
         const response = await this.cloudRegistrationAzureValidateRegistrationRaw({ tenantId: tenantId, stackName: stackName }, initOverrides);

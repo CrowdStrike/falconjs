@@ -123,6 +123,12 @@ export interface DeviceMappedDevicePolicies {
      * @type {DeviceDevicePolicy}
      * @memberof DeviceMappedDevicePolicies
      */
+    fileIndexing?: DeviceDevicePolicy;
+    /**
+     *
+     * @type {DeviceDevicePolicy}
+     * @memberof DeviceMappedDevicePolicies
+     */
     fim?: DeviceDevicePolicy;
     /**
      *
@@ -225,6 +231,12 @@ export interface DeviceMappedDevicePolicies {
      * @type {DeviceDevicePolicy}
      * @memberof DeviceMappedDevicePolicies
      */
+    seraphicBrowser?: DeviceDevicePolicy;
+    /**
+     *
+     * @type {DeviceDevicePolicy}
+     * @memberof DeviceMappedDevicePolicies
+     */
     systemTray?: DeviceDevicePolicy;
     /**
      *
@@ -272,6 +284,7 @@ export function DeviceMappedDevicePoliciesFromJSONTyped(json: any, ignoreDiscrim
         deviceControl: json["device_control"] == null ? undefined : DeviceDevicePolicyFromJSON(json["device_control"]),
         exposureManagement: json["exposure-management"] == null ? undefined : DeviceDevicePolicyFromJSON(json["exposure-management"]),
         femBrowserExtensionControl: json["fem-browser-extension-control"] == null ? undefined : DeviceDevicePolicyFromJSON(json["fem-browser-extension-control"]),
+        fileIndexing: json["file-indexing"] == null ? undefined : DeviceDevicePolicyFromJSON(json["file-indexing"]),
         fim: json["fim"] == null ? undefined : DeviceDevicePolicyFromJSON(json["fim"]),
         firewall: json["firewall"] == null ? undefined : DeviceDevicePolicyFromJSON(json["firewall"]),
         globalConfig: json["global_config"] == null ? undefined : DeviceDevicePolicyFromJSON(json["global_config"]),
@@ -289,6 +302,7 @@ export function DeviceMappedDevicePoliciesFromJSONTyped(json: any, ignoreDiscrim
         remoteResponse: json["remote_response"] == null ? undefined : DeviceDevicePolicyFromJSON(json["remote_response"]),
         sca: json["sca"] == null ? undefined : DeviceDevicePolicyFromJSON(json["sca"]),
         sensorUpdate: json["sensor_update"] == null ? undefined : DeviceDevicePolicyFromJSON(json["sensor_update"]),
+        seraphicBrowser: json["seraphic-browser"] == null ? undefined : DeviceDevicePolicyFromJSON(json["seraphic-browser"]),
         systemTray: json["system-tray"] == null ? undefined : DeviceDevicePolicyFromJSON(json["system-tray"]),
         vulnerabilityManagement: json["vulnerability-management"] == null ? undefined : DeviceDevicePolicyFromJSON(json["vulnerability-management"]),
         ztl: json["ztl"] == null ? undefined : DeviceDevicePolicyFromJSON(json["ztl"]),
@@ -316,6 +330,7 @@ export function DeviceMappedDevicePoliciesToJSON(value?: DeviceMappedDevicePolic
         device_control: DeviceDevicePolicyToJSON(value["deviceControl"]),
         "exposure-management": DeviceDevicePolicyToJSON(value["exposureManagement"]),
         "fem-browser-extension-control": DeviceDevicePolicyToJSON(value["femBrowserExtensionControl"]),
+        "file-indexing": DeviceDevicePolicyToJSON(value["fileIndexing"]),
         fim: DeviceDevicePolicyToJSON(value["fim"]),
         firewall: DeviceDevicePolicyToJSON(value["firewall"]),
         global_config: DeviceDevicePolicyToJSON(value["globalConfig"]),
@@ -333,6 +348,7 @@ export function DeviceMappedDevicePoliciesToJSON(value?: DeviceMappedDevicePolic
         remote_response: DeviceDevicePolicyToJSON(value["remoteResponse"]),
         sca: DeviceDevicePolicyToJSON(value["sca"]),
         sensor_update: DeviceDevicePolicyToJSON(value["sensorUpdate"]),
+        "seraphic-browser": DeviceDevicePolicyToJSON(value["seraphicBrowser"]),
         "system-tray": DeviceDevicePolicyToJSON(value["systemTray"]),
         "vulnerability-management": DeviceDevicePolicyToJSON(value["vulnerabilityManagement"]),
         ztl: DeviceDevicePolicyToJSON(value["ztl"]),

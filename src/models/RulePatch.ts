@@ -32,7 +32,7 @@ export interface RulePatch {
      */
     addExtensionNames?: Array<string>;
     /**
-     * Destination Groups to be added or removed from the specified rule.
+     * Destination groups to add to or remove from the rule.
      * @type {object}
      * @memberof RulePatch
      */

@@ -33,6 +33,12 @@ export interface DomainCloudCondition {
     isVisible: boolean;
     /**
      *
+     * @type {number}
+     * @memberof DomainCloudCondition
+     */
+    issueId?: number;
+    /**
+     *
      * @type {Date}
      * @memberof DomainCloudCondition
      */
@@ -92,6 +98,7 @@ export function DomainCloudConditionFromJSONTyped(json: any, ignoreDiscriminator
     return {
         feature: json["feature"],
         isVisible: json["is_visible"],
+        issueId: json["issue_id"] == null ? undefined : json["issue_id"],
         lastTransition: new Date(json["last_transition"]),
         message: json["message"] == null ? undefined : json["message"],
         product: json["product"] == null ? undefined : json["product"],
@@ -108,6 +115,7 @@ export function DomainCloudConditionToJSON(value?: DomainCloudCondition | null):
     return {
         feature: value["feature"],
         is_visible: value["isVisible"],
+        issue_id: value["issueId"],
         last_transition: value["lastTransition"].toISOString(),
         message: value["message"],
         product: value["product"],

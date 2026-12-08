@@ -27,13 +27,13 @@ export interface PolicymanagerExternalPolicyPatch {
      * @type {string}
      * @memberof PolicymanagerExternalPolicyPatch
      */
-    description?: string;
+    description?: string | null;
     /**
      *
      * @type {Array<string>}
      * @memberof PolicymanagerExternalPolicyPatch
      */
-    hostGroups?: Array<string>;
+    hostGroups?: Array<string> | null;
     /**
      *
      * @type {string}
@@ -45,7 +45,7 @@ export interface PolicymanagerExternalPolicyPatch {
      * @type {boolean}
      * @memberof PolicymanagerExternalPolicyPatch
      */
-    isEnabled: boolean;
+    isEnabled: boolean | null;
     /**
      *
      * @type {string}

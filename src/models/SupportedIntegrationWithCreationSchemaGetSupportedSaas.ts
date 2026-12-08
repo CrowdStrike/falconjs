@@ -40,6 +40,12 @@ export interface SupportedIntegrationWithCreationSchemaGetSupportedSaas {
     id: string;
     /**
      *
+     * @type {boolean}
+     * @memberof SupportedIntegrationWithCreationSchemaGetSupportedSaas
+     */
+    isBeta: boolean;
+    /**
+     *
      * @type {string}
      * @memberof SupportedIntegrationWithCreationSchemaGetSupportedSaas
      */
@@ -52,6 +58,7 @@ export interface SupportedIntegrationWithCreationSchemaGetSupportedSaas {
 export function instanceOfSupportedIntegrationWithCreationSchemaGetSupportedSaas(value: object): value is SupportedIntegrationWithCreationSchemaGetSupportedSaas {
     if (!("creationSchema" in value) || value["creationSchema"] === undefined) return false;
     if (!("id" in value) || value["id"] === undefined) return false;
+    if (!("isBeta" in value) || value["isBeta"] === undefined) return false;
     if (!("name" in value) || value["name"] === undefined) return false;
     return true;
 }
@@ -67,6 +74,7 @@ export function SupportedIntegrationWithCreationSchemaGetSupportedSaasFromJSONTy
     return {
         creationSchema: CreationSchemaSupportedIntegrationWithCreationSchemaGetSupportedSaasFromJSON(json["creation_schema"]),
         id: json["id"],
+        isBeta: json["is_beta"],
         name: json["name"],
     };
 }
@@ -78,6 +86,7 @@ export function SupportedIntegrationWithCreationSchemaGetSupportedSaasToJSON(val
     return {
         creation_schema: CreationSchemaSupportedIntegrationWithCreationSchemaGetSupportedSaasToJSON(value["creationSchema"]),
         id: value["id"],
+        is_beta: value["isBeta"],
         name: value["name"],
     };
 }

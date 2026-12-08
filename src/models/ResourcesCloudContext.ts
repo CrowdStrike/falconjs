@@ -15,8 +15,6 @@
 import { mapValues } from "../runtime";
 import type { DataclassificationsResponse } from "./DataclassificationsResponse";
 import { DataclassificationsResponseFromJSON, DataclassificationsResponseFromJSONTyped, DataclassificationsResponseToJSON } from "./DataclassificationsResponse";
-import type { ResourcesCloudRisks } from "./ResourcesCloudRisks";
-import { ResourcesCloudRisksFromJSON, ResourcesCloudRisksFromJSONTyped, ResourcesCloudRisksToJSON } from "./ResourcesCloudRisks";
 import type { ResourcesHost } from "./ResourcesHost";
 import { ResourcesHostFromJSON, ResourcesHostFromJSONTyped, ResourcesHostToJSON } from "./ResourcesHost";
 import type { InsightsInsight } from "./InsightsInsight";
@@ -58,12 +56,6 @@ export interface ResourcesCloudContext {
      * @memberof ResourcesCloudContext
      */
     businessContext?: BusinesscontextData;
-    /**
-     *
-     * @type {ResourcesCloudRisks}
-     * @memberof ResourcesCloudContext
-     */
-    cloudRisks?: ResourcesCloudRisks;
     /**
      *
      * @type {string}
@@ -182,7 +174,6 @@ export function ResourcesCloudContextFromJSONTyped(json: any, ignoreDiscriminato
         allowsPublicAccess: json["allows_public_access"] == null ? undefined : json["allows_public_access"],
         assetGraph: json["asset_graph"] == null ? undefined : ResourcesAssetGraphFromJSON(json["asset_graph"]),
         businessContext: json["business_context"] == null ? undefined : BusinesscontextDataFromJSON(json["business_context"]),
-        cloudRisks: json["cloud_risks"] == null ? undefined : ResourcesCloudRisksFromJSON(json["cloud_risks"]),
         cspmLicense: json["cspm_license"] == null ? undefined : json["cspm_license"],
         dataClassifications: json["data_classifications"] == null ? undefined : DataclassificationsResponseFromJSON(json["data_classifications"]),
         detections: json["detections"] == null ? undefined : ResourcesDetectionsFromJSON(json["detections"]),
@@ -211,7 +202,6 @@ export function ResourcesCloudContextToJSON(value?: ResourcesCloudContext | null
         allows_public_access: value["allowsPublicAccess"],
         asset_graph: ResourcesAssetGraphToJSON(value["assetGraph"]),
         business_context: BusinesscontextDataToJSON(value["businessContext"]),
-        cloud_risks: ResourcesCloudRisksToJSON(value["cloudRisks"]),
         cspm_license: value["cspmLicense"],
         data_classifications: DataclassificationsResponseToJSON(value["dataClassifications"]),
         detections: ResourcesDetectionsToJSON(value["detections"]),

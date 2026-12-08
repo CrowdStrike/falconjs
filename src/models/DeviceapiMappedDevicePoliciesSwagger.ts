@@ -117,6 +117,12 @@ export interface DeviceapiMappedDevicePoliciesSwagger {
      * @type {DeviceapiDevicePolicySwagger}
      * @memberof DeviceapiMappedDevicePoliciesSwagger
      */
+    fileIndexing?: DeviceapiDevicePolicySwagger;
+    /**
+     *
+     * @type {DeviceapiDevicePolicySwagger}
+     * @memberof DeviceapiMappedDevicePoliciesSwagger
+     */
     fim?: DeviceapiDevicePolicySwagger;
     /**
      *
@@ -219,6 +225,12 @@ export interface DeviceapiMappedDevicePoliciesSwagger {
      * @type {DeviceapiDevicePolicySwagger}
      * @memberof DeviceapiMappedDevicePoliciesSwagger
      */
+    seraphicBrowser?: DeviceapiDevicePolicySwagger;
+    /**
+     *
+     * @type {DeviceapiDevicePolicySwagger}
+     * @memberof DeviceapiMappedDevicePoliciesSwagger
+     */
     systemTray?: DeviceapiDevicePolicySwagger;
     /**
      *
@@ -265,6 +277,7 @@ export function DeviceapiMappedDevicePoliciesSwaggerFromJSONTyped(json: any, ign
         deviceControl: json["device_control"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["device_control"]),
         exposureManagement: json["exposure-management"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["exposure-management"]),
         femBrowserExtensionControl: json["fem-browser-extension-control"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["fem-browser-extension-control"]),
+        fileIndexing: json["file-indexing"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["file-indexing"]),
         fim: json["fim"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["fim"]),
         firewall: json["firewall"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["firewall"]),
         globalConfig: json["global_config"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["global_config"]),
@@ -282,6 +295,7 @@ export function DeviceapiMappedDevicePoliciesSwaggerFromJSONTyped(json: any, ign
         remoteResponse: json["remote_response"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["remote_response"]),
         sca: json["sca"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["sca"]),
         sensorUpdate: json["sensor_update"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["sensor_update"]),
+        seraphicBrowser: json["seraphic-browser"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["seraphic-browser"]),
         systemTray: json["system-tray"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["system-tray"]),
         vulnerabilityManagement: json["vulnerability-management"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["vulnerability-management"]),
         ztl: json["ztl"] == null ? undefined : DeviceapiDevicePolicySwaggerFromJSON(json["ztl"]),
@@ -308,6 +322,7 @@ export function DeviceapiMappedDevicePoliciesSwaggerToJSON(value?: DeviceapiMapp
         device_control: DeviceapiDevicePolicySwaggerToJSON(value["deviceControl"]),
         "exposure-management": DeviceapiDevicePolicySwaggerToJSON(value["exposureManagement"]),
         "fem-browser-extension-control": DeviceapiDevicePolicySwaggerToJSON(value["femBrowserExtensionControl"]),
+        "file-indexing": DeviceapiDevicePolicySwaggerToJSON(value["fileIndexing"]),
         fim: DeviceapiDevicePolicySwaggerToJSON(value["fim"]),
         firewall: DeviceapiDevicePolicySwaggerToJSON(value["firewall"]),
         global_config: DeviceapiDevicePolicySwaggerToJSON(value["globalConfig"]),
@@ -325,6 +340,7 @@ export function DeviceapiMappedDevicePoliciesSwaggerToJSON(value?: DeviceapiMapp
         remote_response: DeviceapiDevicePolicySwaggerToJSON(value["remoteResponse"]),
         sca: DeviceapiDevicePolicySwaggerToJSON(value["sca"]),
         sensor_update: DeviceapiDevicePolicySwaggerToJSON(value["sensorUpdate"]),
+        "seraphic-browser": DeviceapiDevicePolicySwaggerToJSON(value["seraphicBrowser"]),
         "system-tray": DeviceapiDevicePolicySwaggerToJSON(value["systemTray"]),
         "vulnerability-management": DeviceapiDevicePolicySwaggerToJSON(value["vulnerabilityManagement"]),
         ztl: DeviceapiDevicePolicySwaggerToJSON(value["ztl"]),

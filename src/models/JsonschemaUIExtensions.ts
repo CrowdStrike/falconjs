@@ -105,6 +105,12 @@ export interface JsonschemaUIExtensions {
      */
     itemLabel?: string;
     /**
+     * field to be used as label for each entry of a group-array input, e.g. name, id, description
+     * @type {string}
+     * @memberof JsonschemaUIExtensions
+     */
+    itemLabelField?: string;
+    /**
      * specify the position of the label relative to its associated element
      * @type {string}
      * @memberof JsonschemaUIExtensions
@@ -206,6 +212,7 @@ export function JsonschemaUIExtensionsFromJSONTyped(json: any, ignoreDiscriminat
         hide: json["hide"] == null ? undefined : json["hide"],
         inputType: json["inputType"] == null ? undefined : json["inputType"],
         itemLabel: json["itemLabel"] == null ? undefined : json["itemLabel"],
+        itemLabelField: json["itemLabelField"] == null ? undefined : json["itemLabelField"],
         labelPosition: json["labelPosition"] == null ? undefined : json["labelPosition"],
         meta: json["meta"] == null ? undefined : JsonschemaMetaFromJSON(json["meta"]),
         navigateOnSuccess: json["navigateOnSuccess"] == null ? undefined : json["navigateOnSuccess"],
@@ -238,6 +245,7 @@ export function JsonschemaUIExtensionsToJSON(value?: JsonschemaUIExtensions | nu
         hide: value["hide"],
         inputType: value["inputType"],
         itemLabel: value["itemLabel"],
+        itemLabelField: value["itemLabelField"],
         labelPosition: value["labelPosition"],
         meta: JsonschemaMetaToJSON(value["meta"]),
         navigateOnSuccess: value["navigateOnSuccess"],

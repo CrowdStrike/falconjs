@@ -15,6 +15,8 @@
 import { mapValues } from "../runtime";
 import type { ApiAttribution } from "./ApiAttribution";
 import { ApiAttributionFromJSON, ApiAttributionFromJSONTyped, ApiAttributionToJSON } from "./ApiAttribution";
+import type { ApiUser } from "./ApiUser";
+import { ApiUserFromJSON, ApiUserFromJSONTyped, ApiUserToJSON } from "./ApiUser";
 import type { ApiIdentifiableAgentVersionDefinition } from "./ApiIdentifiableAgentVersionDefinition";
 import {
     ApiIdentifiableAgentVersionDefinitionFromJSON,
@@ -46,6 +48,18 @@ export interface ApiAgent {
      * @memberof ApiAgent
      */
     cid: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof ApiAgent
+     */
+    createdAt: Date;
+    /**
+     *
+     * @type {ApiUser}
+     * @memberof ApiAgent
+     */
+    createdBy: ApiUser;
     /**
      *
      * @type {string}
@@ -94,6 +108,18 @@ export interface ApiAgent {
      * @memberof ApiAgent
      */
     templateId?: string;
+    /**
+     *
+     * @type {Date}
+     * @memberof ApiAgent
+     */
+    updatedAt: Date;
+    /**
+     *
+     * @type {ApiUser}
+     * @memberof ApiAgent
+     */
+    updatedBy: ApiUser;
 }
 
 /**
@@ -102,11 +128,15 @@ export interface ApiAgent {
 export function instanceOfApiAgent(value: object): value is ApiAgent {
     if (!("activeVersion" in value) || value["activeVersion"] === undefined) return false;
     if (!("cid" in value) || value["cid"] === undefined) return false;
+    if (!("createdAt" in value) || value["createdAt"] === undefined) return false;
+    if (!("createdBy" in value) || value["createdBy"] === undefined) return false;
     if (!("id" in value) || value["id"] === undefined) return false;
     if (!("isDeleted" in value) || value["isDeleted"] === undefined) return false;
     if (!("isInSync" in value) || value["isInSync"] === undefined) return false;
     if (!("publishedVersionIds" in value) || value["publishedVersionIds"] === undefined) return false;
     if (!("tags" in value) || value["tags"] === undefined) return false;
+    if (!("updatedAt" in value) || value["updatedAt"] === undefined) return false;
+    if (!("updatedBy" in value) || value["updatedBy"] === undefined) return false;
     return true;
 }
 
@@ -122,6 +152,8 @@ export function ApiAgentFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         activeVersion: ApiIdentifiableAgentVersionDefinitionFromJSON(json["active_version"]),
         attribution: json["attribution"] == null ? undefined : ApiAttributionFromJSON(json["attribution"]),
         cid: json["cid"],
+        createdAt: new Date(json["created_at"]),
+        createdBy: ApiUserFromJSON(json["created_by"]),
         duplicateFromAgentId: json["duplicate_from_agent_id"] == null ? undefined : json["duplicate_from_agent_id"],
         id: json["id"],
         isDeleted: json["is_deleted"],
@@ -130,6 +162,8 @@ export function ApiAgentFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         publishedVersionIds: json["published_version_ids"],
         tags: json["tags"],
         templateId: json["template_id"] == null ? undefined : json["template_id"],
+        updatedAt: new Date(json["updated_at"]),
+        updatedBy: ApiUserFromJSON(json["updated_by"]),
     };
 }
 
@@ -141,6 +175,8 @@ export function ApiAgentToJSON(value?: ApiAgent | null): any {
         active_version: ApiIdentifiableAgentVersionDefinitionToJSON(value["activeVersion"]),
         attribution: ApiAttributionToJSON(value["attribution"]),
         cid: value["cid"],
+        created_at: value["createdAt"].toISOString(),
+        created_by: ApiUserToJSON(value["createdBy"]),
         duplicate_from_agent_id: value["duplicateFromAgentId"],
         id: value["id"],
         is_deleted: value["isDeleted"],
@@ -149,5 +185,7 @@ export function ApiAgentToJSON(value?: ApiAgent | null): any {
         published_version_ids: value["publishedVersionIds"],
         tags: value["tags"],
         template_id: value["templateId"],
+        updated_at: value["updatedAt"].toISOString(),
+        updated_by: ApiUserToJSON(value["updatedBy"]),
     };
 }

@@ -20,7 +20,13 @@ import { mapValues } from "../runtime";
  */
 export interface NvaapiTargetIP {
     /**
-     * Formatted as either CIDR or specific IP or IP range
+     * Fully qualified domain names to scan. Resolved by a scanner in the selected zone, so internal DNS names are supported. Optional if ip_specs is provided; at least one of the two is required.
+     * @type {Array<string>}
+     * @memberof NvaapiTargetIP
+     */
+    fqdns?: Array<string>;
+    /**
+     * Formatted as either CIDR or specific IP or IP range. Optional if fqdns is provided; at least one of the two is required.
      * @type {Array<string>}
      * @memberof NvaapiTargetIP
      */
@@ -50,6 +56,7 @@ export function NvaapiTargetIPFromJSONTyped(json: any, ignoreDiscriminator: bool
         return json;
     }
     return {
+        fqdns: json["fqdns"] == null ? undefined : json["fqdns"],
         ipSpecs: json["ip_specs"] == null ? undefined : json["ip_specs"],
         zoneId: json["zone_id"],
     };
@@ -60,6 +67,7 @@ export function NvaapiTargetIPToJSON(value?: NvaapiTargetIP | null): any {
         return value;
     }
     return {
+        fqdns: value["fqdns"],
         ip_specs: value["ipSpecs"],
         zone_id: value["zoneId"],
     };

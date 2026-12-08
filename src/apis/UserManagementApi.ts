@@ -2098,8 +2098,8 @@ export class UserManagementApi extends runtime.BaseAPI {
  * @export
  */
 export const AggregateUsersV2UserTypeEnum = {
-    External: "external",
     Internal: "internal",
+    External: "external",
 } as const;
 export type AggregateUsersV2UserTypeEnum = (typeof AggregateUsersV2UserTypeEnum)[keyof typeof AggregateUsersV2UserTypeEnum];
 /**

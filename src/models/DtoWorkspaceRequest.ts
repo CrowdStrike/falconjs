@@ -13,6 +13,9 @@
  */
 
 import { mapValues } from "../runtime";
+import type { DtoWorkspaceSettingsRequest } from "./DtoWorkspaceSettingsRequest";
+import { DtoWorkspaceSettingsRequestFromJSON, DtoWorkspaceSettingsRequestFromJSONTyped, DtoWorkspaceSettingsRequestToJSON } from "./DtoWorkspaceSettingsRequest";
+
 /**
  *
  * @export
@@ -43,6 +46,12 @@ export interface DtoWorkspaceRequest {
      * @memberof DtoWorkspaceRequest
      */
     organizationId?: string;
+    /**
+     *
+     * @type {DtoWorkspaceSettingsRequest}
+     * @memberof DtoWorkspaceRequest
+     */
+    settings?: DtoWorkspaceSettingsRequest;
 }
 
 /**
@@ -65,6 +74,7 @@ export function DtoWorkspaceRequestFromJSONTyped(json: any, ignoreDiscriminator:
         enabled: json["enabled"] == null ? undefined : json["enabled"],
         infraManagerRegion: json["infra_manager_region"] == null ? undefined : json["infra_manager_region"],
         organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
+        settings: json["settings"] == null ? undefined : DtoWorkspaceSettingsRequestFromJSON(json["settings"]),
     };
 }
 
@@ -77,5 +87,6 @@ export function DtoWorkspaceRequestToJSON(value?: DtoWorkspaceRequest | null): a
         enabled: value["enabled"],
         infra_manager_region: value["infraManagerRegion"],
         organization_id: value["organizationId"],
+        settings: DtoWorkspaceSettingsRequestToJSON(value["settings"]),
     };
 }

@@ -56,13 +56,13 @@ export interface PatchdeployerapiRebootOptions {
      */
     userNotification: boolean;
     /**
-     * Message for user notification
+     * Message for user notification (max 200 characters)
      * @type {string}
      * @memberof PatchdeployerapiRebootOptions
      */
     userNotificationMessage?: string;
     /**
-     * Title for user notification
+     * Title for user notification (max 40 characters)
      * @type {string}
      * @memberof PatchdeployerapiRebootOptions
      */

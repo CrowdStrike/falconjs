@@ -21,6 +21,18 @@ import { mapValues } from "../runtime";
 export interface SdkAnalysisResultsUserRecordVM {
     /**
      *
+     * @type {string}
+     * @memberof SdkAnalysisResultsUserRecordVM
+     */
+    assetId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsUserRecordVM
+     */
+    csrn?: string;
+    /**
+     *
      * @type {Array<string>}
      * @memberof SdkAnalysisResultsUserRecordVM
      */
@@ -31,6 +43,12 @@ export interface SdkAnalysisResultsUserRecordVM {
      * @memberof SdkAnalysisResultsUserRecordVM
      */
     idpUserId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SdkAnalysisResultsUserRecordVM
+     */
+    qualifiedCsrn?: string;
     /**
      *
      * @type {string}
@@ -93,8 +111,11 @@ export function SdkAnalysisResultsUserRecordVMFromJSONTyped(json: any, ignoreDis
         return json;
     }
     return {
+        assetId: json["asset_id"] == null ? undefined : json["asset_id"],
+        csrn: json["csrn"] == null ? undefined : json["csrn"],
         emailAddresses: json["email_addresses"],
         idpUserId: json["idp_user_id"],
+        qualifiedCsrn: json["qualified_csrn"] == null ? undefined : json["qualified_csrn"],
         sid: json["sid"],
         userFullName: json["user_full_name"],
         userId: json["user_id"],
@@ -109,8 +130,11 @@ export function SdkAnalysisResultsUserRecordVMToJSON(value?: SdkAnalysisResultsU
         return value;
     }
     return {
+        asset_id: value["assetId"],
+        csrn: value["csrn"],
         email_addresses: value["emailAddresses"],
         idp_user_id: value["idpUserId"],
+        qualified_csrn: value["qualifiedCsrn"],
         sid: value["sid"],
         user_full_name: value["userFullName"],
         user_id: value["userId"],

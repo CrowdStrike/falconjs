@@ -45,11 +45,23 @@ export interface RestapiDomain {
      */
     domain?: string;
     /**
+     * How the domain is used, one or more of the CKB DomainProperties values (e.g. `AdversaryControlled`, `DGA`, `Sinkholed`, `DynamicDNS`, `CDN`, `Legitimate`, `LegitimateCompromised`, `StrategicWebCompromise`, `URLShortener`, `FreeDomainProvider`, `HostingProvider`)
+     * @type {Array<string>}
+     * @memberof RestapiDomain
+     */
+    domainProperties?: Array<string>;
+    /**
      * Date the domain record was last updated by the source
      * @type {string}
      * @memberof RestapiDomain
      */
     domainUpdatedDate?: string;
+    /**
+     * Dynamic DNS provider that owns the domain
+     * @type {string}
+     * @memberof RestapiDomain
+     */
+    dynamicDNSProvider?: string;
     /**
      * Email addresses associated with the domain, by contact role
      * @type {Array<RestapiEmailAddress>}
@@ -135,11 +147,11 @@ export interface RestapiDomain {
      */
     registrarStatus?: Array<string>;
     /**
-     * Categorical domain risk: NO_THREAT_LIKELY, LOW, MEDIUM, HIGH or CONFIRMED_THREAT
+     * Entity operating the sinkhole for a sinkholed domain
      * @type {string}
      * @memberof RestapiDomain
      */
-    riskScore?: string;
+    sinkholeOwner?: string;
     /**
      * Top-level domain
      * @type {string}
@@ -172,7 +184,9 @@ export function RestapiDomainFromJSONTyped(json: any, ignoreDiscriminator: boole
     return {
         creationDate: json["CreationDate"] == null ? undefined : json["CreationDate"],
         domain: json["Domain"] == null ? undefined : json["Domain"],
+        domainProperties: json["DomainProperties"] == null ? undefined : json["DomainProperties"],
         domainUpdatedDate: json["DomainUpdatedDate"] == null ? undefined : json["DomainUpdatedDate"],
+        dynamicDNSProvider: json["DynamicDNSProvider"] == null ? undefined : json["DynamicDNSProvider"],
         emailAddresses: json["EmailAddresses"] == null ? undefined : (json["EmailAddresses"] as Array<any>).map(RestapiEmailAddressFromJSON),
         expirationDate: json["ExpirationDate"] == null ? undefined : json["ExpirationDate"],
         hTTPStatus: json["HTTPStatus"] == null ? undefined : json["HTTPStatus"],
@@ -187,7 +201,7 @@ export function RestapiDomainFromJSONTyped(json: any, ignoreDiscriminator: boole
         redirectTarget: json["RedirectTarget"] == null ? undefined : json["RedirectTarget"],
         registrar: json["Registrar"] == null ? undefined : json["Registrar"],
         registrarStatus: json["RegistrarStatus"] == null ? undefined : json["RegistrarStatus"],
-        riskScore: json["RiskScore"] == null ? undefined : json["RiskScore"],
+        sinkholeOwner: json["SinkholeOwner"] == null ? undefined : json["SinkholeOwner"],
         tLD: json["TLD"] == null ? undefined : json["TLD"],
         whoIS: json["WhoIS"] == null ? undefined : RestapiWhoISFromJSON(json["WhoIS"]),
     };
@@ -200,7 +214,9 @@ export function RestapiDomainToJSON(value?: RestapiDomain | null): any {
     return {
         CreationDate: value["creationDate"],
         Domain: value["domain"],
+        DomainProperties: value["domainProperties"],
         DomainUpdatedDate: value["domainUpdatedDate"],
+        DynamicDNSProvider: value["dynamicDNSProvider"],
         EmailAddresses: value["emailAddresses"] == null ? undefined : (value["emailAddresses"] as Array<any>).map(RestapiEmailAddressToJSON),
         ExpirationDate: value["expirationDate"],
         HTTPStatus: value["hTTPStatus"],
@@ -215,7 +231,7 @@ export function RestapiDomainToJSON(value?: RestapiDomain | null): any {
         RedirectTarget: value["redirectTarget"],
         Registrar: value["registrar"],
         RegistrarStatus: value["registrarStatus"],
-        RiskScore: value["riskScore"],
+        SinkholeOwner: value["sinkholeOwner"],
         TLD: value["tLD"],
         WhoIS: RestapiWhoISToJSON(value["whoIS"]),
     };

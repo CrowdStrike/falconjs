@@ -17,7 +17,9 @@ import type {
     MsaReplyMetaOnly,
     MsaspecIdsRequest,
     MsaspecResponseFields,
+    TypesCreateScansRequest,
     TypesCreateSchedulesRequest,
+    TypesScansResponse,
     TypesSchedulesResponse,
     TypesServiceTypesResponse,
     TypesUpdateSchedulesRequest,
@@ -29,8 +31,12 @@ import {
     MsaspecIdsRequestToJSON,
     MsaspecResponseFieldsFromJSON,
     MsaspecResponseFieldsToJSON,
+    TypesCreateScansRequestFromJSON,
+    TypesCreateScansRequestToJSON,
     TypesCreateSchedulesRequestFromJSON,
     TypesCreateSchedulesRequestToJSON,
+    TypesScansResponseFromJSON,
+    TypesScansResponseToJSON,
     TypesSchedulesResponseFromJSON,
     TypesSchedulesResponseToJSON,
     TypesServiceTypesResponseFromJSON,
@@ -38,6 +44,11 @@ import {
     TypesUpdateSchedulesRequestFromJSON,
     TypesUpdateSchedulesRequestToJSON,
 } from "../models/index";
+
+export interface ScanningOrchestratorApiCreateScansMixin0Request {
+    authorization: string;
+    body: TypesCreateScansRequest;
+}
 
 export interface ScanningOrchestratorApiCreateSchedulesRequest {
     authorization: string;
@@ -89,6 +100,60 @@ export interface ScanningOrchestratorApiUpdateSchedulesRequest {
  *
  */
 export class ScanningOrchestratorApi extends runtime.BaseAPI {
+    /**
+     * Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+     * Create on-demand scans
+     */
+    async createScansMixin0Raw(
+        requestParameters: ScanningOrchestratorApiCreateScansMixin0Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<TypesScansResponse>> {
+        if (requestParameters["authorization"] == null) {
+            throw new runtime.RequiredError("authorization", 'Required parameter "authorization" was null or undefined when calling createScansMixin0().');
+        }
+
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling createScansMixin0().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (requestParameters["authorization"] != null) {
+            headerParameters["Authorization"] = String(requestParameters["authorization"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["agentless-scanning-configuration:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/agentless-scanning/entities/scans/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: TypesCreateScansRequestToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TypesScansResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+     * Create on-demand scans
+     */
+    async createScansMixin0(authorization: string, body: TypesCreateScansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypesScansResponse> {
+        const response = await this.createScansMixin0Raw({ authorization: authorization, body: body }, initOverrides);
+        return await response.value();
+    }
+
     /**
      * Create one or more scanning schedules
      * Create scanning schedules

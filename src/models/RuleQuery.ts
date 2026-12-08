@@ -20,43 +20,43 @@ import { mapValues } from "../runtime";
  */
 export interface RuleQuery {
     /**
-     * Advanced filter rules by field.
+     * Advanced filter terms for the search.
      * @type {object}
      * @memberof RuleQuery
      */
     advancedFilter?: object;
     /**
-     * Exclude specific rule IDs.
+     * Rule IDs to leave out of the results.
      * @type {Array<number>}
      * @memberof RuleQuery
      */
     exclude?: Array<number>;
     /**
-     * Filter rules by field.
+     * Filter terms for the search, within the category given in the query string.
      * @type {object}
      * @memberof RuleQuery
      */
     filter?: object;
     /**
-     * The maximum number of items to return in the response.
+     * The maximum number of items to return in one page. Default 20.
      * @type {number}
      * @memberof RuleQuery
      */
     limit?: number;
     /**
-     * Filter by specific rule IDs.
+     * Restrict the search to these rule IDs. Rule IDs are integers.
      * @type {Array<number>}
      * @memberof RuleQuery
      */
     ruleIds?: Array<number>;
     /**
-     * Search query. Can include wildcards.
+     * A free-text search query. Can include wildcards.
      * @type {string}
      * @memberof RuleQuery
      */
     search?: string;
     /**
-     * The number of items to skip before returning results.
+     * The number of items to skip before returning results. Default 0.
      * @type {number}
      * @memberof RuleQuery
      */

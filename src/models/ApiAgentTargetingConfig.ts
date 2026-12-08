@@ -30,12 +30,6 @@ export interface ApiAgentTargetingConfig {
      * @type {boolean}
      * @memberof ApiAgentTargetingConfig
      */
-    apigw: boolean;
-    /**
-     *
-     * @type {boolean}
-     * @memberof ApiAgentTargetingConfig
-     */
     charlotteAi: boolean;
     /**
      *
@@ -50,7 +44,6 @@ export interface ApiAgentTargetingConfig {
  */
 export function instanceOfApiAgentTargetingConfig(value: object): value is ApiAgentTargetingConfig {
     if (!("agentToAgent" in value) || value["agentToAgent"] === undefined) return false;
-    if (!("apigw" in value) || value["apigw"] === undefined) return false;
     if (!("charlotteAi" in value) || value["charlotteAi"] === undefined) return false;
     if (!("fusionWorkflows" in value) || value["fusionWorkflows"] === undefined) return false;
     return true;
@@ -66,7 +59,6 @@ export function ApiAgentTargetingConfigFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         agentToAgent: json["agent_to_agent"],
-        apigw: json["apigw"],
         charlotteAi: json["charlotte_ai"],
         fusionWorkflows: json["fusion_workflows"],
     };
@@ -78,7 +70,6 @@ export function ApiAgentTargetingConfigToJSON(value?: ApiAgentTargetingConfig | 
     }
     return {
         agent_to_agent: value["agentToAgent"],
-        apigw: value["apigw"],
         charlotte_ai: value["charlotteAi"],
         fusion_workflows: value["fusionWorkflows"],
     };

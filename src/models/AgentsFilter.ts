@@ -23,7 +23,7 @@ import { TimeFilterFromJSON, TimeFilterFromJSONTyped, TimeFilterToJSON } from ".
  */
 export interface AgentsFilter {
     /**
-     * Filter agents by application name and version.
+     * Filter agents by application name and version together.
      * @type {Array<string>}
      * @memberof AgentsFilter
      */
@@ -41,7 +41,7 @@ export interface AgentsFilter {
      */
     applicationVersion?: Array<string>;
     /**
-     * Filter agents by browser.
+     * Filter agents by browser name.
      * @type {Array<string>}
      * @memberof AgentsFilter
      */
@@ -119,11 +119,11 @@ export interface AgentsFilter {
      */
     protectionType?: Array<AgentsFilterProtectionTypeEnum>;
     /**
-     * Filter agents by status.
+     * Filter agents by status. Case-insensitive; an unknown value is rejected with 400.
      * @type {Array<string>}
      * @memberof AgentsFilter
      */
-    status?: Array<string>;
+    status?: Array<AgentsFilterStatusEnum>;
     /**
      * Filter agents by username.
      * @type {Array<string>}
@@ -140,6 +140,16 @@ export const AgentsFilterProtectionTypeEnum = {
     Extension: "Extension",
 } as const;
 export type AgentsFilterProtectionTypeEnum = (typeof AgentsFilterProtectionTypeEnum)[keyof typeof AgentsFilterProtectionTypeEnum];
+
+/**
+ * @export
+ */
+export const AgentsFilterStatusEnum = {
+    Active: "active",
+    Inactive: "inactive",
+    Disabled: "disabled",
+} as const;
+export type AgentsFilterStatusEnum = (typeof AgentsFilterStatusEnum)[keyof typeof AgentsFilterStatusEnum];
 
 /**
  * Check if a given object implements the AgentsFilter interface.

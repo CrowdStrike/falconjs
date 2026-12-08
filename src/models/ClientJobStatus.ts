@@ -75,6 +75,12 @@ export interface ClientJobStatus {
     eventCount?: number;
     /**
      *
+     * @type {{ [key: string]: string; }}
+     * @memberof ClientJobStatus
+     */
+    extraLogFields?: { [key: string]: string };
+    /**
+     *
      * @type {string}
      * @memberof ClientJobStatus
      */
@@ -97,6 +103,12 @@ export interface ClientJobStatus {
      * @memberof ClientJobStatus
      */
     jobUrl?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ClientJobStatus
+     */
+    logscaleJobId?: string;
     /**
      *
      * @type {string}
@@ -127,6 +139,12 @@ export interface ClientJobStatus {
      * @memberof ClientJobStatus
      */
     status?: string;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof ClientJobStatus
+     */
+    warnings: Array<string>;
 }
 
 /**
@@ -134,6 +152,7 @@ export interface ClientJobStatus {
  */
 export function instanceOfClientJobStatus(value: object): value is ClientJobStatus {
     if (!("jobId" in value) || value["jobId"] === undefined) return false;
+    if (!("warnings" in value) || value["warnings"] === undefined) return false;
     return true;
 }
 
@@ -155,15 +174,18 @@ export function ClientJobStatusFromJSONTyped(json: any, ignoreDiscriminator: boo
         errorRetryable: json["error_retryable"] == null ? undefined : json["error_retryable"],
         errorType: json["error_type"] == null ? undefined : json["error_type"],
         eventCount: json["event_count"] == null ? undefined : json["event_count"],
+        extraLogFields: json["extra_log_fields"] == null ? undefined : json["extra_log_fields"],
         fileLink: json["file_link"] == null ? undefined : json["file_link"],
         filteredEventCount: json["filtered_event_count"] == null ? undefined : json["filtered_event_count"],
         jobId: json["job_id"],
         jobUrl: json["job_url"] == null ? undefined : json["job_url"],
+        logscaleJobId: json["logscale_job_id"] == null ? undefined : json["logscale_job_id"],
         message: json["message"] == null ? undefined : json["message"],
         percentComplete: json["percent_complete"] == null ? undefined : json["percent_complete"],
         resultCount: json["result_count"] == null ? undefined : json["result_count"],
         runDuration: json["run_duration"] == null ? undefined : json["run_duration"],
         status: json["status"] == null ? undefined : json["status"],
+        warnings: json["warnings"],
     };
 }
 
@@ -181,14 +203,17 @@ export function ClientJobStatusToJSON(value?: ClientJobStatus | null): any {
         error_retryable: value["errorRetryable"],
         error_type: value["errorType"],
         event_count: value["eventCount"],
+        extra_log_fields: value["extraLogFields"],
         file_link: value["fileLink"],
         filtered_event_count: value["filteredEventCount"],
         job_id: value["jobId"],
         job_url: value["jobUrl"],
+        logscale_job_id: value["logscaleJobId"],
         message: value["message"],
         percent_complete: value["percentComplete"],
         result_count: value["resultCount"],
         run_duration: value["runDuration"],
         status: value["status"],
+        warnings: value["warnings"],
     };
 }

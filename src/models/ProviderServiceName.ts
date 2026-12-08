@@ -23,8 +23,11 @@ export const ProviderServiceName = {
     ServiceNameAwsRedshift: "Redshift",
     ServiceNameAwsEC2: "EC2",
     ServiceNameAzureBlobStorage: "Blob Storage",
+    ServiceNameAzureTableStorage: "Azure Table Storage",
+    ServiceNameAzureFileShare: "Azure Files",
     ServiceNameAzureVM: "Azure Virtual Machine",
     ServiceNameGcpCloudStorageBucket: "GCS Bucket",
+    ServiceNameGcpVM: "GCP Compute Instance",
 } as const;
 export type ProviderServiceName = (typeof ProviderServiceName)[keyof typeof ProviderServiceName];
 

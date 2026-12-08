@@ -43,7 +43,6 @@ import type {
     MsahandlerQueryExecutionsResponse,
     MsahandlerQueryMcpServerNamesResponse,
     MsahandlerQueryModelNamesResponse,
-    MsahandlerQueryPromptsResponse,
     MsahandlerQuerySkillUsageResponse,
     MsahandlerQuerySkillsResponse,
     MsahandlerQueryToolUsageResponse,
@@ -109,8 +108,6 @@ import {
     MsahandlerQueryMcpServerNamesResponseToJSON,
     MsahandlerQueryModelNamesResponseFromJSON,
     MsahandlerQueryModelNamesResponseToJSON,
-    MsahandlerQueryPromptsResponseFromJSON,
-    MsahandlerQueryPromptsResponseToJSON,
     MsahandlerQuerySkillUsageResponseFromJSON,
     MsahandlerQuerySkillUsageResponseToJSON,
     MsahandlerQuerySkillsResponseFromJSON,
@@ -288,14 +285,6 @@ export interface AidrEventsApiQueryModelNamesV1Request {
     limit?: number;
     offset?: number;
     timeRange?: string;
-}
-
-export interface AidrEventsApiQueryPromptsV1Request {
-    limit?: number;
-    offset?: number;
-    timeRange?: string;
-    sessionId?: string;
-    aid?: string;
 }
 
 export interface AidrEventsApiQuerySkillUsageV1Request {
@@ -1837,70 +1826,6 @@ export class AidrEventsApi extends runtime.BaseAPI {
      */
     async queryModelNamesV1(limit?: number, offset?: number, timeRange?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MsahandlerQueryModelNamesResponse> {
         const response = await this.queryModelNamesV1Raw({ limit: limit, offset: offset, timeRange: timeRange }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * List AI prompt records
-     */
-    async queryPromptsV1Raw(
-        requestParameters: AidrEventsApiQueryPromptsV1Request,
-        initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<runtime.ApiResponse<MsahandlerQueryPromptsResponse>> {
-        const queryParameters: any = {};
-
-        if (requestParameters["limit"] != null) {
-            queryParameters["limit"] = requestParameters["limit"];
-        }
-
-        if (requestParameters["offset"] != null) {
-            queryParameters["offset"] = requestParameters["offset"];
-        }
-
-        if (requestParameters["timeRange"] != null) {
-            queryParameters["time_range"] = requestParameters["timeRange"];
-        }
-
-        if (requestParameters["sessionId"] != null) {
-            queryParameters["session_id"] = requestParameters["sessionId"];
-        }
-
-        if (requestParameters["aid"] != null) {
-            queryParameters["aid"] = requestParameters["aid"];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["aidr-events:read"]);
-        }
-
-        const response = await this.request(
-            {
-                path: `/aidr/queries/prompts/v1`,
-                method: "GET",
-                headers: headerParameters,
-                query: queryParameters,
-            },
-            initOverrides,
-        );
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MsahandlerQueryPromptsResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * List AI prompt records
-     */
-    async queryPromptsV1(
-        limit?: number,
-        offset?: number,
-        timeRange?: string,
-        sessionId?: string,
-        aid?: string,
-        initOverrides?: RequestInit | runtime.InitOverrideFunction,
-    ): Promise<MsahandlerQueryPromptsResponse> {
-        const response = await this.queryPromptsV1Raw({ limit: limit, offset: offset, timeRange: timeRange, sessionId: sessionId, aid: aid }, initOverrides);
         return await response.value();
     }
 

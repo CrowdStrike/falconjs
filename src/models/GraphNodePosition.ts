@@ -26,6 +26,18 @@ export interface GraphNodePosition {
      */
     anchor: string;
     /**
+     * The display height of the node as rendered in the UI.
+     * @type {number}
+     * @memberof GraphNodePosition
+     */
+    height?: number;
+    /**
+     * The display width of the node as rendered in the UI.
+     * @type {number}
+     * @memberof GraphNodePosition
+     */
+    width?: number;
+    /**
      *
      * @type {number}
      * @memberof GraphNodePosition
@@ -59,6 +71,8 @@ export function GraphNodePositionFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         anchor: json["anchor"],
+        height: json["height"] == null ? undefined : json["height"],
+        width: json["width"] == null ? undefined : json["width"],
         x: json["x"],
         y: json["y"],
     };
@@ -70,6 +84,8 @@ export function GraphNodePositionToJSON(value?: GraphNodePosition | null): any {
     }
     return {
         anchor: value["anchor"],
+        height: value["height"],
+        width: value["width"],
         x: value["x"],
         y: value["y"],
     };

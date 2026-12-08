@@ -13,12 +13,21 @@
  */
 
 import { mapValues } from "../runtime";
+import type { DtoConnectedThroughRegistration } from "./DtoConnectedThroughRegistration";
+import { DtoConnectedThroughRegistrationFromJSON, DtoConnectedThroughRegistrationFromJSONTyped, DtoConnectedThroughRegistrationToJSON } from "./DtoConnectedThroughRegistration";
+
 /**
  *
  * @export
  * @interface DtoWorkspaceAvailability
  */
 export interface DtoWorkspaceAvailability {
+    /**
+     *
+     * @type {DtoConnectedThroughRegistration}
+     * @memberof DtoWorkspaceAvailability
+     */
+    connectedThroughRegistration?: DtoConnectedThroughRegistration;
     /**
      *
      * @type {string}
@@ -68,6 +77,7 @@ export function DtoWorkspaceAvailabilityFromJSONTyped(json: any, ignoreDiscrimin
         return json;
     }
     return {
+        connectedThroughRegistration: json["connected_through_registration"] == null ? undefined : DtoConnectedThroughRegistrationFromJSON(json["connected_through_registration"]),
         customerId: json["customer_id"] == null ? undefined : json["customer_id"],
         organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
         registered: json["registered"],
@@ -81,6 +91,7 @@ export function DtoWorkspaceAvailabilityToJSON(value?: DtoWorkspaceAvailability 
         return value;
     }
     return {
+        connected_through_registration: DtoConnectedThroughRegistrationToJSON(value["connectedThroughRegistration"]),
         customer_id: value["customerId"],
         organization_id: value["organizationId"],
         registered: value["registered"],

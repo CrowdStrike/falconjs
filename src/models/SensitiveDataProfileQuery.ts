@@ -20,37 +20,37 @@ import { mapValues } from "../runtime";
  */
 export interface SensitiveDataProfileQuery {
     /**
-     * Advanced filter sensitive data profiles by field.
+     * Advanced filter terms for the search.
      * @type {object}
      * @memberof SensitiveDataProfileQuery
      */
     advancedFilter?: object;
     /**
-     * A list of profile IDs to exclude.
+     * Profile IDs to exclude.
      * @type {Array<string>}
      * @memberof SensitiveDataProfileQuery
      */
     exclude?: Array<string>;
     /**
-     * Filter sensitive data profiles by field.
+     * Filter terms for the search.
      * @type {object}
      * @memberof SensitiveDataProfileQuery
      */
     filter?: object;
     /**
-     * The maximum number of items to return in the response.
+     * The maximum number of items to return in one page. Default 20.
      * @type {number}
      * @memberof SensitiveDataProfileQuery
      */
     limit?: number;
     /**
-     * Search query. Can include wildcards.
+     * A free-text search query. Can include wildcards.
      * @type {string}
      * @memberof SensitiveDataProfileQuery
      */
     search?: string;
     /**
-     * The number of items to skip before returning results.
+     * The number of items to skip before returning results. Default 0.
      * @type {number}
      * @memberof SensitiveDataProfileQuery
      */

@@ -31,6 +31,12 @@ export interface DtoFolder {
      * @memberof DtoFolder
      */
     folderName?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoFolder
+     */
+    organizationId?: string;
 }
 
 /**
@@ -51,6 +57,7 @@ export function DtoFolderFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     return {
         folderId: json["folder_id"] == null ? undefined : json["folder_id"],
         folderName: json["folder_name"] == null ? undefined : json["folder_name"],
+        organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
     };
 }
 
@@ -61,5 +68,6 @@ export function DtoFolderToJSON(value?: DtoFolder | null): any {
     return {
         folder_id: value["folderId"],
         folder_name: value["folderName"],
+        organization_id: value["organizationId"],
     };
 }

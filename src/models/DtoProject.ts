@@ -24,6 +24,12 @@ export interface DtoProject {
      * @type {string}
      * @memberof DtoProject
      */
+    organizationId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoProject
+     */
     projectId?: string;
     /**
      *
@@ -55,6 +61,7 @@ export function DtoProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         return json;
     }
     return {
+        organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
         projectId: json["project_id"] == null ? undefined : json["project_id"],
         projectName: json["project_name"] == null ? undefined : json["project_name"],
         projectNumber: json["project_number"] == null ? undefined : json["project_number"],
@@ -66,6 +73,7 @@ export function DtoProjectToJSON(value?: DtoProject | null): any {
         return value;
     }
     return {
+        organization_id: value["organizationId"],
         project_id: value["projectId"],
         project_name: value["projectName"],
         project_number: value["projectNumber"],

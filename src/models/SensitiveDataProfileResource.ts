@@ -15,8 +15,8 @@
 import { mapValues } from "../runtime";
 import type { SensitiveDataProfileRecord } from "./SensitiveDataProfileRecord";
 import { SensitiveDataProfileRecordFromJSON, SensitiveDataProfileRecordFromJSONTyped, SensitiveDataProfileRecordToJSON } from "./SensitiveDataProfileRecord";
-import type { Rule } from "./Rule";
-import { RuleFromJSON, RuleFromJSONTyped, RuleToJSON } from "./Rule";
+import type { SensitiveDataProfileLinkedRule } from "./SensitiveDataProfileLinkedRule";
+import { SensitiveDataProfileLinkedRuleFromJSON, SensitiveDataProfileLinkedRuleFromJSONTyped, SensitiveDataProfileLinkedRuleToJSON } from "./SensitiveDataProfileLinkedRule";
 
 /**
  *
@@ -26,10 +26,10 @@ import { RuleFromJSON, RuleFromJSONTyped, RuleToJSON } from "./Rule";
 export interface SensitiveDataProfileResource {
     /**
      *
-     * @type {Array<Rule>}
+     * @type {Array<SensitiveDataProfileLinkedRule>}
      * @memberof SensitiveDataProfileResource
      */
-    relatedRules?: Array<Rule>;
+    relatedRules?: Array<SensitiveDataProfileLinkedRule>;
     /**
      *
      * @type {SensitiveDataProfileRecord}
@@ -54,7 +54,7 @@ export function SensitiveDataProfileResourceFromJSONTyped(json: any, ignoreDiscr
         return json;
     }
     return {
-        relatedRules: json["related_rules"] == null ? undefined : (json["related_rules"] as Array<any>).map(RuleFromJSON),
+        relatedRules: json["related_rules"] == null ? undefined : (json["related_rules"] as Array<any>).map(SensitiveDataProfileLinkedRuleFromJSON),
         sensitiveDataProfile: json["sensitive_data_profile"] == null ? undefined : SensitiveDataProfileRecordFromJSON(json["sensitive_data_profile"]),
     };
 }
@@ -64,7 +64,7 @@ export function SensitiveDataProfileResourceToJSON(value?: SensitiveDataProfileR
         return value;
     }
     return {
-        related_rules: value["relatedRules"] == null ? undefined : (value["relatedRules"] as Array<any>).map(RuleToJSON),
+        related_rules: value["relatedRules"] == null ? undefined : (value["relatedRules"] as Array<any>).map(SensitiveDataProfileLinkedRuleToJSON),
         sensitive_data_profile: SensitiveDataProfileRecordToJSON(value["sensitiveDataProfile"]),
     };
 }

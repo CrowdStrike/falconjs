@@ -23,13 +23,13 @@ import { AgentTaskActionFromJSON, AgentTaskActionFromJSONTyped, AgentTaskActionT
  */
 export interface AgentTasksRequest {
     /**
-     * Actions to perform on agent.
+     * The actions to queue on the agent. Required.
      * @type {Array<AgentTaskAction>}
      * @memberof AgentTasksRequest
      */
     actions: Array<AgentTaskAction>;
     /**
-     * Time to live (in hours) for the tasks request.
+     * How long the queued actions stay valid, in hours. Default 72, range 1-168.
      * @type {number}
      * @memberof AgentTasksRequest
      */

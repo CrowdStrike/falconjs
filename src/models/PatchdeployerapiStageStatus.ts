@@ -83,6 +83,7 @@ export const PatchdeployerapiStageStatusStatusEnum = {
     Running: "Running",
     Completed: "Completed",
     Failed: "Failed",
+    NotApplicable: "NotApplicable",
 } as const;
 export type PatchdeployerapiStageStatusStatusEnum = (typeof PatchdeployerapiStageStatusStatusEnum)[keyof typeof PatchdeployerapiStageStatusStatusEnum];
 

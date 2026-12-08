@@ -73,7 +73,7 @@ export interface PolicymanagerExternalClassification {
      * @type {string}
      * @memberof PolicymanagerExternalClassification
      */
-    name: string;
+    name: string | null;
 }
 
 /**

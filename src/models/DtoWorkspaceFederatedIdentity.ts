@@ -30,6 +30,18 @@ export interface DtoWorkspaceFederatedIdentity {
      * @type {string}
      * @memberof DtoWorkspaceFederatedIdentity
      */
+    identityPoolName?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceFederatedIdentity
+     */
+    identitySource?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceFederatedIdentity
+     */
     projectId?: string;
     /**
      *
@@ -48,6 +60,12 @@ export interface DtoWorkspaceFederatedIdentity {
      * @type {string}
      * @memberof DtoWorkspaceFederatedIdentity
      */
+    providerName?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceFederatedIdentity
+     */
     saEmail?: string;
     /**
      *
@@ -55,6 +73,18 @@ export interface DtoWorkspaceFederatedIdentity {
      * @memberof DtoWorkspaceFederatedIdentity
      */
     saUniqueId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceFederatedIdentity
+     */
+    serviceAccountId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof DtoWorkspaceFederatedIdentity
+     */
+    wifPrincipal?: string;
 }
 
 /**
@@ -74,11 +104,16 @@ export function DtoWorkspaceFederatedIdentityFromJSONTyped(json: any, ignoreDisc
     }
     return {
         identityPoolId: json["identity_pool_id"] == null ? undefined : json["identity_pool_id"],
+        identityPoolName: json["identity_pool_name"] == null ? undefined : json["identity_pool_name"],
+        identitySource: json["identity_source"] == null ? undefined : json["identity_source"],
         projectId: json["project_id"] == null ? undefined : json["project_id"],
         projectNumber: json["project_number"] == null ? undefined : json["project_number"],
         providerId: json["provider_id"] == null ? undefined : json["provider_id"],
+        providerName: json["provider_name"] == null ? undefined : json["provider_name"],
         saEmail: json["sa_email"] == null ? undefined : json["sa_email"],
         saUniqueId: json["sa_unique_id"] == null ? undefined : json["sa_unique_id"],
+        serviceAccountId: json["service_account_id"] == null ? undefined : json["service_account_id"],
+        wifPrincipal: json["wif_principal"] == null ? undefined : json["wif_principal"],
     };
 }
 
@@ -88,10 +123,15 @@ export function DtoWorkspaceFederatedIdentityToJSON(value?: DtoWorkspaceFederate
     }
     return {
         identity_pool_id: value["identityPoolId"],
+        identity_pool_name: value["identityPoolName"],
+        identity_source: value["identitySource"],
         project_id: value["projectId"],
         project_number: value["projectNumber"],
         provider_id: value["providerId"],
+        provider_name: value["providerName"],
         sa_email: value["saEmail"],
         sa_unique_id: value["saUniqueId"],
+        service_account_id: value["serviceAccountId"],
+        wif_principal: value["wifPrincipal"],
     };
 }

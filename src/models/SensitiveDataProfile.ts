@@ -25,13 +25,13 @@ import { SensitiveDataPredefinedPIIFromJSON, SensitiveDataPredefinedPIIFromJSONT
  */
 export interface SensitiveDataProfile {
     /**
-     * When true, retrieve only exact regex matches; when false, retrieve all matches.
+     * When true, match only exact matches. Default false.
      * @type {boolean}
      * @memberof SensitiveDataProfile
      */
     applyExactMatch?: boolean;
     /**
-     * Custom regular expressions to apply.
+     * Custom patterns to apply.
      * @type {Array<SensitiveDataRegex>}
      * @memberof SensitiveDataProfile
      */
@@ -43,13 +43,13 @@ export interface SensitiveDataProfile {
      */
     description?: string;
     /**
-     * The sensitive data profile name.
+     * The sensitive data profile name. Required on create, minimum 2 characters.
      * @type {string}
      * @memberof SensitiveDataProfile
      */
     name: string;
     /**
-     * The predefined PII detectors to apply.
+     * The built-in PII detectors to apply.
      * @type {Array<SensitiveDataPredefinedPII>}
      * @memberof SensitiveDataProfile
      */

@@ -59,6 +59,12 @@ export interface NvaapiGlobalConfig {
      */
     managedHostGroup?: NvaapiManagedHostGroup;
     /**
+     *
+     * @type {NvaapiManagedHostGroup}
+     * @memberof NvaapiGlobalConfig
+     */
+    managedTrustedScannerHostGroup?: NvaapiManagedHostGroup;
+    /**
      * Maximum scan tasks to run in parallel
      * @type {number}
      * @memberof NvaapiGlobalConfig
@@ -128,6 +134,7 @@ export function NvaapiGlobalConfigFromJSONTyped(json: any, ignoreDiscriminator: 
         createdBy: json["created_by"],
         createdTimestamp: json["created_timestamp"],
         managedHostGroup: json["managed_host_group"] == null ? undefined : NvaapiManagedHostGroupFromJSON(json["managed_host_group"]),
+        managedTrustedScannerHostGroup: json["managed_trusted_scanner_host_group"] == null ? undefined : NvaapiManagedHostGroupFromJSON(json["managed_trusted_scanner_host_group"]),
         maxConcurrentTasks: json["max_concurrent_tasks"],
         networkScanningEnabled: json["network_scanning_enabled"] == null ? undefined : json["network_scanning_enabled"],
         scanExclusion: NvaapiScanExclusionV1FromJSON(json["scan_exclusion"]),
@@ -148,6 +155,7 @@ export function NvaapiGlobalConfigToJSON(value?: NvaapiGlobalConfig | null): any
         created_by: value["createdBy"],
         created_timestamp: value["createdTimestamp"],
         managed_host_group: NvaapiManagedHostGroupToJSON(value["managedHostGroup"]),
+        managed_trusted_scanner_host_group: NvaapiManagedHostGroupToJSON(value["managedTrustedScannerHostGroup"]),
         max_concurrent_tasks: value["maxConcurrentTasks"],
         network_scanning_enabled: value["networkScanningEnabled"],
         scan_exclusion: NvaapiScanExclusionV1ToJSON(value["scanExclusion"]),

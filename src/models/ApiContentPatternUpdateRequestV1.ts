@@ -24,37 +24,37 @@ export interface ApiContentPatternUpdateRequestV1 {
      * @type {string}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    description?: string;
+    description?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    example?: string;
+    example?: string | null;
     /**
      *
      * @type {string}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    id?: string;
+    id?: string | null;
     /**
      *
      * @type {number}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    minMatchThreshold?: number;
+    minMatchThreshold?: number | null;
     /**
      *
      * @type {string}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    name?: string;
+    name?: string | null;
     /**
      *
      * @type {Array<string>}
      * @memberof ApiContentPatternUpdateRequestV1
      */
-    regexes?: Array<string>;
+    regexes?: Array<string> | null;
 }
 
 /**

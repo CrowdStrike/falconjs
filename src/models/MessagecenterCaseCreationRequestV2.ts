@@ -37,6 +37,12 @@ export interface MessagecenterCaseCreationRequestV2 {
      */
     detections: Array<MessagesAlert>;
     /**
+     * Date the request should be completed by, as YYYY-MM-DD or RFC 3339. Only supported for request-for-information case types.
+     * @type {string}
+     * @memberof MessagecenterCaseCreationRequestV2
+     */
+    dueDate?: string;
+    /**
      *
      * @type {Array<MessagesIncident>}
      * @memberof MessagecenterCaseCreationRequestV2
@@ -99,6 +105,7 @@ export function MessagecenterCaseCreationRequestV2FromJSONTyped(json: any, ignor
     return {
         body: json["body"],
         detections: (json["detections"] as Array<any>).map(MessagesAlertFromJSON),
+        dueDate: json["due_date"] == null ? undefined : json["due_date"],
         incidents: (json["incidents"] as Array<any>).map(MessagesIncidentFromJSON),
         malwareSubmissionId: json["malware_submission_id"],
         reconRuleType: json["recon_rule_type"],
@@ -115,6 +122,7 @@ export function MessagecenterCaseCreationRequestV2ToJSON(value?: MessagecenterCa
     return {
         body: value["body"],
         detections: (value["detections"] as Array<any>).map(MessagesAlertToJSON),
+        due_date: value["dueDate"],
         incidents: (value["incidents"] as Array<any>).map(MessagesIncidentToJSON),
         malware_submission_id: value["malwareSubmissionId"],
         recon_rule_type: value["reconRuleType"],

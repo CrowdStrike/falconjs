@@ -27,7 +27,7 @@ export interface PolicymanagerExternalPolicyPost {
      * @type {string}
      * @memberof PolicymanagerExternalPolicyPost
      */
-    description: string;
+    description: string | null;
     /**
      *
      * @type {string}
@@ -45,7 +45,7 @@ export interface PolicymanagerExternalPolicyPost {
      * @type {number}
      * @memberof PolicymanagerExternalPolicyPost
      */
-    precedence: number;
+    precedence: number | null;
 }
 
 /**

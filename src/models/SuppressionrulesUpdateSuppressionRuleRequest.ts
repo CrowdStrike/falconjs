@@ -13,8 +13,8 @@
  */
 
 import { mapValues } from "../runtime";
-import type { SuppressionrulesRuleSelectionFilter } from "./SuppressionrulesRuleSelectionFilter";
-import { SuppressionrulesRuleSelectionFilterFromJSON, SuppressionrulesRuleSelectionFilterFromJSONTyped, SuppressionrulesRuleSelectionFilterToJSON } from "./SuppressionrulesRuleSelectionFilter";
+import type { ApimodelsRuleSelectionFilter } from "./ApimodelsRuleSelectionFilter";
+import { ApimodelsRuleSelectionFilterFromJSON, ApimodelsRuleSelectionFilterFromJSONTyped, ApimodelsRuleSelectionFilterToJSON } from "./ApimodelsRuleSelectionFilter";
 import type { SuppressionrulesScopeAssetFilter } from "./SuppressionrulesScopeAssetFilter";
 import { SuppressionrulesScopeAssetFilterFromJSON, SuppressionrulesScopeAssetFilterFromJSONTyped, SuppressionrulesScopeAssetFilterToJSON } from "./SuppressionrulesScopeAssetFilter";
 
@@ -44,10 +44,10 @@ export interface SuppressionrulesUpdateSuppressionRuleRequest {
     name?: string;
     /**
      *
-     * @type {SuppressionrulesRuleSelectionFilter}
+     * @type {ApimodelsRuleSelectionFilter}
      * @memberof SuppressionrulesUpdateSuppressionRuleRequest
      */
-    ruleSelectionFilter?: SuppressionrulesRuleSelectionFilter;
+    ruleSelectionFilter?: ApimodelsRuleSelectionFilter;
     /**
      *
      * @type {string}
@@ -106,7 +106,7 @@ export function SuppressionrulesUpdateSuppressionRuleRequestFromJSONTyped(json: 
         description: json["description"] == null ? undefined : json["description"],
         id: json["id"],
         name: json["name"] == null ? undefined : json["name"],
-        ruleSelectionFilter: json["rule_selection_filter"] == null ? undefined : SuppressionrulesRuleSelectionFilterFromJSON(json["rule_selection_filter"]),
+        ruleSelectionFilter: json["rule_selection_filter"] == null ? undefined : ApimodelsRuleSelectionFilterFromJSON(json["rule_selection_filter"]),
         ruleSelectionType: json["rule_selection_type"] == null ? undefined : json["rule_selection_type"],
         scopeAssetFilter: json["scope_asset_filter"] == null ? undefined : SuppressionrulesScopeAssetFilterFromJSON(json["scope_asset_filter"]),
         scopeType: json["scope_type"] == null ? undefined : json["scope_type"],
@@ -124,7 +124,7 @@ export function SuppressionrulesUpdateSuppressionRuleRequestToJSON(value?: Suppr
         description: value["description"],
         id: value["id"],
         name: value["name"],
-        rule_selection_filter: SuppressionrulesRuleSelectionFilterToJSON(value["ruleSelectionFilter"]),
+        rule_selection_filter: ApimodelsRuleSelectionFilterToJSON(value["ruleSelectionFilter"]),
         rule_selection_type: value["ruleSelectionType"],
         scope_asset_filter: SuppressionrulesScopeAssetFilterToJSON(value["scopeAssetFilter"]),
         scope_type: value["scopeType"],

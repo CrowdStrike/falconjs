@@ -44,6 +44,18 @@ export interface RisksGraph {
     isFallback?: boolean;
     /**
      *
+     * @type {number}
+     * @memberof RisksGraph
+     */
+    omittedPaths?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof RisksGraph
+     */
+    pivotVertexId?: string;
+    /**
+     *
      * @type {Array<RisksVertex>}
      * @memberof RisksGraph
      */
@@ -69,6 +81,8 @@ export function RisksGraphFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         edges: json["edges"] == null ? undefined : (json["edges"] as Array<any>).map(RisksEdgeFromJSON),
         errorMsg: json["error_msg"] == null ? undefined : json["error_msg"],
         isFallback: json["is_fallback"] == null ? undefined : json["is_fallback"],
+        omittedPaths: json["omitted_paths"] == null ? undefined : json["omitted_paths"],
+        pivotVertexId: json["pivot_vertex_id"] == null ? undefined : json["pivot_vertex_id"],
         vertices: json["vertices"] == null ? undefined : (json["vertices"] as Array<any>).map(RisksVertexFromJSON),
     };
 }
@@ -81,6 +95,8 @@ export function RisksGraphToJSON(value?: RisksGraph | null): any {
         edges: value["edges"] == null ? undefined : (value["edges"] as Array<any>).map(RisksEdgeToJSON),
         error_msg: value["errorMsg"],
         is_fallback: value["isFallback"],
+        omitted_paths: value["omittedPaths"],
+        pivot_vertex_id: value["pivotVertexId"],
         vertices: value["vertices"] == null ? undefined : (value["vertices"] as Array<any>).map(RisksVertexToJSON),
     };
 }

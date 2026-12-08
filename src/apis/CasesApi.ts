@@ -26,10 +26,15 @@ import type {
     OperationsAddTagsToCaseRequest,
     OperationsAddUserToCaseRequest,
     OperationsAddUserToCaseResponseVM,
+    OperationsCaseCommentsV1Response,
+    OperationsCaseEntitiesV1Response,
     OperationsCreateCaseRequest,
     OperationsCreateCaseResponseVM,
     OperationsGetCasesByIDsRequest,
     OperationsGetCasesByIDsResponseVM,
+    OperationsGetQueriesCaseCommentsV1Response,
+    OperationsPatchEntitiesCaseCommentsV1Request,
+    OperationsPostEntitiesCaseCommentsV1Request,
     OperationsUpdateCaseRequest,
     OperationsUpdateCaseResponseVM,
 } from "../models/index";
@@ -58,6 +63,10 @@ import {
     OperationsAddUserToCaseRequestToJSON,
     OperationsAddUserToCaseResponseVMFromJSON,
     OperationsAddUserToCaseResponseVMToJSON,
+    OperationsCaseCommentsV1ResponseFromJSON,
+    OperationsCaseCommentsV1ResponseToJSON,
+    OperationsCaseEntitiesV1ResponseFromJSON,
+    OperationsCaseEntitiesV1ResponseToJSON,
     OperationsCreateCaseRequestFromJSON,
     OperationsCreateCaseRequestToJSON,
     OperationsCreateCaseResponseVMFromJSON,
@@ -66,11 +75,27 @@ import {
     OperationsGetCasesByIDsRequestToJSON,
     OperationsGetCasesByIDsResponseVMFromJSON,
     OperationsGetCasesByIDsResponseVMToJSON,
+    OperationsGetQueriesCaseCommentsV1ResponseFromJSON,
+    OperationsGetQueriesCaseCommentsV1ResponseToJSON,
+    OperationsPatchEntitiesCaseCommentsV1RequestFromJSON,
+    OperationsPatchEntitiesCaseCommentsV1RequestToJSON,
+    OperationsPostEntitiesCaseCommentsV1RequestFromJSON,
+    OperationsPostEntitiesCaseCommentsV1RequestToJSON,
     OperationsUpdateCaseRequestFromJSON,
     OperationsUpdateCaseRequestToJSON,
     OperationsUpdateCaseResponseVMFromJSON,
     OperationsUpdateCaseResponseVMToJSON,
 } from "../models/index";
+
+export interface CasesApiCombinedCaseCommentsGetV1Request {
+    caseId: string;
+    limit?: number;
+    offset?: number;
+}
+
+export interface CasesApiCombinedCaseEntitiesGetV1Request {
+    caseId: string;
+}
 
 export interface CasesApiEntitiesAlertEvidencePostV1Request {
     body: OperationsAddAlertsToCaseRequest;
@@ -87,6 +112,23 @@ export interface CasesApiEntitiesCaseAccessTagsDeleteV1Request {
 
 export interface CasesApiEntitiesCaseAccessTagsPostV1Request {
     body: OperationsAddAccessTagsToCaseRequest;
+}
+
+export interface CasesApiEntitiesCaseCommentsDeleteV1Request {
+    ids: Array<string>;
+}
+
+export interface CasesApiEntitiesCaseCommentsGetV1Request {
+    ids: Array<string>;
+}
+
+export interface CasesApiEntitiesCaseCommentsPatchV1Request {
+    body: OperationsPatchEntitiesCaseCommentsV1Request;
+}
+
+export interface CasesApiEntitiesCaseCommentsPostV1Request {
+    body: OperationsPostEntitiesCaseCommentsV1Request;
+    idempotencyKey?: string;
 }
 
 export interface CasesApiEntitiesCaseTagsDeleteV1Request {
@@ -122,6 +164,12 @@ export interface CasesApiEntitiesUserEvidencePostV1Request {
     body: OperationsAddUserToCaseRequest;
 }
 
+export interface CasesApiQueriesCaseCommentsGetV1Request {
+    filter: string;
+    limit?: number;
+    offset?: number;
+}
+
 export interface CasesApiQueriesCasesGetV1Request {
     limit?: number;
     offset?: number;
@@ -134,6 +182,104 @@ export interface CasesApiQueriesCasesGetV1Request {
  *
  */
 export class CasesApi extends runtime.BaseAPI {
+    /**
+     * Retrieves the comments for a case, newest first.
+     */
+    async combinedCaseCommentsGetV1Raw(
+        requestParameters: CasesApiCombinedCaseCommentsGetV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseCommentsV1Response>> {
+        if (requestParameters["caseId"] == null) {
+            throw new runtime.RequiredError("caseId", 'Required parameter "caseId" was null or undefined when calling combinedCaseCommentsGetV1().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["caseId"] != null) {
+            queryParameters["case_id"] = requestParameters["caseId"];
+        }
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/combined/case-comments/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieves the comments for a case, newest first.
+     */
+    async combinedCaseCommentsGetV1(caseId: string, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsCaseCommentsV1Response> {
+        const response = await this.combinedCaseCommentsGetV1Raw({ caseId: caseId, limit: limit, offset: offset }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retrieves the entities on a case\'s graph; their IDs can be used as a comment\'s entity_id.
+     */
+    async combinedCaseEntitiesGetV1Raw(
+        requestParameters: CasesApiCombinedCaseEntitiesGetV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseEntitiesV1Response>> {
+        if (requestParameters["caseId"] == null) {
+            throw new runtime.RequiredError("caseId", 'Required parameter "caseId" was null or undefined when calling combinedCaseEntitiesGetV1().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["caseId"] != null) {
+            queryParameters["case_id"] = requestParameters["caseId"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/combined/case-entities/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseEntitiesV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieves the entities on a case\'s graph; their IDs can be used as a comment\'s entity_id.
+     */
+    async combinedCaseEntitiesGetV1(caseId: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsCaseEntitiesV1Response> {
+        const response = await this.combinedCaseEntitiesGetV1Raw({ caseId: caseId }, initOverrides);
+        return await response.value();
+    }
+
     /**
      * Adds the given list of alert evidence to the specified case.
      */
@@ -312,6 +458,192 @@ export class CasesApi extends runtime.BaseAPI {
      */
     async entitiesCaseAccessTagsPostV1(body: OperationsAddAccessTagsToCaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsUpdateCaseResponseVM> {
         const response = await this.entitiesCaseAccessTagsPostV1Raw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level comment also deletes its replies.
+     */
+    async entitiesCaseCommentsDeleteV1Raw(
+        requestParameters: CasesApiEntitiesCaseCommentsDeleteV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseCommentsV1Response>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling entitiesCaseCommentsDeleteV1().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/entities/case-comments/v1`,
+                method: "DELETE",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level comment also deletes its replies.
+     */
+    async entitiesCaseCommentsDeleteV1(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsCaseCommentsV1Response> {
+        const response = await this.entitiesCaseCommentsDeleteV1Raw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retrieves case comments given their IDs.
+     */
+    async entitiesCaseCommentsGetV1Raw(
+        requestParameters: CasesApiEntitiesCaseCommentsGetV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseCommentsV1Response>> {
+        if (requestParameters["ids"] == null) {
+            throw new runtime.RequiredError("ids", 'Required parameter "ids" was null or undefined when calling entitiesCaseCommentsGetV1().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["ids"] != null) {
+            queryParameters["ids"] = requestParameters["ids"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/entities/case-comments/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieves case comments given their IDs.
+     */
+    async entitiesCaseCommentsGetV1(ids: Array<string>, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsCaseCommentsV1Response> {
+        const response = await this.entitiesCaseCommentsGetV1Raw({ ids: ids }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment\'s author.
+     */
+    async entitiesCaseCommentsPatchV1Raw(
+        requestParameters: CasesApiEntitiesCaseCommentsPatchV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseCommentsV1Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling entitiesCaseCommentsPatchV1().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/entities/case-comments/v1`,
+                method: "PATCH",
+                headers: headerParameters,
+                query: queryParameters,
+                body: OperationsPatchEntitiesCaseCommentsV1RequestToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment\'s author.
+     */
+    async entitiesCaseCommentsPatchV1(body: OperationsPatchEntitiesCaseCommentsV1Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsCaseCommentsV1Response> {
+        const response = await this.entitiesCaseCommentsPatchV1Raw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of comments; deleted comments do not count toward the limit.
+     */
+    async entitiesCaseCommentsPostV1Raw(
+        requestParameters: CasesApiEntitiesCaseCommentsPostV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsCaseCommentsV1Response>> {
+        if (requestParameters["body"] == null) {
+            throw new runtime.RequiredError("body", 'Required parameter "body" was null or undefined when calling entitiesCaseCommentsPostV1().');
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters["Content-Type"] = "application/json";
+
+        if (requestParameters["idempotencyKey"] != null) {
+            headerParameters["Idempotency-Key"] = String(requestParameters["idempotencyKey"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:write"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/entities/case-comments/v1`,
+                method: "POST",
+                headers: headerParameters,
+                query: queryParameters,
+                body: OperationsPostEntitiesCaseCommentsV1RequestToJSON(requestParameters["body"]),
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of comments; deleted comments do not count toward the limit.
+     */
+    async entitiesCaseCommentsPostV1(
+        body: OperationsPostEntitiesCaseCommentsV1Request,
+        idempotencyKey?: string,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<OperationsCaseCommentsV1Response> {
+        const response = await this.entitiesCaseCommentsPostV1Raw({ body: body, idempotencyKey: idempotencyKey }, initOverrides);
         return await response.value();
     }
 
@@ -673,6 +1005,59 @@ export class CasesApi extends runtime.BaseAPI {
      */
     async entitiesUserEvidencePostV1(body: OperationsAddUserToCaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsAddUserToCaseResponseVM> {
         const response = await this.entitiesUserEvidencePostV1Raw({ body: body }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping the query to one or more cases.
+     */
+    async queriesCaseCommentsGetV1Raw(
+        requestParameters: CasesApiQueriesCaseCommentsGetV1Request,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<runtime.ApiResponse<OperationsGetQueriesCaseCommentsV1Response>> {
+        if (requestParameters["filter"] == null) {
+            throw new runtime.RequiredError("filter", 'Required parameter "filter" was null or undefined when calling queriesCaseCommentsGetV1().');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters["filter"] != null) {
+            queryParameters["filter"] = requestParameters["filter"];
+        }
+
+        if (requestParameters["limit"] != null) {
+            queryParameters["limit"] = requestParameters["limit"];
+        }
+
+        if (requestParameters["offset"] != null) {
+            queryParameters["offset"] = requestParameters["offset"];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["cases:read"]);
+        }
+
+        const response = await this.request(
+            {
+                path: `/cases/queries/case-comments/v1`,
+                method: "GET",
+                headers: headerParameters,
+                query: queryParameters,
+            },
+            initOverrides,
+        );
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OperationsGetQueriesCaseCommentsV1ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping the query to one or more cases.
+     */
+    async queriesCaseCommentsGetV1(filter: string, limit?: number, offset?: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperationsGetQueriesCaseCommentsV1Response> {
+        const response = await this.queriesCaseCommentsGetV1Raw({ filter: filter, limit: limit, offset: offset }, initOverrides);
         return await response.value();
     }
 

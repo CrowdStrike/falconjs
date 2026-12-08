@@ -21,12 +21,6 @@ import { mapValues } from "../runtime";
 export interface MsahandlerAgentResource {
     /**
      *
-     * @type {Array<string>}
-     * @memberof MsahandlerAgentResource
-     */
-    agentIds: Array<string>;
-    /**
-     *
      * @type {string}
      * @memberof MsahandlerAgentResource
      */
@@ -109,7 +103,6 @@ export interface MsahandlerAgentResource {
  * Check if a given object implements the MsahandlerAgentResource interface.
  */
 export function instanceOfMsahandlerAgentResource(value: object): value is MsahandlerAgentResource {
-    if (!("agentIds" in value) || value["agentIds"] === undefined) return false;
     if (!("id" in value) || value["id"] === undefined) return false;
     return true;
 }
@@ -123,7 +116,6 @@ export function MsahandlerAgentResourceFromJSONTyped(json: any, ignoreDiscrimina
         return json;
     }
     return {
-        agentIds: json["AgentIds"],
         agentName: json["AgentName"] == null ? undefined : json["AgentName"],
         agentProduct: json["AgentProduct"] == null ? undefined : json["AgentProduct"],
         agentProductName: json["AgentProductName"] == null ? undefined : json["AgentProductName"],
@@ -145,7 +137,6 @@ export function MsahandlerAgentResourceToJSON(value?: MsahandlerAgentResource | 
         return value;
     }
     return {
-        AgentIds: value["agentIds"],
         AgentName: value["agentName"],
         AgentProduct: value["agentProduct"],
         AgentProductName: value["agentProductName"],

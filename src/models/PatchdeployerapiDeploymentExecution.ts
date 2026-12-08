@@ -67,6 +67,18 @@ export interface PatchdeployerapiDeploymentExecution {
      * @type {number}
      * @memberof PatchdeployerapiDeploymentExecution
      */
+    patchesBlocked: number;
+    /**
+     *
+     * @type {number}
+     * @memberof PatchdeployerapiDeploymentExecution
+     */
+    patchesMatched: number;
+    /**
+     *
+     * @type {number}
+     * @memberof PatchdeployerapiDeploymentExecution
+     */
     patchesTargeted: number;
     /**
      *
@@ -102,6 +114,8 @@ export function instanceOfPatchdeployerapiDeploymentExecution(value: object): va
     if (!("hostsTargeted" in value) || value["hostsTargeted"] === undefined) return false;
     if (!("id" in value) || value["id"] === undefined) return false;
     if (!("initiatedAt" in value) || value["initiatedAt"] === undefined) return false;
+    if (!("patchesBlocked" in value) || value["patchesBlocked"] === undefined) return false;
+    if (!("patchesMatched" in value) || value["patchesMatched"] === undefined) return false;
     if (!("patchesTargeted" in value) || value["patchesTargeted"] === undefined) return false;
     if (!("platforms" in value) || value["platforms"] === undefined) return false;
     if (!("status" in value) || value["status"] === undefined) return false;
@@ -123,6 +137,8 @@ export function PatchdeployerapiDeploymentExecutionFromJSONTyped(json: any, igno
         id: json["id"],
         initiatedAt: new Date(json["initiated_at"]),
         initiatedBy: json["initiated_by"] == null ? undefined : json["initiated_by"],
+        patchesBlocked: json["patches_blocked"],
+        patchesMatched: json["patches_matched"],
         patchesTargeted: json["patches_targeted"],
         platforms: json["platforms"],
         status: json["status"],
@@ -140,6 +156,8 @@ export function PatchdeployerapiDeploymentExecutionToJSON(value?: Patchdeployera
         id: value["id"],
         initiated_at: value["initiatedAt"].toISOString(),
         initiated_by: value["initiatedBy"],
+        patches_blocked: value["patchesBlocked"],
+        patches_matched: value["patchesMatched"],
         patches_targeted: value["patchesTargeted"],
         platforms: value["platforms"],
         status: value["status"],

@@ -189,6 +189,12 @@ export interface DomainCloudAWSAccountV1 {
      */
     organizationId?: string;
     /**
+     * Parent OU or root ID of the account within its AWS organization.
+     * @type {string}
+     * @memberof DomainCloudAWSAccountV1
+     */
+    organizationalUnit?: string;
+    /**
      *
      * @type {Array<DomainProductFeatures>}
      * @memberof DomainCloudAWSAccountV1
@@ -331,6 +337,7 @@ export function DomainCloudAWSAccountV1FromJSONTyped(json: any, ignoreDiscrimina
         isMaster: json["is_master"] == null ? undefined : json["is_master"],
         ngsiemEnabled: json["ngsiem_enabled"] == null ? undefined : json["ngsiem_enabled"],
         organizationId: json["organization_id"] == null ? undefined : json["organization_id"],
+        organizationalUnit: json["organizational_unit"] == null ? undefined : json["organizational_unit"],
         products: (json["products"] as Array<any>).map(DomainProductFeaturesFromJSON),
         registrationId: json["registration_id"] == null ? undefined : json["registration_id"],
         registrationStatus: json["registration_status"] == null ? undefined : json["registration_status"],
@@ -380,6 +387,7 @@ export function DomainCloudAWSAccountV1ToJSON(value?: DomainCloudAWSAccountV1 | 
         is_master: value["isMaster"],
         ngsiem_enabled: value["ngsiemEnabled"],
         organization_id: value["organizationId"],
+        organizational_unit: value["organizationalUnit"],
         products: (value["products"] as Array<any>).map(DomainProductFeaturesToJSON),
         registration_id: value["registrationId"],
         registration_status: value["registrationStatus"],

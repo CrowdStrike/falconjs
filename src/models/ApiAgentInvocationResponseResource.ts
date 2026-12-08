@@ -63,6 +63,12 @@ export interface ApiAgentInvocationResponseResource {
      * @type {string}
      * @memberof ApiAgentInvocationResponseResource
      */
+    projectId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ApiAgentInvocationResponseResource
+     */
     status?: string;
     /**
      *
@@ -94,6 +100,7 @@ export function ApiAgentInvocationResponseResourceFromJSONTyped(json: any, ignor
         compaction: json["compaction"] == null ? undefined : ApiCompactionMetadataFromJSON(json["compaction"]),
         conversation: (json["conversation"] as Array<any>).map(ApiMessageFromJSON),
         id: json["id"] == null ? undefined : json["id"],
+        projectId: json["project_id"] == null ? undefined : json["project_id"],
         status: json["status"] == null ? undefined : json["status"],
         toolApprovals: json["tool_approvals"] == null ? undefined : (json["tool_approvals"] as Array<any>).map(ApiToolApprovalFromJSON),
     };
@@ -109,6 +116,7 @@ export function ApiAgentInvocationResponseResourceToJSON(value?: ApiAgentInvocat
         compaction: ApiCompactionMetadataToJSON(value["compaction"]),
         conversation: (value["conversation"] as Array<any>).map(ApiMessageToJSON),
         id: value["id"],
+        project_id: value["projectId"],
         status: value["status"],
         tool_approvals: value["toolApprovals"] == null ? undefined : (value["toolApprovals"] as Array<any>).map(ApiToolApprovalToJSON),
     };

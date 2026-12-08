@@ -43,6 +43,7 @@ export interface EvalDatasetEntriesApiEntitiesEvalDatasetEntriesUpdateV1Request 
 export interface EvalDatasetEntriesApiEntitiesEvalDatasetEntriesV1Request {
     ids: Array<string>;
     projectId?: string;
+    includeDeleted?: boolean;
 }
 
 export interface EvalDatasetEntriesApiQueriesEvalDatasetEntriesV1Request {
@@ -51,6 +52,7 @@ export interface EvalDatasetEntriesApiQueriesEvalDatasetEntriesV1Request {
     sort?: string;
     filter?: string;
     projectId?: string;
+    includeDeleted?: boolean;
 }
 
 /**
@@ -215,6 +217,10 @@ export class EvalDatasetEntriesApi extends runtime.BaseAPI {
             queryParameters["project_id"] = requestParameters["projectId"];
         }
 
+        if (requestParameters["includeDeleted"] != null) {
+            queryParameters["include_deleted"] = requestParameters["includeDeleted"];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -238,8 +244,13 @@ export class EvalDatasetEntriesApi extends runtime.BaseAPI {
     /**
      * Retrieve evaluation dataset entry entities for the provided id.
      */
-    async entitiesEvalDatasetEntriesV1(ids: Array<string>, projectId?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EvalsEvalDatasetEntriesResponse> {
-        const response = await this.entitiesEvalDatasetEntriesV1Raw({ ids: ids, projectId: projectId }, initOverrides);
+    async entitiesEvalDatasetEntriesV1(
+        ids: Array<string>,
+        projectId?: string,
+        includeDeleted?: boolean,
+        initOverrides?: RequestInit | runtime.InitOverrideFunction,
+    ): Promise<EvalsEvalDatasetEntriesResponse> {
+        const response = await this.entitiesEvalDatasetEntriesV1Raw({ ids: ids, projectId: projectId, includeDeleted: includeDeleted }, initOverrides);
         return await response.value();
     }
 
@@ -272,6 +283,10 @@ export class EvalDatasetEntriesApi extends runtime.BaseAPI {
             queryParameters["project_id"] = requestParameters["projectId"];
         }
 
+        if (requestParameters["includeDeleted"] != null) {
+            queryParameters["include_deleted"] = requestParameters["includeDeleted"];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -301,9 +316,10 @@ export class EvalDatasetEntriesApi extends runtime.BaseAPI {
         sort?: string,
         filter?: string,
         projectId?: string,
+        includeDeleted?: boolean,
         initOverrides?: RequestInit | runtime.InitOverrideFunction,
     ): Promise<DomainMSAQueryResponse> {
-        const response = await this.queriesEvalDatasetEntriesV1Raw({ offset: offset, limit: limit, sort: sort, filter: filter, projectId: projectId }, initOverrides);
+        const response = await this.queriesEvalDatasetEntriesV1Raw({ offset: offset, limit: limit, sort: sort, filter: filter, projectId: projectId, includeDeleted: includeDeleted }, initOverrides);
         return await response.value();
     }
 }

@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface AgentTaskAction {
     /**
-     * Action type identifier.
+     * The action to queue on the agent.
      * @type {string}
      * @memberof AgentTaskAction
      */

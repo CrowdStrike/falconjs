@@ -821,7 +821,7 @@ export class SaasSecurityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Perform dismiss to a security check
+     * Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console\'s Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
      * POST Dismiss Security Check by ID
      */
     async dismissSecurityCheckV3Raw(
@@ -866,7 +866,7 @@ export class SaasSecurityApi extends runtime.BaseAPI {
     }
 
     /**
-     * Perform dismiss to a security check
+     * Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console\'s Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
      * POST Dismiss Security Check by ID
      */
     async dismissSecurityCheckV3(id: string, body: DismissSecurityCheckV3Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DismissSecurityCheck> {

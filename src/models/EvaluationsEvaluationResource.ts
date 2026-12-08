@@ -52,6 +52,12 @@ export interface EvaluationsEvaluationResource {
     cloudScopes?: Array<ClassificationCloudScopeRule>;
     /**
      *
+     * @type {string}
+     * @memberof EvaluationsEvaluationResource
+     */
+    clusterType?: string;
+    /**
+     *
      * @type {Date}
      * @memberof EvaluationsEvaluationResource
      */
@@ -74,6 +80,12 @@ export interface EvaluationsEvaluationResource {
      * @memberof EvaluationsEvaluationResource
      */
     namespace?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof EvaluationsEvaluationResource
+     */
+    nodeType?: string;
     /**
      *
      * @type {string}
@@ -150,10 +162,12 @@ export function EvaluationsEvaluationResourceFromJSONTyped(json: any, ignoreDisc
         cloudGroups: json["cloud_groups"] == null ? undefined : (json["cloud_groups"] as Array<any>).map(CloudScopeFromJSON),
         cloudLabels: json["cloud_labels"] == null ? undefined : (json["cloud_labels"] as Array<any>).map(ClassificationLabelFromJSON),
         cloudScopes: json["cloud_scopes"] == null ? undefined : (json["cloud_scopes"] as Array<any>).map(ClassificationCloudScopeRuleFromJSON),
+        clusterType: json["cluster_type"] == null ? undefined : json["cluster_type"],
         creationTime: json["creation_time"] == null ? undefined : new Date(json["creation_time"]),
         gcrn: json["gcrn"] == null ? undefined : json["gcrn"],
         id: json["id"] == null ? undefined : json["id"],
         namespace: json["namespace"] == null ? undefined : json["namespace"],
+        nodeType: json["node_type"] == null ? undefined : json["node_type"],
         resourceId: json["resource_id"] == null ? undefined : json["resource_id"],
         resourceName: json["resource_name"] == null ? undefined : json["resource_name"],
         resourceType: json["resource_type"] == null ? undefined : json["resource_type"],
@@ -175,10 +189,12 @@ export function EvaluationsEvaluationResourceToJSON(value?: EvaluationsEvaluatio
         cloud_groups: value["cloudGroups"] == null ? undefined : (value["cloudGroups"] as Array<any>).map(CloudScopeToJSON),
         cloud_labels: value["cloudLabels"] == null ? undefined : (value["cloudLabels"] as Array<any>).map(ClassificationLabelToJSON),
         cloud_scopes: value["cloudScopes"] == null ? undefined : (value["cloudScopes"] as Array<any>).map(ClassificationCloudScopeRuleToJSON),
+        cluster_type: value["clusterType"],
         creation_time: value["creationTime"] == null ? undefined : value["creationTime"].toISOString(),
         gcrn: value["gcrn"],
         id: value["id"],
         namespace: value["namespace"],
+        node_type: value["nodeType"],
         resource_id: value["resourceId"],
         resource_name: value["resourceName"],
         resource_type: value["resourceType"],

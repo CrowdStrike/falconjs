@@ -29,55 +29,55 @@ export interface PolicymanagerPolicyProperties {
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    allowNotifications?: PolicymanagerPolicyPropertiesAllowNotificationsEnum;
+    allowNotifications?: PolicymanagerPolicyPropertiesAllowNotificationsEnum | null;
     /**
      * Length must be at most 4096 characters
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    beExcludeDomains?: string;
+    beExcludeDomains?: string | null;
     /**
      * Must be a non-negative integer and max 65536 bytes with consideration to the unit specified in be_paste_clipboard_max_size_unit
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteClipboardMaxSize?: number;
+    bePasteClipboardMaxSize?: number | null;
     /**
      * Accepts values: 'Bytes', 'KiB'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteClipboardMaxSizeUnit?: PolicymanagerPolicyPropertiesBePasteClipboardMaxSizeUnitEnum;
+    bePasteClipboardMaxSizeUnit?: PolicymanagerPolicyPropertiesBePasteClipboardMaxSizeUnitEnum | null;
     /**
      * Must be a non-negative integer and max 65536 bytes with consideration to the unit specified in be_paste_clipboard_min_size_unit
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteClipboardMinSize?: number;
+    bePasteClipboardMinSize?: number | null;
     /**
      * Accepts values: 'Bytes', 'KiB'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteClipboardMinSizeUnit?: PolicymanagerPolicyPropertiesBePasteClipboardMinSizeUnitEnum;
+    bePasteClipboardMinSizeUnit?: PolicymanagerPolicyPropertiesBePasteClipboardMinSizeUnitEnum | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteClipboardOverSizeBehaviourBlock?: boolean;
+    bePasteClipboardOverSizeBehaviourBlock?: boolean | null;
     /**
      * Must be a non-negative integer, between 1 and 10000
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteTimeoutDurationMilliseconds?: number;
+    bePasteTimeoutDurationMilliseconds?: number | null;
     /**
      * Accepts values: 'block', 'allow'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    bePasteTimeoutResponse?: PolicymanagerPolicyPropertiesBePasteTimeoutResponseEnum;
+    bePasteTimeoutResponse?: PolicymanagerPolicyPropertiesBePasteTimeoutResponseEnum | null;
     /**
      * Length must be at most 256, must follow pattern '^([^
      * ]*
@@ -86,55 +86,55 @@ export interface PolicymanagerPolicyProperties {
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    beSplashCustomMessage?: string;
+    beSplashCustomMessage?: string | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    beSplashEnabled?: boolean;
+    beSplashEnabled?: boolean | null;
     /**
      * Accepts values: 'default', 'custom'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    beSplashMessageSource?: PolicymanagerPolicyPropertiesBeSplashMessageSourceEnum;
+    beSplashMessageSource?: PolicymanagerPolicyPropertiesBeSplashMessageSourceEnum | null;
     /**
      * Must be a non-negative integer, must be between 1 and 300
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    beUploadTimeoutDurationSeconds?: number;
+    beUploadTimeoutDurationSeconds?: number | null;
     /**
      * Accepts values: 'block', 'allow'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    beUploadTimeoutResponse?: PolicymanagerPolicyPropertiesBeUploadTimeoutResponseEnum;
+    beUploadTimeoutResponse?: PolicymanagerPolicyPropertiesBeUploadTimeoutResponseEnum | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    blockAllDataAccess?: boolean;
+    blockAllDataAccess?: boolean | null;
     /**
      * Windows only. Block notifications accepts values: 'default', 'custom'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    blockNotifications?: PolicymanagerPolicyPropertiesBlockNotificationsEnum;
+    blockNotifications?: PolicymanagerPolicyPropertiesBlockNotificationsEnum | null;
     /**
      * Define behaviour of browsers without active extension, accepts values: 'allow', 'block_policy'.
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    browsersWithoutActiveExtension?: PolicymanagerPolicyPropertiesBrowsersWithoutActiveExtensionEnum;
+    browsersWithoutActiveExtension?: PolicymanagerPolicyPropertiesBrowsersWithoutActiveExtensionEnum | null;
     /**
      *
      * @type {Array<string>}
      * @memberof PolicymanagerPolicyProperties
      */
-    classifications?: Array<string>;
+    classifications?: Array<string> | null;
     /**
      * Windows only. Length must be at least 2 and at max 256, must follow pattern '^([^
      * ]*
@@ -143,7 +143,7 @@ export interface PolicymanagerPolicyProperties {
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    customAllowNotification?: string;
+    customAllowNotification?: string | null;
     /**
      * Windows only. Length must be at least 2 and at max 256, must follow pattern '^([^
      * ]*
@@ -152,73 +152,73 @@ export interface PolicymanagerPolicyProperties {
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    customBlockNotification?: string;
+    customBlockNotification?: string | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableClipboardInspection?: boolean;
+    enableClipboardInspection?: boolean | null;
     /**
      * Track and attribute web sources for clipboard content when copying from web applications. Requires context inspection to be enabled
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableClipboardWebOrigin?: boolean;
+    enableClipboardWebOrigin?: boolean | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableContentInspection?: boolean;
+    enableContentInspection?: boolean | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableContextInspection?: boolean;
+    enableContextInspection?: boolean | null;
     /**
      * Windows only. When enabled, users will receive a notification when data from unsupported browsers is blocked
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableEndUserNotificationsUnsupportedBrowser?: boolean;
+    enableEndUserNotificationsUnsupportedBrowser?: boolean | null;
     /**
      * Windows only. Enable or disable network inspection
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableNetworkInspection?: boolean;
+    enableNetworkInspection?: boolean | null;
     /**
      * Mac only. Enable or disable OCR
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableOcr?: boolean;
+    enableOcr?: boolean | null;
     /**
      * Windows only. Enable or disable print monitoring
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enablePrintMonitor?: boolean;
+    enablePrintMonitor?: boolean | null;
     /**
      * Windows only. Enable screen capture before and after egress event
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    enableScreenCapture?: boolean;
+    enableScreenCapture?: boolean | null;
     /**
      * Length must be at least 0 and at max 150000, must be a valid png base64 image, which matches this regular expression '^data:image\/png(?:;charset=utf-8)?;base64,(?:[A-Za-z0-9]|[+\/])+={0,2}'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    eujDialogBoxLogo?: string;
+    eujDialogBoxLogo?: string | null;
     /**
      * Configurable between 60 and 420 sec. This property sets the timeout for the end user justification dialog box. If the user fails to provide a justification, the egress will be blocked.
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    eujDialogTimeout?: number;
+    eujDialogTimeout?: number | null;
     /**
      *
      * @type {PolicymanagerEUJDropdownOptions}
@@ -236,97 +236,97 @@ export interface PolicymanagerPolicyProperties {
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    eujRequireAdditionalDetails?: boolean;
+    eujRequireAdditionalDetails?: boolean | null;
     /**
      * If enabled, Falcon Console users with Data Protection Forensics Manager role can request and download files for egress events. Data will be copied to the host's local storage when requested, or when matching a classification with storage enabled.
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    evidenceDownloadEnabled?: boolean;
+    evidenceDownloadEnabled?: boolean | null;
     /**
      * If enabled, data is copied to a protected evidence folder on the host at the time a download is requested to prevent tampering. Copies of data will be stored on the originating host for up to 30 days.
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    evidenceDuplicationEnabledDefault?: boolean;
+    evidenceDuplicationEnabledDefault?: boolean | null;
     /**
      * Windows only. If enabled, when data encryption occurs, a copy of the original data is stored in a protected folder on the host. This ensures encrypted data is retrievable if it is part of an egress event within the following 30 days.
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    evidenceEncryptedEnabled?: boolean;
+    evidenceEncryptedEnabled?: boolean | null;
     /**
      * Must be between 1 and 90
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    evidenceStorageFreeDiskPerc?: number;
+    evidenceStorageFreeDiskPerc?: number | null;
     /**
      * Must be between 1 and 100
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    evidenceStorageMaxSize?: number;
+    evidenceStorageMaxSize?: number | null;
     /**
      * Inspection depth accepts values : 'balanced', 'high_performance', 'deep_scan'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    inspectionDepth?: PolicymanagerPolicyPropertiesInspectionDepthEnum;
+    inspectionDepth?: PolicymanagerPolicyPropertiesInspectionDepthEnum | null;
     /**
      * Must be between 512 and 524288000 bytes, with consideration to the unit specified in max_file_size_to_inspect_unit
      * @type {number}
      * @memberof PolicymanagerPolicyProperties
      */
-    maxFileSizeToInspect?: number;
+    maxFileSizeToInspect?: number | null;
     /**
      * Must be either 'Bytes, KB or MB'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    maxFileSizeToInspectUnit?: PolicymanagerPolicyPropertiesMaxFileSizeToInspectUnitEnum;
+    maxFileSizeToInspectUnit?: PolicymanagerPolicyPropertiesMaxFileSizeToInspectUnitEnum | null;
     /**
      * Confidence level accepts values: 'low', 'medium', 'high'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    minConfidenceLevel?: PolicymanagerPolicyPropertiesMinConfidenceLevelEnum;
+    minConfidenceLevel?: PolicymanagerPolicyPropertiesMinConfidenceLevelEnum | null;
     /**
      * Windows only. Network inspection exclusion list with at most 200 unique items
      * @type {Array<string>}
      * @memberof PolicymanagerPolicyProperties
      */
-    networkInspectionExcludeListV2?: Array<string>;
+    networkInspectionExcludeListV2?: Array<string> | null;
     /**
      * Windows only. Network inspection files exceeding size limit accepts values: 'block', 'allow'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    networkInspectionFilesExceedingSizeLimit?: PolicymanagerPolicyPropertiesNetworkInspectionFilesExceedingSizeLimitEnum;
+    networkInspectionFilesExceedingSizeLimit?: PolicymanagerPolicyPropertiesNetworkInspectionFilesExceedingSizeLimitEnum | null;
     /**
      * Windows only. Screen capture duration in seconds after egress event. Only accepts '3', '5', or '10'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    screenCaptureDurationPostEvent?: PolicymanagerPolicyPropertiesScreenCaptureDurationPostEventEnum;
+    screenCaptureDurationPostEvent?: PolicymanagerPolicyPropertiesScreenCaptureDurationPostEventEnum | null;
     /**
      * Windows only. Screen capture duration in seconds before egress event. Only accepts '3', '5', or '10'
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    screenCaptureDurationPreEvent?: PolicymanagerPolicyPropertiesScreenCaptureDurationPreEventEnum;
+    screenCaptureDurationPreEvent?: PolicymanagerPolicyPropertiesScreenCaptureDurationPreEventEnum | null;
     /**
      *
      * @type {boolean}
      * @memberof PolicymanagerPolicyProperties
      */
-    similarityDetection?: boolean;
+    similarityDetection?: boolean | null;
     /**
      * Similarity threshold percentage values from 10 to 100
      * @type {string}
      * @memberof PolicymanagerPolicyProperties
      */
-    similarityThreshold?: PolicymanagerPolicyPropertiesSimilarityThresholdEnum;
+    similarityThreshold?: PolicymanagerPolicyPropertiesSimilarityThresholdEnum | null;
 }
 
 /**

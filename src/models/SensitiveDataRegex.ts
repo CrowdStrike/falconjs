@@ -20,7 +20,7 @@ import { mapValues } from "../runtime";
  */
 export interface SensitiveDataRegex {
     /**
-     * Custom regex name.
+     * A name for the custom pattern.
      * @type {string}
      * @memberof SensitiveDataRegex
      */
@@ -32,7 +32,7 @@ export interface SensitiveDataRegex {
      */
     regex: string;
     /**
-     * Minimum number of occurrences. Minimum 1.
+     * Minimum number of occurrences. Minimum 1, default 1.
      * @type {number}
      * @memberof SensitiveDataRegex
      */

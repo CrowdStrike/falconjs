@@ -132,6 +132,12 @@ export interface ModelsAPIImageCombinedExport {
     groups?: Array<string>;
     /**
      *
+     * @type {boolean}
+     * @memberof ModelsAPIImageCombinedExport
+     */
+    hasCisaKev: boolean;
+    /**
+     *
      * @type {string}
      * @memberof ModelsAPIImageCombinedExport
      */
@@ -248,6 +254,7 @@ export function instanceOfModelsAPIImageCombinedExport(value: object): value is 
     if (!("detectionSeverity" in value) || value["detectionSeverity"] === undefined) return false;
     if (!("detectionType" in value) || value["detectionType"] === undefined) return false;
     if (!("firstSeen" in value) || value["firstSeen"] === undefined) return false;
+    if (!("hasCisaKev" in value) || value["hasCisaKev"] === undefined) return false;
     if (!("imageDigest" in value) || value["imageDigest"] === undefined) return false;
     if (!("imageId" in value) || value["imageId"] === undefined) return false;
     if (!("indexDigest" in value) || value["indexDigest"] === undefined) return false;
@@ -293,6 +300,7 @@ export function ModelsAPIImageCombinedExportFromJSONTyped(json: any, ignoreDiscr
         environment: json["environment"] == null ? undefined : json["environment"],
         firstSeen: json["first_seen"],
         groups: json["groups"] == null ? undefined : json["groups"],
+        hasCisaKev: json["has_cisa_kev"],
         imageBuildDate: json["image_build_date"] == null ? undefined : json["image_build_date"],
         imageDigest: json["image_digest"],
         imageId: json["image_id"],
@@ -336,6 +344,7 @@ export function ModelsAPIImageCombinedExportToJSON(value?: ModelsAPIImageCombine
         environment: value["environment"],
         first_seen: value["firstSeen"],
         groups: value["groups"],
+        has_cisa_kev: value["hasCisaKev"],
         image_build_date: value["imageBuildDate"],
         image_digest: value["imageDigest"],
         image_id: value["imageId"],

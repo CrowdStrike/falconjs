@@ -33,6 +33,12 @@ export interface DomainProductFeatureStatusConditions {
     isVisible: boolean;
     /**
      *
+     * @type {number}
+     * @memberof DomainProductFeatureStatusConditions
+     */
+    issueId?: number;
+    /**
+     *
      * @type {Date}
      * @memberof DomainProductFeatureStatusConditions
      */
@@ -88,6 +94,7 @@ export function DomainProductFeatureStatusConditionsFromJSONTyped(json: any, ign
     return {
         feature: json["feature"],
         isVisible: json["is_visible"],
+        issueId: json["issue_id"] == null ? undefined : json["issue_id"],
         lastTransition: new Date(json["last_transition"]),
         message: json["message"],
         reason: json["reason"],
@@ -103,6 +110,7 @@ export function DomainProductFeatureStatusConditionsToJSON(value?: DomainProduct
     return {
         feature: value["feature"],
         is_visible: value["isVisible"],
+        issue_id: value["issueId"],
         last_transition: value["lastTransition"].toISOString(),
         message: value["message"],
         reason: value["reason"],
