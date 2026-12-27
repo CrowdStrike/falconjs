@@ -38,6 +38,9 @@ jobs:
       - name: Build development version
         run: npm run build:devel
 
+      - name: Run regression tests
+        run: npm test
+
       - name: Run linter
         run: npm run lint
 

@@ -52,6 +52,8 @@ $CONTAINER_TOOL run --rm \
        --additional-properties=typescriptThreePlus=true \
        --skip-validate-spec
 
+node scripts/normalize_actor_arrays.mjs "./${build_dir}/src/models/ActorActorDocument.ts"
+
 # Remove all auto-generated files/directories so we start from a clean slate.
 # This avoids case-sensitivity issues where cp on macOS won't update git's index
 # for files that only differ in casing (e.g. FooJson.ts -> FooJSON.ts).
