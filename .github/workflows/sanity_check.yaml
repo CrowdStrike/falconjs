@@ -38,9 +38,6 @@ jobs:
       - name: Build development version
         run: npm run build:devel
 
-      - name: Run regression tests
-        run: npm test
-
       - name: Run linter
         run: npm run lint
 
@@ -56,3 +53,6 @@ jobs:
 
       - name: Build release version
         run: npm run build:release
+
+      - name: Run regression tests
+        run: node --test test/intel-actors.test.cjs
